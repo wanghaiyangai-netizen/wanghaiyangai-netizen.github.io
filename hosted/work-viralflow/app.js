@@ -1187,7 +1187,7 @@
         camera: (isObj && item.camera) || 'AI 识别运镜',
         visualStyle: styles[idx % styles.length],
         palette: palettes[idx % palettes.length],
-        thumbUrl: capturedFrames[idx] || (idx === 0 && data.cover_url ? data.cover_url : ''),
+        thumbUrl: capturedFrames[idx] || data.cover_url || '',
         originalScript: scriptText,
         script: scriptText,
         visualCue: desc,
@@ -1761,6 +1761,18 @@
     return lines;
   }
 
+  const thumbImgCache = new Map();
+
+  function getCachedThumbImage(src) {
+    if (!src) return null;
+    if (thumbImgCache.has(src)) return thumbImgCache.get(src);
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.src = src;
+    thumbImgCache.set(src, img);
+    return img;
+  }
+
   function drawMonitorFrame(timeSec) {
     const W = dom.canvas.width;   // 540
     const H = dom.canvas.height;  // 960
@@ -1790,22 +1802,65 @@
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, W, H);
 
-    // 2. Subtle Warm Sunlight Glow (editorial, no neon)
-    const glowX = W * (0.28 + 0.44 * Math.sin(timeSec * 0.45 + shotIdx));
-    const glowY = H * (0.26 + 0.08 * Math.cos(timeSec * 0.6));
-    const rad = ctx.createRadialGradient(glowX, glowY, 20, glowX, glowY, 360);
-    rad.addColorStop(0, accentHex + '40');
-    rad.addColorStop(0.55, accentHex + '14');
-    rad.addColorStop(1, 'transparent');
-    ctx.fillStyle = rad;
-    ctx.fillRect(0, 0, W, H);
+    // 1b. Draw Real Video Keyframe / Cover with Smooth Ken Burns Motion if available
+    const frameSrc = shot.thumbUrl || (state.originalShots[shotIdx] && state.originalShots[shotIdx].thumbUrl) || '';
+    const frameImg = getCachedThumbImage(frameSrc);
+    const hasRealFrame = Boolean(frameImg && frameImg.complete && frameImg.naturalWidth > 0);
+    if (hasRealFrame) {
+      ctx.save();
+      const zoom = 1.02 + localProgress * 0.08;
+      const imgRatio = frameImg.naturalWidth / frameImg.naturalHeight;
+      const canvasRatio = W / H;
+      let drawW = W;
+      let drawH = H;
+      if (imgRatio > canvasRatio) {
+        drawH = H;
+        drawW = H * imgRatio;
+      } else {
+        drawW = W;
+        drawH = W / imgRatio;
+      }
+      const panX = (shotIdx % 2 === 0 ? 1 : -1) * (localProgress - 0.5) * 18;
+      ctx.translate(W / 2 + panX, H / 2);
+      ctx.scale(zoom, zoom);
+      ctx.drawImage(frameImg, -drawW / 2, -drawH / 2, drawW, drawH);
+      ctx.restore();
 
-    // 3. Shot-Specific Kinetic Visual Metaphor
+      // Cinematic top & bottom scrim for HUD & subtitle legibility
+      const topScrim = ctx.createLinearGradient(0, 0, 0, 210);
+      topScrim.addColorStop(0, 'rgba(12, 10, 9, 0.72)');
+      topScrim.addColorStop(1, 'rgba(12, 10, 9, 0)');
+      ctx.fillStyle = topScrim;
+      ctx.fillRect(0, 0, W, 210);
+
+      const botScrim = ctx.createLinearGradient(0, H - 360, 0, H);
+      botScrim.addColorStop(0, 'rgba(12, 10, 9, 0)');
+      botScrim.addColorStop(0.55, 'rgba(12, 10, 9, 0.68)');
+      botScrim.addColorStop(1, 'rgba(12, 10, 9, 0.92)');
+      ctx.fillStyle = botScrim;
+      ctx.fillRect(0, H - 360, W, 360);
+    }
+
+    // 2. Subtle Warm Sunlight Glow (editorial, no neon)
+    if (!hasRealFrame) {
+      const glowX = W * (0.28 + 0.44 * Math.sin(timeSec * 0.45 + shotIdx));
+      const glowY = H * (0.26 + 0.08 * Math.cos(timeSec * 0.6));
+      const rad = ctx.createRadialGradient(glowX, glowY, 20, glowX, glowY, 360);
+      rad.addColorStop(0, accentHex + '40');
+      rad.addColorStop(0.55, accentHex + '14');
+      rad.addColorStop(1, 'transparent');
+      ctx.fillStyle = rad;
+      ctx.fillRect(0, 0, W, H);
+    }
+
+    // 3. Shot-Specific Kinetic Visual Metaphor (only when no real frame is drawn)
     ctx.save();
     const centerX = W / 2;
     const centerY = H * 0.42;
 
-    if (shot.visualStyle === 'hook') {
+    if (hasRealFrame) {
+      // Keep the real video frame unobstructed
+    } else if (shot.visualStyle === 'hook') {
       // Dramatic dolly-in viewfinder rings
       const scale = 1 + localProgress * 0.16;
       ctx.translate(centerX, centerY);
@@ -2574,15 +2629,21 @@
     if (state.localVideoUrl) URL.revokeObjectURL(state.localVideoUrl);
     state.localVideoUrl = URL.createObjectURL(file);
     state.localVideoName = file.name;
+    dom.sourceUrlInput.value = '';
     dom.nativeVideo.src = state.localVideoUrl;
+    dom.nativeVideo.muted = true;
     dom.nativeVideo.onloadedmetadata = () => {
-      const dur = Math.max(6, Math.round(dom.nativeVideo.duration || 24));
+      const dur = Math.max(4, Math.round(dom.nativeVideo.duration || 24));
       state.localVideoDuration = dur;
+      state.duration = dur;
       dom.dropzoneTitle.textContent = `已载入：${file.name}`;
-      dom.dropzoneHint.textContent = `真实时长 ${dur}s · 点击「一键拉片拆解」或切换右侧「原片视图」预览`;
+      dom.dropzoneHint.textContent = `真实时长 ${dur}s · 已在右侧监视器预览，点击「一键拉片拆解」自动抽帧分析`;
       dom.dropzoneFileBadge.hidden = false;
-      loadPreset(state.activePresetId, false);
-      showToast(`已读取本地参考视频（${dur}s）`);
+      state.viewMode = 'original';
+      state.isPlaying = true;
+      syncViewToggleUI();
+      syncPlayPauseUI();
+      showToast(`已载入本地视频（${dur}s），右侧已同步播放`);
     };
   }
 
