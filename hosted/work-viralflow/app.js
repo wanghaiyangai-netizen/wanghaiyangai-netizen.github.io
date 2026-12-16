@@ -234,17 +234,19 @@
   };
 
   const MODELS = [
+    // ===== 免费 / 免费额度 / 开源生态 =====
     {
       id: 'doubao-seedance-free',
       name: '豆包 Seedance 1.0 Lite',
       shortCode: 'SEEDANCE-FREE',
-      provider: '火山方舟 · Doubao',
+      provider: '火山方舟 · 字节跳动',
       tier: 'free',
+      region: 'cn',
       tierLabel: '免费额度',
       modelId: 'doubao-seedance-1-0-lite-t2v-250428',
       defaultBase: 'https://ark.cn-beijing.volces.com/api/v3',
       protocol: 'ark_seedance',
-      desc: '字节豆包 Seedance 免费体验模型，中文语境与运镜控制极佳，支持 9:16 竖屏复刻',
+      desc: '豆包 Seedance 免费体验版，中文语境与镜头调度出色，支持 9:16 竖屏复刻',
       promptTag: '--ratio 9:16 --dur 5 --camerafixed false',
     },
     {
@@ -253,6 +255,7 @@
       shortCode: 'MUSE-FREE',
       provider: 'Muse 开源生态',
       tier: 'free',
+      region: 'cn',
       tierLabel: '免费开源',
       modelId: 'muse-v1-free',
       defaultBase: 'http://localhost:7860/api/muse',
@@ -266,51 +269,171 @@
       shortCode: 'COGVIDEO-FREE',
       provider: '智谱开放平台',
       tier: 'free',
+      region: 'cn',
       tierLabel: '永久免费',
       modelId: 'cogvideox-flash',
       defaultBase: 'https://open.bigmodel.cn/api/paas/v4',
       protocol: 'zhipu_video',
-      desc: '智谱官方永久免费视频生成模型，适合零成本快速验证短视频分镜成片',
+      desc: '智谱官方永久免费视频模型，支持 9:16 竖屏与基础音效，零成本快速试片',
       promptTag: 'smooth cinematic motion, vertical 9:16 framing, high detail',
     },
     {
       id: 'wan21-free',
-      name: '通义万相 Wan2.1',
-      shortCode: 'WAN2.1-FREE',
+      name: '通义万相 Wan2.1 / 2.2',
+      shortCode: 'WAN-FREE',
       provider: '阿里云百炼 / 开源',
       tier: 'free',
-      tierLabel: '免费额度',
+      region: 'cn',
+      tierLabel: '免费额度/开源',
       modelId: 'wanx2.1-t2v-turbo',
       defaultBase: 'https://dashscope.aliyuncs.com/api/v1',
       protocol: 'dashscope',
-      desc: '支持中文物理动态与文字渲染，百炼提供免费试用额度且支持本地开源部署',
+      desc: '阿里通义开源与云端双形态，物理运动自然且支持中文字幕与视觉文字渲染',
       promptTag: 'realistic physics motion, natural Chinese aesthetic, 9:16 vertical',
     },
+    {
+      id: 'hunyuan-video',
+      name: '腾讯混元 HunyuanVideo',
+      shortCode: 'HUNYUAN-OPEN',
+      provider: '腾讯混元 / 开源',
+      tier: 'free',
+      region: 'cn',
+      tierLabel: '免费开源',
+      modelId: 'hunyuan-video-13b',
+      defaultBase: 'http://localhost:8188/api/hunyuan',
+      protocol: 'generic',
+      desc: '腾讯 13B 开源电影级视频大模型，画面写实度高，适合 ComfyUI 本地免费推理',
+      promptTag: 'hunyuan realistic cinematography, natural skin texture, 9:16 vertical',
+    },
+    {
+      id: 'ltx-skyreels',
+      name: 'LTX-Video / SkyReels',
+      shortCode: 'LTX-OPEN',
+      provider: 'Lightricks / 昆仑万维',
+      tier: 'free',
+      region: 'global',
+      tierLabel: '免费开源',
+      modelId: 'ltx-video-0.9.7-distilled',
+      defaultBase: 'http://localhost:8188/api/ltx',
+      protocol: 'generic',
+      desc: '超高速开源视频生成引擎，消费级显卡即可实时出片，适合批量短剧/口播复刻',
+      promptTag: 'fast distilled video generation, crisp editorial cuts, 9:16 vertical',
+    },
+
+    // ===== 国内主流商业旗舰 =====
     {
       id: 'doubao-seedance-pro',
       name: '豆包 Seedance 1.0 Pro',
       shortCode: 'SEEDANCE-PRO',
-      provider: '火山方舟 · 即梦同源',
+      provider: '火山方舟 · 字节跳动',
       tier: 'pro',
-      tierLabel: '旗舰',
+      region: 'cn',
+      tierLabel: '国内旗舰',
       modelId: 'doubao-seedance-1-0-pro-250528',
       defaultBase: 'https://ark.cn-beijing.volces.com/api/v3',
       protocol: 'ark_seedance',
-      desc: '电影级多镜头叙事与大幅度运镜一致性，适合高质感商业带货成片',
+      desc: '电影级多镜头叙事与大幅度运镜一致性，适合高质感商业带货与品牌片',
       promptTag: '--ratio 9:16 --dur 5 --resolution 1080p',
     },
     {
+      id: 'jimeng-3',
+      name: '即梦 AI Video 3.0',
+      shortCode: 'JIMENG-3.0',
+      provider: '字节剪映 · 即梦',
+      tier: 'pro',
+      region: 'cn',
+      tierLabel: '国内旗舰',
+      modelId: 'jimeng-video-3.0-pro',
+      defaultBase: 'https://visual.volcengineapi.com/api/v1',
+      protocol: 'ark_seedance',
+      desc: '与剪映深度协同，擅长爆款短视频节奏、人像表情张力与首尾帧精准控制',
+      promptTag: 'jimeng 3.0 viral short-video pacing, expressive facial detail, 9:16',
+    },
+    {
       id: 'kling-2',
-      name: '可灵 Kling 2.0',
-      shortCode: 'KLING-2.0',
+      name: '可灵 Kling 2.0 / 2.1 Master',
+      shortCode: 'KLING-2.1',
       provider: '快手可灵 AI',
       tier: 'pro',
-      tierLabel: '旗舰',
-      modelId: 'kling-v2-master',
+      region: 'cn',
+      tierLabel: '国内旗舰',
+      modelId: 'kling-v2-1-master',
       defaultBase: 'https://api.klingai.com/v1',
+      protocol: 'kling',
+      desc: '强物理仿真、复杂人物动作与运镜大师模式，适合剧情反转与好物实测类视频',
+      promptTag: 'kling master physics, dynamic camera tracking, crisp texture, 9:16',
+    },
+    {
+      id: 'hailuo-minimax',
+      name: '海螺 AI Hailuo 02 / Video-01',
+      shortCode: 'HAILUO-02',
+      provider: 'MiniMax 稀宇科技',
+      tier: 'pro',
+      region: 'cn',
+      tierLabel: '国内旗舰',
+      modelId: 'MiniMax-Hailuo-02',
+      defaultBase: 'https://api.minimaxi.chat/v1',
+      protocol: 'minimax',
+      desc: '以极致流畅的镜头运动与情绪表演著称，人像质感与商品光影表现力极强',
+      promptTag: 'minimax hailuo fluid cinematography, rich lighting depth, 9:16',
+    },
+    {
+      id: 'vidu-q1',
+      name: '生数 Vidu Q1 / 2.0',
+      shortCode: 'VIDU-Q1',
+      provider: '生数科技 Vidu',
+      tier: 'pro',
+      region: 'cn',
+      tierLabel: '国内旗舰',
+      modelId: 'viduq1',
+      defaultBase: 'https://api.vidu.cn/ent/v2',
+      protocol: 'vidu',
+      desc: '主打多主体一致性参考生视频，可将你的商品图与人物精准锁定到每个复刻镜头',
+      promptTag: 'vidu multi-subject consistency, locked product identity, 9:16 vertical',
+    },
+    {
+      id: 'pixverse-v45',
+      name: '拍我 PixVerse V4.5',
+      shortCode: 'PIXVERSE-4.5',
+      provider: '爱诗科技 PixVerse',
+      tier: 'pro',
+      region: 'cn',
+      tierLabel: '国内旗舰',
+      modelId: 'pixverse-v4.5',
+      defaultBase: 'https://app-api.pixverse.ai/openapi/v2',
       protocol: 'generic',
-      desc: '强物理仿真与复杂人物动作表现，适合剧情反转与好物实测类短视频',
-      promptTag: 'kling master physics, crisp product texture, 9:16 vertical',
+      desc: '出片速度快、特效模板丰富，擅长高传播度创意转场与爆款视觉钩子',
+      promptTag: 'pixverse v4.5 punchy viral transition, high clarity, 9:16 vertical',
+    },
+
+    // ===== 海外主流商业旗舰 =====
+    {
+      id: 'openai-sora',
+      name: 'OpenAI Sora 2 / Sora',
+      shortCode: 'SORA-2',
+      provider: 'OpenAI',
+      tier: 'pro',
+      region: 'global',
+      tierLabel: '海外旗舰',
+      modelId: 'sora-2',
+      defaultBase: 'https://api.openai.com/v1',
+      protocol: 'openai_sora',
+      desc: '强世界模型理解与长镜头叙事连贯性，支持直接按分镜脚本生成电影感成片',
+      promptTag: 'cinematic world simulation, coherent multi-beat motion, 9:16 vertical',
+    },
+    {
+      id: 'google-veo3',
+      name: 'Google Veo 3（含原生音频）',
+      shortCode: 'VEO-3',
+      provider: 'Google DeepMind',
+      tier: 'pro',
+      region: 'global',
+      tierLabel: '海外旗舰',
+      modelId: 'veo-3.0-generate-preview',
+      defaultBase: 'https://generativelanguage.googleapis.com/v1beta',
+      protocol: 'google_veo',
+      desc: '原生声画同步（对白/ASMR 音效直出）与 35mm 胶片级光影，种草氛围拉满',
+      promptTag: 'native ambient audio and ASMR cues, 35mm cinema lens, 9:16 vertical',
     },
     {
       id: 'runway-gen4',
@@ -318,25 +441,55 @@
       shortCode: 'RUNWAY-G4',
       provider: 'Runway',
       tier: 'pro',
-      tierLabel: '旗舰',
+      region: 'global',
+      tierLabel: '海外旗舰',
       modelId: 'gen4_turbo',
       defaultBase: 'https://api.dev.runwayml.com/v1',
-      protocol: 'generic',
-      desc: '专业级参考帧风格迁移与镜头轨迹控制，适合广告级视觉重绘',
+      protocol: 'runway',
+      desc: '专业级参考帧风格迁移、角色一致性与镜头轨迹控制，适合广告级视觉重绘',
       promptTag: 'runway gen4 editorial lighting, controlled dolly motion, 9:16',
     },
     {
-      id: 'veo-3',
-      name: 'Google Veo 3 / Sora',
-      shortCode: 'VEO-3',
-      provider: 'Google / OpenAI',
+      id: 'luma-ray2',
+      name: 'Luma Ray 2',
+      shortCode: 'LUMA-RAY2',
+      provider: 'Luma AI',
       tier: 'pro',
-      tierLabel: '旗舰',
-      modelId: 'veo-3.0-generate-preview',
-      defaultBase: 'https://generativelanguage.googleapis.com/v1beta',
+      region: 'global',
+      tierLabel: '海外旗舰',
+      modelId: 'ray-2',
+      defaultBase: 'https://api.lumalabs.ai/dream-machine/v1',
+      protocol: 'luma',
+      desc: '强动态相机推拉摇移与自然物理反射，适合产品静物特写与高级感 B-roll',
+      promptTag: 'luma ray2 realistic reflections, smooth orbital camera, 9:16',
+    },
+    {
+      id: 'pika-22',
+      name: 'Pika 2.2（Pikaffects）',
+      shortCode: 'PIKA-2.2',
+      provider: 'Pika Labs',
+      tier: 'pro',
+      region: 'global',
+      tierLabel: '海外旗舰',
+      modelId: 'pika-2.2',
+      defaultBase: 'https://api.pika.art/v1',
       protocol: 'generic',
-      desc: '原生声画同步与电影级光影质感，适合高级氛围感与 ASMR 种草片',
-      promptTag: 'native ambient audio cues, cinema 35mm lens, 9:16 vertical',
+      desc: '擅长创意视觉奇观、物体形变特效与高频快切，适合吸睛黄金 3 秒开场',
+      promptTag: 'pika 2.2 eye-catching hook effect, crisp studio framing, 9:16',
+    },
+    {
+      id: 'custom-endpoint',
+      name: '自定义模型 / 聚合中转',
+      shortCode: 'CUSTOM-API',
+      provider: 'SiliconFlow / Fal / OneAPI',
+      tier: 'free',
+      region: 'global',
+      tierLabel: '自由接入',
+      modelId: 'custom-video-model',
+      defaultBase: 'https://api.siliconflow.cn/v1',
+      protocol: 'generic',
+      desc: '支持接入硅基流动、Fal.ai、Replicate、ComfyUI 或任意 OpenAI 兼容视频接口',
+      promptTag: 'high fidelity vertical 9:16 video generation',
     },
   ];
 
@@ -916,7 +1069,14 @@
   }
 
   function renderModels() {
-    const filtered = MODELS.filter((m) => state.modelFilter === 'all' || m.tier === state.modelFilter);
+    const filtered = MODELS.filter((m) => {
+      if (state.modelFilter === 'all') return true;
+      if (state.modelFilter === 'free') return m.tier === 'free';
+      if (state.modelFilter === 'cn') return m.region === 'cn';
+      if (state.modelFilter === 'global') return m.region === 'global';
+      return true;
+    });
+
     dom.modelGrid.innerHTML = filtered.map((m) => `
       <button type="button" class="model-card ${m.id === state.modelId ? 'is-selected' : ''}" data-model="${m.id}">
         <div class="model-card-top">
@@ -947,33 +1107,25 @@
   function buildProviderPayload() {
     const model = getActiveModel();
     const cfg = getModelConfig(model.id);
+    const base = cfg.apiBase.replace(/\/$/, '');
     const mergedPrompt = state.rewrittenShots.map((s, i) => `Shot ${i + 1}: ${s.prompt}`).join(' | ');
     const fullScript = state.rewrittenShots.map((s) => `[${s.start}-${s.end}s] ${s.script}`).join('\n');
 
     if (model.protocol === 'ark_seedance') {
       return {
-        endpoint: `${cfg.apiBase.replace(/\/$/, '')}/contents/generations/tasks`,
+        endpoint: `${base}/contents/generations/tasks`,
         provider: model.provider,
         body: {
           model: model.modelId,
-          content: [
-            {
-              type: 'text',
-              text: `${mergedPrompt} ${model.promptTag}`,
-            },
-          ],
-          metadata: {
-            route: state.route,
-            ref_video_url: state.sourceUrl,
-            voice_id: state.voiceId,
-          },
+          content: [{ type: 'text', text: `${mergedPrompt} ${model.promptTag}` }],
+          metadata: { route: state.route, ref_video_url: state.sourceUrl, voice_id: state.voiceId },
         },
       };
     }
 
     if (model.protocol === 'muse_open') {
       return {
-        endpoint: `${cfg.apiBase.replace(/\/$/, '')}/generate`,
+        endpoint: `${base}/generate`,
         provider: model.provider,
         body: {
           model: model.modelId,
@@ -989,20 +1141,85 @@
 
     if (model.protocol === 'zhipu_video') {
       return {
-        endpoint: `${cfg.apiBase.replace(/\/$/, '')}/videos/generations`,
+        endpoint: `${base}/videos/generations`,
+        provider: model.provider,
+        body: { model: model.modelId, prompt: mergedPrompt, quality: 'speed', with_audio: true, size: '1080x1920' },
+      };
+    }
+
+    if (model.protocol === 'dashscope') {
+      return {
+        endpoint: `${base}/services/aigc/video-generation/video-synthesis`,
         provider: model.provider,
         body: {
           model: model.modelId,
-          prompt: mergedPrompt,
-          quality: 'speed',
-          with_audio: true,
-          size: '1080x1920',
+          input: { prompt: mergedPrompt },
+          parameters: { size: '720*1280', prompt_extend: true },
         },
       };
     }
 
+    if (model.protocol === 'kling') {
+      return {
+        endpoint: `${base}/videos/text2video`,
+        provider: model.provider,
+        body: { model_name: model.modelId, prompt: mergedPrompt, aspect_ratio: '9:16', duration: '5', mode: 'pro' },
+      };
+    }
+
+    if (model.protocol === 'minimax') {
+      return {
+        endpoint: `${base}/video_generation`,
+        provider: model.provider,
+        body: { model: model.modelId, prompt: mergedPrompt, duration: 6, resolution: '1080P' },
+      };
+    }
+
+    if (model.protocol === 'vidu') {
+      return {
+        endpoint: `${base}/text2video`,
+        provider: model.provider,
+        body: { model: model.modelId, prompt: mergedPrompt, aspect_ratio: '9:16', duration: 5 },
+      };
+    }
+
+    if (model.protocol === 'openai_sora') {
+      return {
+        endpoint: `${base}/videos`,
+        provider: model.provider,
+        body: { model: model.modelId, prompt: mergedPrompt, size: '720x1280', seconds: '8' },
+      };
+    }
+
+    if (model.protocol === 'google_veo') {
+      return {
+        endpoint: `${base}/models/${model.modelId}:predictLongRunning`,
+        provider: model.provider,
+        body: {
+          instances: [{ prompt: mergedPrompt }],
+          parameters: { aspectRatio: '9:16', generateAudio: true },
+        },
+      };
+    }
+
+    if (model.protocol === 'runway') {
+      return {
+        endpoint: `${base}/text_to_video`,
+        provider: model.provider,
+        body: { model: model.modelId, promptText: mergedPrompt, ratio: '720:1280', duration: 5 },
+      };
+    }
+
+    if (model.protocol === 'luma') {
+      return {
+        endpoint: `${base}/generations`,
+        provider: model.provider,
+        body: { model: model.modelId, prompt: mergedPrompt, aspect_ratio: '9:16', resolution: '1080p', duration: '5s' },
+      };
+    }
+
     return {
-      endpoint: `${cfg.apiBase.replace(/\/$/, '')}/videos/generations`,
+      endpoint: `${base}/videos/generations`,
       provider: model.provider,
       body: {
         model: model.modelId,
@@ -1816,7 +2033,7 @@
       '    video_url: str',
       '',
       'class VideoCreateRequest(BaseModel):',
-      '    provider: Literal["ark_seedance", "muse_open", "zhipu_video", "dashscope", "generic"] = "ark_seedance"',
+      '    provider: str = "ark_seedance"',
       '    model_id: str = "doubao-seedance-1-0-lite-t2v-250428"',
       '    api_base: Optional[str] = None',
       '    api_key: Optional[str] = None',
