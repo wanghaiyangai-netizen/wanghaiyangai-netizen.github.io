@@ -31,6 +31,32 @@
   },
   "works": [
     {
+      "id": "work-viralflow",
+      "title": "ViralFlow · 一键爆款视频复刻工坊",
+      "subtitle": "爆款短视频拉片拆解、卖点洗稿与 9:16 动态成片预演平台",
+      "description": "输入爆款视频链接或拖入本地 MP4，自动拆解黄金 3 秒钩子、情绪张力曲线与逐镜时间轴；支持产品卖点替换、四路线 AI 复刻（V2V 重绘 / 文生分镜 / 配音混剪 / 数字人）、浏览器实时 9:16 动态成片预演与 WebM 录制导出，并原生兼容本地 video_service.py 后端联调。",
+      "sourceType": "upload",
+      "entryUrl": "/hosted/work-viralflow/index.html",
+      "externalUrl": "",
+      "coverUrl": "/uploads/covers/cover_viralflow.jpg",
+      "tags": [
+        "AI视频复刻",
+        "拉片拆解",
+        "创意工坊"
+      ],
+      "techStack": [
+        "HTML5 Canvas",
+        "MediaRecorder",
+        "Web Speech API",
+        "FastAPI Ready"
+      ],
+      "fileCount": 3,
+      "totalBytes": 42800,
+      "linkedWorkflowId": "wf-viralflow-video-clone",
+      "featured": true,
+      "createdAt": "2026-12-16T09:00:00.000Z"
+    },
+    {
       "id": "work-ambient-synth",
       "title": "声景涟漪 · Generative Ambient Synth",
       "subtitle": "多文件交互式声景合成网页（Canvas + WebAudio API）",
@@ -107,6 +133,149 @@
     }
   ],
   "workflows": [
+    {
+      "id": "wf-viralflow-video-clone",
+      "title": "ViralFlow 爆款视频一键复刻管线",
+      "summary": "从爆款短视频链接解析、黄金 3 秒拉片拆解、卖点洗稿重构，到四路线 AI 视频调度与 9:16 竖屏成片封装的全链路自动化工作流。",
+      "platform": "n8n",
+      "format": "n8n",
+      "fileName": "viralflow-video-clone-pipeline.json",
+      "storedFile": "viralflow-video-clone-pipeline.json",
+      "coverUrl": "/uploads/covers/cover_viralflow.jpg",
+      "nodeCount": 6,
+      "edgeCount": 6,
+      "graph": {
+        "format": "n8n",
+        "nodeCount": 6,
+        "edgeCount": 6,
+        "nodes": [
+          {
+            "id": "vf1",
+            "label": "接收爆款链接与卖点",
+            "type": "webhook",
+            "category": "input",
+            "x": 60,
+            "y": 150,
+            "params": {
+              "httpMethod": "POST",
+              "path": "viralflow-clone"
+            }
+          },
+          {
+            "id": "vf2",
+            "label": "多模态拉片与分镜拆解",
+            "type": "@n8n/n8n-nodes-langchain.agent",
+            "category": "model",
+            "x": 340,
+            "y": 150,
+            "params": {
+              "model": "gemini-2.5-pro",
+              "output": "hook_score, shot_breakdown, pacing_curve"
+            }
+          },
+          {
+            "id": "vf3",
+            "label": "卖点植入与洗稿重构",
+            "type": "@n8n/n8n-nodes-langchain.agent",
+            "category": "model",
+            "x": 630,
+            "y": 60,
+            "params": {
+              "model": "gemini-2.5-flash",
+              "output": "rewritten_script, video_prompts"
+            }
+          },
+          {
+            "id": "vf5",
+            "label": "TTS 配音与动态字幕轨",
+            "type": "code",
+            "category": "process",
+            "x": 630,
+            "y": 240,
+            "params": {
+              "operation": "alignAudioAndSubtitles",
+              "aspectRatio": "9:16"
+            }
+          },
+          {
+            "id": "vf4",
+            "label": "多路线视频生成调度",
+            "type": "httpRequest",
+            "category": "model",
+            "x": 920,
+            "y": 60,
+            "params": {
+              "url": "http://localhost:8000/api/video/create",
+              "routes": "v2v_ref | t2v | tts_ffmpeg | digital_human"
+            }
+          },
+          {
+            "id": "vf6",
+            "label": "9:16 竖屏成片封装交付",
+            "type": "httpRequest",
+            "category": "output",
+            "x": 1210,
+            "y": 150,
+            "params": {
+              "format": "mp4 / webm / storyboard.json"
+            }
+          }
+        ],
+        "edges": [
+          { "id": "e1", "from": "vf1", "to": "vf2", "label": "VIDEO_URL" },
+          { "id": "e2", "from": "vf2", "to": "vf3", "label": "TIMELINE" },
+          { "id": "e3", "from": "vf2", "to": "vf5", "label": "TIMECODE" },
+          { "id": "e4", "from": "vf3", "to": "vf4", "label": "PROMPTS" },
+          { "id": "e5", "from": "vf4", "to": "vf6", "label": "CLIPS" },
+          { "id": "e6", "from": "vf5", "to": "vf6", "label": "AUDIO+SUB" }
+        ],
+        "metadata": {
+          "engine": "n8n Automation",
+          "name": "ViralFlow 爆款视频一键复刻管线"
+        }
+      },
+      "tags": [
+        "AI视频复刻",
+        "n8n",
+        "短视频自动化"
+      ],
+      "linkedWorkId": "work-viralflow",
+      "steps": [
+        {
+          "id": "step-1",
+          "phase": "阶段 01 · 源片拉片",
+          "title": "抓取参考爆款视频并提取黄金 3 秒结构",
+          "description": "输入抖音/小红书链接或本地 MP4，多模态模型自动识别黄金 3 秒钩子、剪辑密度、情绪张力曲线及每个分镜的景别与运镜。",
+          "prompt": "分析该短视频的黄金 3 秒痛点钩子、分段时长、镜头切换节拍与完播留存设计，输出结构化分镜 JSON。",
+          "imageUrl": ""
+        },
+        {
+          "id": "step-2",
+          "phase": "阶段 02 · 卖点洗稿",
+          "title": "保留爆款节奏并植入新产品核心卖点",
+          "description": "根据用户填写的产品名称、受众与口吻风格，在严格对齐原片时间码的前提下重构中文口播文案，并自动生成适配可灵/Runway 的英文画面 Prompt。",
+          "prompt": "保持原片 4 段节奏结构不变，将核心卖点自然植入中段对比与实测分镜，同时生成 9:16 电影感英文提示词。",
+          "imageUrl": ""
+        },
+        {
+          "id": "step-3",
+          "phase": "阶段 03 · 路线调度",
+          "title": "按场景路由至 V2V / T2V / 混剪 / 数字人引擎",
+          "description": "统一对接 FastAPI video_service.py 异步任务接口，支持参考重绘、分镜文生视频、TTS+FFmpeg 混剪及数字人口播四种出片策略。",
+          "prompt": "POST /api/video/create { \"route\": \"v2v_ref\", \"script_text\": \"...\", \"ref_video_url\": \"...\" }",
+          "imageUrl": ""
+        },
+        {
+          "id": "step-4",
+          "phase": "阶段 04 · 预演交付",
+          "title": "9:16 动态字幕合成与多格式素材包导出",
+          "description": "在线即可通过 Canvas 监视器实时预演成片与语音配音，支持直接录制 .WebM 预览视频或导出 JSON/TXT 分镜脚本导入剪映二次精修。",
+          "prompt": "",
+          "imageUrl": ""
+        }
+      ],
+      "createdAt": "2026-12-16T09:00:00.000Z"
+    },
     {
       "id": "wf-comfyui-arch-light",
       "title": "Flux 建筑光影重绘工作流",

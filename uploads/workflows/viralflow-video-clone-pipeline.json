@@ -1,0 +1,86 @@
+{
+  "name": "ViralFlow 爆款视频一键复刻管线",
+  "nodes": [
+    {
+      "id": "vf1",
+      "name": "接收爆款链接与卖点",
+      "type": "n8n-nodes-base.webhook",
+      "position": [60, 160],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "viralflow-clone"
+      }
+    },
+    {
+      "id": "vf2",
+      "name": "多模态拉片与分镜拆解",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "position": [340, 160],
+      "parameters": {
+        "model": "gemini-2.5-pro",
+        "systemMessage": "提取黄金3秒钩子、逐镜时间轴、运镜方式与情绪张力曲线"
+      }
+    },
+    {
+      "id": "vf3",
+      "name": "卖点植入与洗稿重构",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "position": [630, 80],
+      "parameters": {
+        "model": "gemini-2.5-flash",
+        "systemMessage": "保持原片剪辑节奏，替换为目标产品卖点并输出中英文分镜 Prompt"
+      }
+    },
+    {
+      "id": "vf4",
+      "name": "多路线视频生成调度",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [920, 80],
+      "parameters": {
+        "method": "POST",
+        "url": "http://localhost:8000/api/video/create",
+        "routes": "v2v_ref | t2v | tts_ffmpeg | digital_human"
+      }
+    },
+    {
+      "id": "vf5",
+      "name": "TTS 配音与动态字幕轨",
+      "type": "n8n-nodes-base.code",
+      "position": [630, 250],
+      "parameters": {
+        "operation": "alignAudioAndSubtitles",
+        "aspectRatio": "9:16"
+      }
+    },
+    {
+      "id": "vf6",
+      "name": "9:16 竖屏成片封装交付",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [1210, 160],
+      "parameters": {
+        "method": "POST",
+        "output": "mp4 / webm / storyboard.json"
+      }
+    }
+  ],
+  "connections": {
+    "接收爆款链接与卖点": {
+      "main": [[{ "node": "多模态拉片与分镜拆解", "type": "main", "index": 0 }]]
+    },
+    "多模态拉片与分镜拆解": {
+      "main": [[
+        { "node": "卖点植入与洗稿重构", "type": "main", "index": 0 },
+        { "node": "TTS 配音与动态字幕轨", "type": "main", "index": 0 }
+      ]]
+    },
+    "卖点植入与洗稿重构": {
+      "main": [[{ "node": "多路线视频生成调度", "type": "main", "index": 0 }]]
+    },
+    "多路线视频生成调度": {
+      "main": [[{ "node": "9:16 竖屏成片封装交付", "type": "main", "index": 0 }]]
+    },
+    "TTS 配音与动态字幕轨": {
+      "main": [[{ "node": "9:16 竖屏成片封装交付", "type": "main", "index": 0 }]]
+    }
+  }
+}

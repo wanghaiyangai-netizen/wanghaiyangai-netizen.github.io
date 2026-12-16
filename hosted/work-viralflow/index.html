@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ViralFlow · 一键爆款视频复刻工坊</title>
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+  <meta name="description" content="一键解析爆款短视频的黄金3秒钩子、时间轴分镜与节奏结构，支持产品卖点替换、四路线AI复刻与实时9:16动态成片预览导出。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <!-- Top Studio Navigation -->
+  <header class="studio-header">
+    <div class="header-left">
+      <div class="brand-mark" aria-hidden="true">
+        <span class="rec-dot"></span>
+        <span>VF</span>
+      </div>
+      <div class="brand-copy">
+        <h1 class="brand-title">ViralFlow <span class="brand-sep">·</span> 一键爆款视频复刻工坊</h1>
+        <p class="brand-sub">拉片拆解 · 卖点洗稿 · 多路线 AI 复刻 · 实时 9:16 成片预演</p>
+      </div>
+    </div>
+
+    <nav class="pipeline-stepper" aria-label="复刻流程步骤">
+      <button type="button" class="step-pill is-active" data-step="1" id="step-btn-1">
+        <span class="step-num">01</span>
+        <span class="step-label">源片导入</span>
+      </button>
+      <span class="step-arrow" aria-hidden="true">→</span>
+      <button type="button" class="step-pill" data-step="2" id="step-btn-2">
+        <span class="step-num">02</span>
+        <span class="step-label">拉片拆解</span>
+      </button>
+      <span class="step-arrow" aria-hidden="true">→</span>
+      <button type="button" class="step-pill" data-step="3" id="step-btn-3">
+        <span class="step-num">03</span>
+        <span class="step-label">卖点改写</span>
+      </button>
+      <span class="step-arrow" aria-hidden="true">→</span>
+      <button type="button" class="step-pill" data-step="4" id="step-btn-4">
+        <span class="step-num">04</span>
+        <span class="step-label">合成出片</span>
+      </button>
+    </nav>
+
+    <div class="header-actions">
+      <button type="button" class="btn-ghost" id="btn-engine-settings" title="切换纯前端演示或连接本地 video_service.py">
+        <span class="status-led" id="engine-led"></span>
+        <span id="engine-mode-label">演示引擎</span>
+      </button>
+      <button type="button" class="btn-icon" id="btn-theme-toggle" title="切换明暗工作室主题" aria-label="切换主题">
+        <svg id="theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg id="theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:none"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Two-Column Studio -->
+  <main class="studio-workspace">
+    <!-- LEFT: Interactive Workflow Panels -->
+    <section class="workbench-col" aria-label="复刻工作台">
+      <!-- STEP 1: Source Input -->
+      <article class="panel step-panel is-visible" id="panel-step-1">
+        <div class="panel-head">
+          <div>
+            <span class="eyebrow">STEP 01 · SOURCE INGESTION</span>
+            <h2 class="panel-title">导入参考爆款视频</h2>
+          </div>
+          <span class="meta-tag">支持抖音 / 小红书 / B站链接或本地 MP4</span>
+        </div>
+
+        <div class="url-ingest-bar">
+          <input
+            type="url"
+            id="source-url-input"
+            class="text-input"
+            placeholder="粘贴爆款短视频链接，例如 https://v.douyin.com/viralflow-demo/"
+            value="https://v.douyin.com/3s-oil-control-demo/"
+          />
+          <button type="button" class="btn-primary" id="btn-parse-video">
+            <span class="btn-spinner" aria-hidden="true"></span>
+            <span class="btn-text">一键拉片拆解</span>
+          </button>
+        </div>
+
+        <div class="upload-dropzone" id="video-dropzone" tabindex="0" role="button" aria-label="点击或拖拽上传本地参考视频">
+          <input type="file" id="local-video-input" accept="video/mp4,video/webm,video/quicktime" hidden />
+          <div class="dropzone-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+          </div>
+          <div class="dropzone-copy">
+            <strong id="dropzone-title">拖拽本地参考视频到此处，或点击选择文件</strong>
+            <span id="dropzone-hint">支持 MP4 / WebM，自动读取真实时长并在右侧监视器逐帧预览</span>
+          </div>
+          <span class="dropzone-badge" id="dropzone-file-badge" hidden>已加载本地视频</span>
+        </div>
+
+        <div class="preset-section">
+          <div class="section-label-row">
+            <span class="section-label">爆款模板库 · 一键体验拉片</span>
+            <span class="section-hint">点击任意样本自动填充并拆解</span>
+          </div>
+          <div class="preset-grid" id="preset-grid">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </article>
+
+      <!-- STEP 2: Deconstruction & Timeline -->
+      <article class="panel step-panel" id="panel-step-2">
+        <div class="panel-head">
+          <div>
+            <span class="eyebrow">STEP 02 · VIRAL DECONSTRUCTION</span>
+            <h2 class="panel-title">爆款结构诊断与逐镜拆解</h2>
+          </div>
+          <button type="button" class="btn-primary btn-sm" id="btn-goto-step-3">下一步：替换卖点 →</button>
+        </div>
+
+        <!-- Metrics Strip -->
+        <div class="metrics-strip" id="diagnosis-metrics">
+          <!-- Rendered by JS -->
+        </div>
+
+        <!-- Pacing Curve -->
+        <div class="pacing-card">
+          <div class="pacing-head">
+            <span class="section-label">情绪张力与留存节奏曲线</span>
+            <span class="mono-meta" id="pacing-meta">4 个关键分镜 · 黄金 3 秒钩子</span>
+          </div>
+          <div class="pacing-chart-wrap" id="pacing-chart"></div>
+        </div>
+
+        <!-- Shot Breakdown List -->
+        <div class="shots-section">
+          <div class="section-label-row">
+            <span class="section-label">时间轴分镜列表</span>
+            <span class="section-hint">点击分镜卡同步定位右侧监视器</span>
+          </div>
+          <div class="shot-list" id="original-shot-list">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </article>
+
+      <!-- STEP 3: Product Rewrite & Route Config -->
+      <article class="panel step-panel" id="panel-step-3">
+        <div class="panel-head">
+          <div>
+            <span class="eyebrow">STEP 03 · SCRIPT REWRITE & PIPELINE</span>
+            <h2 class="panel-title">卖点替换与复刻路线配置</h2>
+          </div>
+          <button type="button" class="btn-ghost btn-sm" id="btn-back-step-2">← 返回拆解</button>
+        </div>
+
+        <div class="form-grid">
+          <label class="field">
+            <span class="field-label">你的产品 / 主题名称</span>
+            <input type="text" id="input-product-name" class="text-input" value="云感双萃控油精华露" placeholder="例如：便携冷萃咖啡杯 / AI 会议纪要插件" />
+          </label>
+          <label class="field">
+            <span class="field-label">目标受众</span>
+            <input type="text" id="input-audience" class="text-input" value="熬夜通勤的油头上班族" placeholder="例如：25-35岁职场效率党" />
+          </label>
+          <label class="field field-full">
+            <span class="field-label">核心卖点（用逗号分隔，自动植入中段高潮分镜）</span>
+            <input type="text" id="input-selling-points" class="text-input" value="3秒吸油蓬松, 0酒精不拔干, 72小时长效清爽" placeholder="卖点1, 卖点2, 卖点3" />
+          </label>
+          <label class="field">
+            <span class="field-label">口吻风格</span>
+            <select id="select-tone" class="select-input">
+              <option value="sharp">犀利干货 · 痛点直击</option>
+              <option value="bestie">闺蜜种草 · 真实分享</option>
+              <option value="editorial">沉浸质感 · 高级极简</option>
+              <option value="twist">幽默反转 · 强互动钩子</option>
+            </select>
+          </label>
+          <label class="field">
+            <span class="field-label">配音音色</span>
+            <select id="select-voice" class="select-input">
+              <option value="zh-energetic">活力女声 · 1.1x 快节奏</option>
+              <option value="zh-calm">质感男声 · 1.0x 沉稳解说</option>
+              <option value="zh-warm">自然种草 · 1.05x 亲和力</option>
+            </select>
+          </label>
+        </div>
+
+        <!-- 4 Generation Routes (aligned with video_service.py) -->
+        <div class="route-section">
+          <span class="section-label">选择 AI 视频生成路线</span>
+          <div class="route-grid" id="route-grid">
+            <button type="button" class="route-card is-selected" data-route="v2v_ref">
+              <div class="route-top">
+                <span class="route-code">v2v_ref</span>
+                <span class="route-tag">推荐</span>
+              </div>
+              <strong>参考视频风格重绘</strong>
+              <span>保留原片运镜与剪辑节奏，AI 替换主体与材质</span>
+            </button>
+            <button type="button" class="route-card" data-route="t2v">
+              <div class="route-top">
+                <span class="route-code">t2v</span>
+                <span class="route-tag">高自由度</span>
+              </div>
+              <strong>分镜文生视频</strong>
+              <span>按逐镜英文 Prompt 生成全新高清镜头并自动拼接</span>
+            </button>
+            <button type="button" class="route-card" data-route="tts_ffmpeg">
+              <div class="route-top">
+                <span class="route-code">tts_ffmpeg</span>
+                <span class="route-tag">极速低成本</span>
+              </div>
+              <strong>AI 配音 + 智能混剪</strong>
+              <span>TTS 语音合成 + 节拍卡点字幕与动态缩放合成</span>
+            </button>
+            <button type="button" class="route-card" data-route="digital_human">
+              <div class="route-top">
+                <span class="route-code">digital_human</span>
+                <span class="route-tag">口播带货</span>
+              </div>
+              <strong>数字人口播复刻</strong>
+              <span>复刻爆款话术与口播节奏，驱动数字人唇形同步</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="rewrite-action-bar">
+          <button type="button" class="btn-secondary" id="btn-rewrite-script">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+            一键 AI 洗稿重构分镜
+          </button>
+          <button type="button" class="btn-primary" id="btn-start-render">
+            开始合成复刻视频 →
+          </button>
+        </div>
+
+        <!-- Editable Rewritten Storyboard -->
+        <div class="shots-section">
+          <div class="section-label-row">
+            <span class="section-label">新脚本与 AI 画面提示词（支持直接微调）</span>
+            <span class="section-hint" id="rewrite-status-hint">已同步原片节奏结构</span>
+          </div>
+          <div class="rewritten-list" id="rewritten-shot-list">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </article>
+
+      <!-- STEP 4: Render & Export -->
+      <article class="panel step-panel" id="panel-step-4">
+        <div class="panel-head">
+          <div>
+            <span class="eyebrow">STEP 04 · RENDER & DELIVERY</span>
+            <h2 class="panel-title">成片合成与素材交付</h2>
+          </div>
+          <button type="button" class="btn-ghost btn-sm" id="btn-back-step-3">← 返回调整脚本</button>
+        </div>
+
+        <!-- Render Pipeline Progress -->
+        <div class="render-console" id="render-console">
+          <div class="render-console-head">
+            <div class="render-status-line">
+              <span class="render-badge" id="render-state-badge">准备就绪</span>
+              <span class="mono-meta" id="render-task-id">TASK: LOCAL-PREVIEW</span>
+            </div>
+            <span class="mono-meta" id="render-percent">100%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="render-progress-fill" style="width: 100%"></div>
+          </div>
+          <ul class="render-stages" id="render-stages">
+            <li data-stage="0" class="is-done"><span class="stage-dot"></span>拆解时间轴与卡点节拍对齐</li>
+            <li data-stage="1" class="is-done"><span class="stage-dot"></span>生成逐镜视觉画面与运镜关键帧</li>
+            <li data-stage="2" class="is-done"><span class="stage-dot"></span>合成动态字幕轨与声画同步</li>
+            <li data-stage="3" class="is-done"><span class="stage-dot"></span>封装 9:16 竖屏复刻成片</li>
+          </ul>
+        </div>
+
+        <!-- Delivery Actions -->
+        <div class="export-grid">
+          <button type="button" class="export-card is-accent" id="btn-record-webm">
+            <span class="export-title">录制并下载 .WebM 预览成片</span>
+            <span class="export-desc">浏览器实时录制右侧 9:16 动态分镜视频文件</span>
+          </button>
+          <button type="button" class="export-card" id="btn-export-json">
+            <span class="export-title">导出完整分镜包 (.JSON)</span>
+            <span class="export-desc">含时间码、中文口播、英文 Prompt 与路线参数</span>
+          </button>
+          <button type="button" class="export-card" id="btn-export-txt">
+            <span class="export-title">导出剪映 / 提词器文案 (.TXT)</span>
+            <span class="export-desc">按镜头分段排版，直接导入剪映图文成片</span>
+          </button>
+          <button type="button" class="export-card" id="btn-copy-prompts">
+            <span class="export-title">复制全套 AI 视频 Prompt</span>
+            <span class="export-desc">一键复制到可灵 / 即梦 / Runway / ComfyUI</span>
+          </button>
+        </div>
+
+        <!-- Payload Preview for video_service.py -->
+        <div class="api-preview-box">
+          <div class="section-label-row">
+            <span class="section-label">API 请求载荷预览（兼容 video_service.py）</span>
+            <button type="button" class="btn-link" id="btn-copy-payload">复制 JSON</button>
+          </div>
+          <pre class="code-block" id="api-payload-preview"></pre>
+        </div>
+      </article>
+    </section>
+
+    <!-- RIGHT: 9:16 Vertical Preview Monitor -->
+    <aside class="monitor-col" aria-label="9:16 竖屏实时监视器">
+      <div class="monitor-shell">
+        <div class="monitor-bar">
+          <div class="monitor-meta">
+            <span class="live-chip" id="monitor-mode-chip">STORYBOARD MONITOR</span>
+            <span class="mono-meta" id="monitor-timecode">00:00.0 / 00:30.0</span>
+          </div>
+          <div class="monitor-switches">
+            <button type="button" class="mini-toggle" id="btn-toggle-source-view" title="对比原片/复刻成片">复刻视图</button>
+            <button type="button" class="mini-toggle" id="btn-toggle-tts" title="开启浏览器语音朗读配音试听">配音: 关</button>
+          </div>
+        </div>
+
+        <div class="viewport-frame">
+          <canvas id="preview-canvas" width="540" height="960" aria-label="9:16 视频复刻实时渲染画布"></canvas>
+          <video id="native-video-player" playsinline muted loop hidden></video>
+          <div class="recording-pill" id="recording-indicator" hidden>
+            <span class="rec-dot"></span> 正在录制 WebM...
+          </div>
+        </div>
+
+        <!-- Transport Controls -->
+        <div class="transport-bar">
+          <button type="button" class="play-btn" id="btn-play-pause" aria-label="播放或暂停">
+            <svg id="icon-play" width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+            <svg id="icon-pause" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" style="display:none"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+          </button>
+          <div class="timeline-scrubber" id="timeline-scrubber">
+            <div class="timeline-segments" id="timeline-segments"></div>
+            <div class="timeline-playhead" id="timeline-playhead" style="left: 0%"></div>
+          </div>
+          <span class="mono-meta shot-counter" id="monitor-shot-badge">S01/04</span>
+        </div>
+
+        <!-- Current Shot Inspector -->
+        <div class="shot-inspector">
+          <div class="inspector-head">
+            <span class="inspector-label" id="inspector-shot-title">镜 01 · 黄金 3 秒钩子</span>
+            <span class="mono-meta" id="inspector-camera">特写急推 · 0-3s</span>
+          </div>
+          <p class="inspector-script" id="inspector-script-text"></p>
+          <div class="inspector-prompt-row">
+            <span class="prompt-tag">PROMPT</span>
+            <p class="inspector-prompt" id="inspector-prompt-text"></p>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Engine Settings Modal -->
+  <div class="modal-backdrop" id="engine-modal" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="engine-modal-title">
+      <div class="modal-head">
+        <div>
+          <span class="eyebrow">ENGINE CONFIGURATION</span>
+          <h3 id="engine-modal-title">推理引擎与本地后端设置</h3>
+        </div>
+        <button type="button" class="btn-icon" id="btn-close-modal" aria-label="关闭设置">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="mode-switch-group">
+          <button type="button" class="mode-option is-active" data-mode="demo" id="mode-btn-demo">
+            <strong>纯前端交互演示模式（推荐线上体验）</strong>
+            <span>无需后端服务，内置拉片引擎、动态洗稿、Canvas 9:16 实时渲染与 WebM 成片录制。</span>
+          </button>
+          <button type="button" class="mode-option" data-mode="backend" id="mode-btn-backend">
+            <strong>连接本地 FastAPI 后端（video_service.py）</strong>
+            <span>直接请求本地 <code>/api/video/parse</code>、<code>/api/video/create</code> 与轮询状态接口，生成真实视频。</span>
+          </button>
+        </div>
+
+        <label class="field" id="backend-url-field">
+          <span class="field-label">后端服务地址</span>
+          <div class="inline-field">
+            <input type="url" id="input-backend-url" class="text-input" value="http://localhost:8000" placeholder="http://localhost:8000" />
+            <button type="button" class="btn-secondary" id="btn-test-backend">检测连通性</button>
+          </div>
+          <span class="field-hint" id="backend-test-result">启动本地 video_service.py 后可点击检测（支持 CORS）。</span>
+        </label>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn-primary" id="btn-save-engine">保存并应用</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-host" id="toast-host" aria-live="polite"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,1504 @@
+(() => {
+  'use strict';
+
+  /* =========================================================
+     1. Curated Viral Presets (Built-in Reference Library)
+     ========================================================= */
+  const PRESETS = [
+    {
+      id: 'oil-control',
+      category: '美妆个护 · 痛点反转',
+      title: '3秒控油蓬松测评',
+      url: 'https://v.douyin.com/3s-oil-control-demo/',
+      duration: 28,
+      hookScore: '96 / 100',
+      completionEst: '64.2%',
+      bpm: '124 BPM',
+      cutsPerMin: '18 切/分',
+      hookSummary: '前 3 秒特写油头贴头皮 + 强反问钩子，随后 3 场景快切实测对比',
+      curve: [32, 92, 74, 86, 95, 78, 88],
+      defaultProduct: {
+        name: '云感双萃控油精华露',
+        audience: '熬夜通勤的油头上班族',
+        points: '3秒吸油蓬松, 0酒精不拔干, 72小时长效清爽',
+        tone: 'sharp',
+      },
+      shots: [
+        {
+          id: 's1',
+          start: 0,
+          end: 4,
+          role: '黄金 3 秒钩子',
+          camera: '微距特写急推',
+          visualStyle: 'hook',
+          palette: ['#181412', '#d9532f', '#f4ede1'],
+          originalScript: '早上刚洗的头，下午两点就油成条形码？先别急着换洗发水！',
+          visualCue: '近景特写扁塌发根，红框警示标弹出 + 清脆卡点音效',
+          originalPrompt: 'Macro close-up dolly-in shot of flat oily hair under harsh office light, editorial contrast, warm tungsten and terracotta accents, 9:16 vertical, 35mm cinema lens',
+        },
+        {
+          id: 's2',
+          start: 4,
+          end: 12,
+          role: '痛点放大 + 核心演示',
+          camera: '左右分屏快切',
+          visualStyle: 'split',
+          palette: ['#1b1e1c', '#2b8a78', '#f0ece3'],
+          originalScript: '传统干发喷雾越喷越白还堵毛囊，看看这个微米级控油水雾，轻轻一喷抓两下。',
+          visualCue: '左屏白色粉块残留 vs 右屏清透水雾瞬间蓬松对比',
+          originalPrompt: 'Split-screen vertical commercial shot, ultra-fine translucent mist spraying gently in slow motion, crisp morning sunlight, tactile clean aesthetic, 60fps',
+        },
+        {
+          id: 's3',
+          start: 12,
+          end: 21,
+          role: '实测证明 + 卖点堆叠',
+          camera: '手持跟拍 + 数据浮层',
+          visualStyle: 'proof',
+          palette: ['#1d1916', '#c97b28', '#f6f1e7'],
+          originalScript: '吸油纸实测零残留，不含酒精不刺激头皮，地铁挤一天发顶依然高颅顶。',
+          visualCue: '吸油纸按压特写 + 3 项核心指标动态标签依次浮现',
+          originalPrompt: 'Minimalist studio tabletop shot of amber glass serum bottle on warm stone with crisp diagonal sunlight shadow, subtle floating micro-droplets, Braun industrial style',
+        },
+        {
+          id: 's4',
+          start: 21,
+          end: 28,
+          role: '情绪收口 + 评论引导',
+          camera: '中景定格缓拉',
+          visualStyle: 'cta',
+          palette: ['#161413', '#d9532f', '#faf5ec'],
+          originalScript: '同样是油头星人，你会为了早上多睡二十分钟试试它吗？评论区告诉我。',
+          visualCue: '轻盈甩发定格 + 底部极简胶囊引导条渐显',
+          originalPrompt: 'Editorial portrait slow pull-back, breezy sunlit apartment window, effortless airy volume hair movement, warm ivory highlights, cinematic 35mm grain',
+        },
+      ],
+    },
+    {
+      id: 'ai-meeting',
+      category: '效率工具 · 职场干货',
+      title: 'AI 会议纪要神器',
+      url: 'https://v.douyin.com/ai-meeting-brief-demo/',
+      duration: 26,
+      hookScore: '94 / 100',
+      completionEst: '61.8%',
+      bpm: '118 BPM',
+      cutsPerMin: '16 切/分',
+      hookSummary: '加班整理纪要痛点开场，中段录屏加速对比，结尾留资料口令转化',
+      curve: [28, 89, 70, 84, 93, 81, 90],
+      defaultProduct: {
+        name: 'PulseNote AI 会议副驾',
+        audience: '每天开 3 场会的产品经理与团队负责人',
+        points: '实时区分发言人, 30秒生成待办清单, 一键同步飞书与 Notion',
+        tone: 'sharp',
+      },
+      shots: [
+        {
+          id: 's1',
+          start: 0,
+          end: 4,
+          role: '痛点暴击开场',
+          camera: '俯拍桌面急切',
+          visualStyle: 'hook',
+          palette: ['#141618', '#d9532f', '#f4efe6'],
+          originalScript: '开会一小时，整理纪要两小时？这都 2026 年了，别再手敲会议记录了！',
+          visualCue: '深夜办公桌密密麻麻笔记 vs 红色删除线划过',
+          originalPrompt: 'Top-down moody desk shot at dusk, cluttered notebook and glowing laptop screen, dramatic warm desk lamp shadow, fast push-in camera movement, 9:16 vertical',
+        },
+        {
+          id: 's2',
+          start: 4,
+          end: 12,
+          role: '解决方案演示',
+          camera: '屏幕微距推镜',
+          visualStyle: 'split',
+          palette: ['#151a19', '#2b8a78', '#f2eee6'],
+          originalScript: '打开这个桌面轻插件，开会时自动识别每个发言人，关键决策实时标亮。',
+          visualCue: '声波实时跳动转化为结构化要点卡片的动效特写',
+          originalPrompt: 'Clean UI motion graphic showcase on dark matte display, minimal amber soundwave transforming into crisp structured editorial cards, shallow depth of field',
+        },
+        {
+          id: 's3',
+          start: 12,
+          end: 20,
+          role: '效率对比证明',
+          camera: '三段节奏快切',
+          visualStyle: 'proof',
+          palette: ['#1a1714', '#c97b28', '#f7f2e8'],
+          originalScript: '散会 30 秒直接出待办清单、责任人和截止时间，一键推送到飞书群。',
+          visualCue: '倒计时 30s 结束瞬间生成完整复盘表并同步推送',
+          originalPrompt: 'Minimalist workspace with warm afternoon light, sleek aluminum laptop displaying crisp task checklist syncing across devices, Dieter Rams editorial framing',
+        },
+        {
+          id: 's4',
+          start: 20,
+          end: 26,
+          role: '福利口令转化',
+          camera: '正景稳镜收尾',
+          visualStyle: 'cta',
+          palette: ['#161413', '#d9532f', '#f9f4eb'],
+          originalScript: '我已经把免费配置模板整理好了，评论区扣「纪要」直接领走提效。',
+          visualCue: '合上电脑准点下班 + 醒目关键词卡片浮现',
+          originalPrompt: 'Person closing laptop calmly in golden hour studio light, warm coffee cup beside keyboard, serene editorial lifestyle cinematography, 9:16 vertical',
+        },
+      ],
+    },
+    {
+      id: 'cold-brew',
+      category: '生活方式 · 质感种草',
+      title: '便携冷萃杯 ASMR',
+      url: 'https://www.xiaohongshu.com/explore/coldbrew-asmr',
+      duration: 24,
+      hookScore: '95 / 100',
+      completionEst: '68.5%',
+      bpm: '104 BPM',
+      cutsPerMin: '14 切/分',
+      hookSummary: '冰块入杯 ASMR 声音先声夺人，氛围感慢镜建立向往，最后算账促单',
+      curve: [40, 94, 82, 85, 91, 84, 89],
+      defaultProduct: {
+        name: 'NoonCup 真空冷萃随行杯',
+        audience: '每天离不开冰美式的都市通勤族',
+        points: '60秒微压萃取, 12小时锁冰保冷, 3元还原精品咖啡馆风味',
+        tone: 'editorial',
+      },
+      shots: [
+        {
+          id: 's1',
+          start: 0,
+          end: 4,
+          role: 'ASMR 感官钩子',
+          camera: '升格慢镜特写',
+          visualStyle: 'hook',
+          palette: ['#171311', '#c97b28', '#f5efe4'],
+          originalScript: '听这个声音——每天省下 28 块，在工位 60 秒做出咖啡馆级冰美式。',
+          visualCue: '晶莹冰块落入琥珀色冷萃液，水花慢镜头溅起',
+          originalPrompt: '120fps slow motion macro of crystal ice cubes dropping into amber cold brew coffee, golden morning sunbeam refraction, tactile editorial film look, 9:16',
+        },
+        {
+          id: 's2',
+          start: 4,
+          end: 11,
+          role: '极简操作演示',
+          camera: '平滑横移跟拍',
+          visualStyle: 'split',
+          palette: ['#181c1a', '#2b8a78', '#f3eee4'],
+          originalScript: '不用插电也不用等一整晚，加粉倒冰水，轻按微压萃取，油脂瞬间拉满。',
+          visualCue: '单手旋盖按压动作，深褐色浓萃液缓缓下沉扩散',
+          originalPrompt: 'Minimalist matte ceramic and brushed steel travel tumbler on travertine stone, rich espresso crema swirling into iced water, soft directional window light',
+        },
+        {
+          id: 's3',
+          start: 11,
+          end: 18,
+          role: '场景代入 + 算账',
+          camera: '通勤外景切换',
+          visualStyle: 'proof',
+          palette: ['#1b1815', '#d9532f', '#f7f2e9'],
+          originalScript: '12 小时锁冰不化水，一杯成本不到三块钱，装包里倒置也滴水不漏。',
+          visualCue: '清晨地铁/办公桌/户外露营 3 场景无缝转场',
+          originalPrompt: 'Sunlit architectural concrete walkway, hand carrying minimalist matte charcoal tumbler, warm morning shadows, Japanese magazine editorial cinematography',
+        },
+        {
+          id: 's4',
+          start: 18,
+          end: 24,
+          role: '氛围定格引导',
+          camera: '静物构图定格',
+          visualStyle: 'cta',
+          palette: ['#151312', '#c97b28', '#faf5ec'],
+          originalScript: '早八人的续命仪式感，这杯冰美式你打几分？同款配方放在置顶了。',
+          visualCue: '杯身水珠微距定格 + 温暖衬线字幕浮现',
+          originalPrompt: 'Still life hero shot of cold brew tumbler with fine condensation droplets on warm linen cloth, crisp diagonal sunlight shadow, subtle film grain, 9:16',
+        },
+      ],
+    },
+  ];
+
+  const ROUTE_META = {
+    v2v_ref: {
+      name: '参考视频风格重绘 (V2V)',
+      promptSuffix: 'video-to-video motion transfer, preserving original camera rhythm and cut timing, high temporal consistency',
+    },
+    t2v: {
+      name: '分镜文生视频 (T2V)',
+      promptSuffix: 'cinematic text-to-video generation, 4K tactile film grain, smooth camera choreography, 9:16 vertical',
+    },
+    tts_ffmpeg: {
+      name: 'AI 配音 + 智能混剪 (TTS+FFmpeg)',
+      promptSuffix: 'beat-synced dynamic B-roll montage, crisp kinetic subtitle overlay, fast editorial jump cuts',
+    },
+    digital_human: {
+      name: '数字人口播复刻 (Digital Human)',
+      promptSuffix: 'studio talking-head presenter framing, natural micro-expressions, synchronized lip-sync and gesture rhythm',
+    },
+  };
+
+  /* =========================================================
+     2. Application State
+     ========================================================= */
+  const state = {
+    currentStep: 1,
+    activePresetId: 'oil-control',
+    sourceUrl: PRESETS[0].url,
+    localVideoUrl: null,
+    localVideoDuration: null,
+    localVideoName: '',
+    duration: PRESETS[0].duration,
+    diagnosis: null,
+    originalShots: [],
+    rewrittenShots: [],
+    productName: PRESETS[0].defaultProduct.name,
+    audience: PRESETS[0].defaultProduct.audience,
+    sellingPoints: PRESETS[0].defaultProduct.points,
+    tone: PRESETS[0].defaultProduct.tone,
+    voiceId: 'zh-energetic',
+    route: 'v2v_ref',
+    // Playback & monitor
+    isPlaying: true,
+    viewMode: 'clone', // 'clone' | 'original'
+    ttsEnabled: false,
+    currentTime: 0,
+    activeShotIdx: 0,
+    lastSpokenShotIdx: -1,
+    isRecording: false,
+    // Engine mode
+    engineMode: 'demo', // 'demo' | 'backend'
+    backendUrl: 'http://localhost:8000',
+    lastTaskId: 'LOCAL-PREVIEW',
+    backendVideoUrl: null,
+  };
+
+  /* =========================================================
+     3. DOM References
+     ========================================================= */
+  const $ = (id) => document.getElementById(id);
+
+  const dom = {
+    stepBtns: [1, 2, 3, 4].map((n) => $(`step-btn-${n}`)),
+    panels: [1, 2, 3, 4].map((n) => $(`panel-step-${n}`)),
+    sourceUrlInput: $('source-url-input'),
+    btnParseVideo: $('btn-parse-video'),
+    videoDropzone: $('video-dropzone'),
+    localVideoInput: $('local-video-input'),
+    dropzoneTitle: $('dropzone-title'),
+    dropzoneHint: $('dropzone-hint'),
+    dropzoneFileBadge: $('dropzone-file-badge'),
+    presetGrid: $('preset-grid'),
+    diagnosisMetrics: $('diagnosis-metrics'),
+    pacingMeta: $('pacing-meta'),
+    pacingChart: $('pacing-chart'),
+    originalShotList: $('original-shot-list'),
+    btnGotoStep3: $('btn-goto-step-3'),
+    btnBackStep2: $('btn-back-step-2'),
+    btnBackStep3: $('btn-back-step-3'),
+    inputProductName: $('input-product-name'),
+    inputAudience: $('input-audience'),
+    inputSellingPoints: $('input-selling-points'),
+    selectTone: $('select-tone'),
+    selectVoice: $('select-voice'),
+    routeGrid: $('route-grid'),
+    btnRewriteScript: $('btn-rewrite-script'),
+    btnStartRender: $('btn-start-render'),
+    rewriteStatusHint: $('rewrite-status-hint'),
+    rewrittenShotList: $('rewritten-shot-list'),
+    renderStateBadge: $('render-state-badge'),
+    renderTaskId: $('render-task-id'),
+    renderPercent: $('render-percent'),
+    renderProgressFill: $('render-progress-fill'),
+    renderStages: $('render-stages'),
+    btnRecordWebm: $('btn-record-webm'),
+    btnExportJson: $('btn-export-json'),
+    btnExportTxt: $('btn-export-txt'),
+    btnCopyPrompts: $('btn-copy-prompts'),
+    btnCopyPayload: $('btn-copy-payload'),
+    apiPayloadPreview: $('api-payload-preview'),
+    // Monitor
+    monitorModeChip: $('monitor-mode-chip'),
+    monitorTimecode: $('monitor-timecode'),
+    btnToggleSourceView: $('btn-toggle-source-view'),
+    btnToggleTts: $('btn-toggle-tts'),
+    canvas: $('preview-canvas'),
+    nativeVideo: $('native-video-player'),
+    recordingIndicator: $('recording-indicator'),
+    btnPlayPause: $('btn-play-pause'),
+    iconPlay: $('icon-play'),
+    iconPause: $('icon-pause'),
+    timelineScrubber: $('timeline-scrubber'),
+    timelineSegments: $('timeline-segments'),
+    timelinePlayhead: $('timeline-playhead'),
+    monitorShotBadge: $('monitor-shot-badge'),
+    inspectorShotTitle: $('inspector-shot-title'),
+    inspectorCamera: $('inspector-camera'),
+    inspectorScriptText: $('inspector-script-text'),
+    inspectorPromptText: $('inspector-prompt-text'),
+    // Header & Modal
+    btnEngineSettings: $('btn-engine-settings'),
+    engineLed: $('engine-led'),
+    engineModeLabel: $('engine-mode-label'),
+    btnThemeToggle: $('btn-theme-toggle'),
+    themeIconMoon: $('theme-icon-moon'),
+    themeIconSun: $('theme-icon-sun'),
+    engineModal: $('engine-modal'),
+    btnCloseModal: $('btn-close-modal'),
+    modeBtnDemo: $('mode-btn-demo'),
+    modeBtnBackend: $('mode-btn-backend'),
+    inputBackendUrl: $('input-backend-url'),
+    btnTestBackend: $('btn-test-backend'),
+    backendTestResult: $('backend-test-result'),
+    btnSaveEngine: $('btn-save-engine'),
+    toastHost: $('toast-host'),
+  };
+
+  const ctx = dom.canvas.getContext('2d');
+
+  /* =========================================================
+     4. Helpers & Toast
+     ========================================================= */
+  function showToast(message) {
+    const el = document.createElement('div');
+    el.className = 'toast-item';
+    el.textContent = message;
+    dom.toastHost.appendChild(el);
+    setTimeout(() => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(6px)';
+      el.style.transition = 'all 200ms ease';
+      setTimeout(() => el.remove(), 220);
+    }, 2600);
+  }
+
+  function formatTime(sec) {
+    const s = Math.max(0, sec);
+    const mins = Math.floor(s / 60);
+    const rem = s % 60;
+    return `${String(mins).padStart(2, '0')}:${rem.toFixed(1).padStart(4, '0')}`;
+  }
+
+  function escapeHtml(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function getActiveShots() {
+    return state.viewMode === 'original' ? state.originalShots : state.rewrittenShots;
+  }
+
+  /* =========================================================
+     5. Smart Script Rewrite Engine (Client-Side)
+     ========================================================= */
+  function generateRewrittenShots(silent = false) {
+    const product = (state.productName || '你的核心产品').trim();
+    const audience = (state.audience || '追求高效的年轻人').trim();
+    const points = (state.sellingPoints || '极致体验, 省时省力, 高颜值质感')
+      .split(/[,，、;；]/)
+      .map((s) => s.trim())
+      .filter(Boolean);
+
+    const p1 = points[0] || '核心亮点一';
+    const p2 = points[1] || points[0] || '细节体验升级';
+    const p3 = points[2] || '长效稳定表现';
+
+    const toneTemplates = {
+      sharp: [
+        `还在为老办法踩坑？专为${audience}设计的「${product}」，3秒直接改观！`,
+        `别再被花哨噱头交智商税了，实测「${product}」核心优势：${p1}，一上手差距立现。`,
+        `细节拉满：${p2}，同时做到${p3}，日常高频场景直接省下一半精力。`,
+        `如果你也是${audience}，这波「${product}」值不值得冲？评论区聊聊你的痛点。`,
+      ],
+      bestie: [
+        `姐妹们听我一句劝！最近挖到的宝藏「${product}」，简直是${audience}的救星。`,
+        `我本来也没抱太大希望，结果一试它的「${p1}」，当场被惊艳到了！`,
+        `最戳我的是${p2}，而且${p3}，用了一整周完全离不开手。`,
+        `真心安利给同样是${audience}的你们，同款笔记我放评论区啦，记得收藏！`,
+      ],
+      editorial: [
+        `当日常回到克制与纯粹——认识「${product}」，为${audience}重塑每一刻秩序。`,
+        `摒弃冗余步骤，专注「${p1}」，在三秒之内呈现肉眼可见的质感跃迁。`,
+        `从「${p2}」到「${p3}」，每一处细节都经得起长时间的真实使用考验。`,
+        `好的设计无需喧哗。关于「${product}」的使用灵感，欢迎在评论区交流。`,
+      ],
+      twist: [
+        `千万别买「${product}」……除非你真的想彻底告别${audience}每天最头疼的麻烦！`,
+        `朋友吐槽我乱花钱，结果亲眼看到它「${p1}」的效果后，反手就要了链接。`,
+        `更离谱的是不仅${p2}，还能稳稳做到${p3}，性价比直接拉爆。`,
+        `说真的，早用早享受！评论区扣「实测」，把完整避坑攻略发给你。`,
+      ],
+    };
+
+    const scripts = toneTemplates[state.tone] || toneTemplates.sharp;
+    const routeSuffix = ROUTE_META[state.route]?.promptSuffix || '';
+
+    state.rewrittenShots = state.originalShots.map((shot, idx) => {
+      const script = scripts[idx] || shot.originalScript;
+      const prompt = `${shot.originalPrompt}, featuring "${product}" for ${audience}, highlighting ${points[idx % points.length] || p1}, ${routeSuffix}`;
+      return {
+        ...shot,
+        script,
+        prompt,
+      };
+    });
+
+    renderRewrittenShots();
+    renderApiPayload();
+    updateInspector();
+    if (!silent) {
+      dom.rewriteStatusHint.textContent = `已按「${ROUTE_META[state.route].name}」重构 ${state.rewrittenShots.length} 个分镜`;
+      showToast('已一键完成卖点植入与分镜洗稿');
+    }
+  }
+
+  /* =========================================================
+     6. Preset & Source Ingestion
+     ========================================================= */
+  function loadPreset(presetId, jumpToStep = false) {
+    const preset = PRESETS.find((p) => p.id === presetId) || PRESETS[0];
+    state.activePresetId = preset.id;
+    state.sourceUrl = preset.url;
+    state.duration = state.localVideoDuration || preset.duration;
+    state.diagnosis = {
+      hookScore: preset.hookScore,
+      completionEst: preset.completionEst,
+      bpm: preset.bpm,
+      cutsPerMin: preset.cutsPerMin,
+      curve: preset.curve,
+      hookSummary: preset.hookSummary,
+    };
+
+    // Scale shot timings proportionally if a local video was loaded
+    const scale = state.duration / preset.duration;
+    state.originalShots = preset.shots.map((s) => ({
+      ...s,
+      start: Number((s.start * scale).toFixed(1)),
+      end: Number((s.end * scale).toFixed(1)),
+      script: s.originalScript,
+      prompt: s.originalPrompt,
+    }));
+
+    dom.sourceUrlInput.value = preset.url;
+    state.productName = preset.defaultProduct.name;
+    state.audience = preset.defaultProduct.audience;
+    state.sellingPoints = preset.defaultProduct.points;
+    state.tone = preset.defaultProduct.tone;
+
+    dom.inputProductName.value = state.productName;
+    dom.inputAudience.value = state.audience;
+    dom.inputSellingPoints.value = state.sellingPoints;
+    dom.selectTone.value = state.tone;
+
+    state.currentTime = 0;
+    state.activeShotIdx = 0;
+    state.backendVideoUrl = null;
+
+    renderPresets();
+    renderDiagnosis();
+    renderOriginalShots();
+    generateRewrittenShots(true);
+    renderTimelineSegments();
+    updateInspector();
+
+    if (jumpToStep) {
+      goToStep(2);
+    }
+  }
+
+  async function handleParseVideo() {
+    const url = dom.sourceUrlInput.value.trim();
+    if (!url && !state.localVideoUrl) {
+      showToast('请先输入参考视频链接，或选择一个爆款模板');
+      return;
+    }
+    state.sourceUrl = url || `local://${state.localVideoName}`;
+    dom.btnParseVideo.classList.add('is-loading');
+    dom.btnParseVideo.disabled = true;
+
+    try {
+      if (state.engineMode === 'backend') {
+        const res = await fetch(`${state.backendUrl.replace(/\/$/, '')}/api/video/parse`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ video_url: state.sourceUrl }),
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        applyBackendParseResult(data);
+        showToast('已通过本地 video_service.py 完成视频拉片解析');
+      } else {
+        await new Promise((r) => setTimeout(r, 550));
+        // Keep current preset structure or match URL keywords
+        const matched = PRESETS.find((p) => url.includes(p.id) || url === p.url);
+        if (matched && matched.id !== state.activePresetId) {
+          loadPreset(matched.id, false);
+        } else {
+          renderDiagnosis();
+          renderOriginalShots();
+          generateRewrittenShots(true);
+        }
+        showToast('拉片拆解完成：已提取黄金 3 秒钩子与分镜节奏');
+      }
+      goToStep(2);
+    } catch (err) {
+      showToast(`本地后端解析失败（${err.message}），已自动回退演示引擎`);
+      renderDiagnosis();
+      renderOriginalShots();
+      generateRewrittenShots(true);
+      goToStep(2);
+    } finally {
+      dom.btnParseVideo.classList.remove('is-loading');
+      dom.btnParseVideo.disabled = false;
+    }
+  }
+
+  function applyBackendParseResult(data) {
+    const totalDur = Number(data.duration_sec) || 30;
+    state.duration = totalDur;
+    const rawShots = Array.isArray(data.shot_breakdown) && data.shot_breakdown.length
+      ? data.shot_breakdown
+      : ['0-4秒：黄金钩子开场', '4-18秒：核心场景快切对比', '18-30秒：卖点总结与行动引导'];
+    const segDur = totalDur / rawShots.length;
+    const styles = ['hook', 'split', 'proof', 'cta'];
+    const palettes = [
+      ['#181412', '#d9532f', '#f4ede1'],
+      ['#1b1e1c', '#2b8a78', '#f0ece3'],
+      ['#1d1916', '#c97b28', '#f6f1e7'],
+      ['#161413', '#d9532f', '#faf5ec'],
+    ];
+
+    state.originalShots = rawShots.map((desc, idx) => ({
+      id: `b${idx + 1}`,
+      start: Number((idx * segDur).toFixed(1)),
+      end: Number(((idx + 1) * segDur).toFixed(1)),
+      role: `后端解析分镜 0${idx + 1}`,
+      camera: '自动识别运镜',
+      visualStyle: styles[idx % styles.length],
+      palette: palettes[idx % palettes.length],
+      originalScript: idx === 0 && data.transcript ? data.transcript : desc,
+      script: idx === 0 && data.transcript ? data.transcript : desc,
+      visualCue: desc,
+      originalPrompt: `Editorial 9:16 vertical video shot ${idx + 1}, matching reference rhythm, warm natural lighting`,
+      prompt: `Editorial 9:16 vertical video shot ${idx + 1}, matching reference rhythm, warm natural lighting`,
+    }));
+
+    state.diagnosis = {
+      hookScore: '93 / 100',
+      completionEst: '62.5%',
+      bpm: '120 BPM',
+      cutsPerMin: `${Math.round((rawShots.length / totalDur) * 60)} 切/分`,
+      curve: [35, 90, 76, 85, 92, 82, 88],
+      hookSummary: `已接入后端解析：${data.source_url || state.sourceUrl}`,
+    };
+
+    renderDiagnosis();
+    renderOriginalShots();
+    generateRewrittenShots(true);
+    renderTimelineSegments();
+    updateInspector();
+  }
+
+  /* =========================================================
+     7. Rendering UI Panels
+     ========================================================= */
+  function goToStep(stepNum) {
+    state.currentStep = stepNum;
+    dom.stepBtns.forEach((btn, idx) => {
+      const n = idx + 1;
+      btn.classList.toggle('is-active', n === stepNum);
+      btn.classList.toggle('is-completed', n < stepNum);
+    });
+    dom.panels.forEach((panel, idx) => {
+      panel.classList.toggle('is-visible', idx + 1 === stepNum);
+    });
+    if (stepNum === 4) {
+      renderApiPayload();
+    }
+  }
+
+  function renderPresets() {
+    dom.presetGrid.innerHTML = PRESETS.map((p) => `
+      <button type="button" class="preset-card ${p.id === state.activePresetId ? 'is-selected' : ''}" data-preset="${p.id}">
+        <div class="preset-top">
+          <span class="preset-cat">${escapeHtml(p.category)}</span>
+          <span class="preset-dur">${p.duration}s</span>
+        </div>
+        <div class="preset-title">${escapeHtml(p.title)}</div>
+        <div class="preset-hook">${escapeHtml(p.hookSummary)}</div>
+        <div class="preset-stats">
+          <span>钩子 ${p.hookScore}</span>
+          <span>完播 ${p.completionEst}</span>
+        </div>
+      </button>
+    `).join('');
+
+    dom.presetGrid.querySelectorAll('.preset-card').forEach((card) => {
+      card.addEventListener('click', () => {
+        loadPreset(card.dataset.preset, true);
+        showToast(`已加载爆款样本：${PRESETS.find((x) => x.id === card.dataset.preset).title}`);
+      });
+    });
+  }
+
+  function renderDiagnosis() {
+    const d = state.diagnosis;
+    if (!d) return;
+    dom.diagnosisMetrics.innerHTML = `
+      <div class="metric-box">
+        <span class="metric-label">黄金 3 秒钩子分</span>
+        <span class="metric-value is-accent">${escapeHtml(d.hookScore)}</span>
+      </div>
+      <div class="metric-box">
+        <span class="metric-label">预估完播率</span>
+        <span class="metric-value">${escapeHtml(d.completionEst)}</span>
+      </div>
+      <div class="metric-box">
+        <span class="metric-label">BGM 节拍律动</span>
+        <span class="metric-value">${escapeHtml(d.bpm)}</span>
+      </div>
+      <div class="metric-box">
+        <span class="metric-label">平均剪辑密度</span>
+        <span class="metric-value">${escapeHtml(d.cutsPerMin)}</span>
+      </div>
+    `;
+
+    dom.pacingMeta.textContent = `${state.originalShots.length} 个核心分镜 · 总时长 ${state.duration}s`;
+
+    // Build SVG Tension Sparkline
+    const pts = d.curve || [30, 90, 75, 85, 94, 80, 88];
+    const w = 520;
+    const h = 76;
+    const padX = 12;
+    const padY = 10;
+    const stepX = (w - padX * 2) / (pts.length - 1);
+    const coords = pts.map((v, i) => [
+      padX + i * stepX,
+      h - padY - ((v / 100) * (h - padY * 2)),
+    ]);
+    const pathD = coords.map((c, i) => `${i === 0 ? 'M' : 'L'} ${c[0].toFixed(1)} ${c[1].toFixed(1)}`).join(' ');
+    const areaD = `${pathD} L ${coords[coords.length - 1][0].toFixed(1)} ${h - padY} L ${coords[0][0].toFixed(1)} ${h - padY} Z`;
+
+    dom.pacingChart.innerHTML = `
+      <svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-label="情绪张力曲线">
+        <defs>
+          <linearGradient id="curveGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.28" />
+            <stop offset="100%" stop-color="var(--accent)" stop-opacity="0.02" />
+          </linearGradient>
+        </defs>
+        <path d="${areaD}" fill="url(#curveGrad)" />
+        <path d="${pathD}" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+        ${coords.map((c, i) => `<circle cx="${c[0].toFixed(1)}" cy="${c[1].toFixed(1)}" r="${i === 1 ? 4.5 : 3}" fill="var(--bg-surface)" stroke="var(--accent)" stroke-width="2" />`).join('')}
+      </svg>
+    `;
+  }
+
+  function renderOriginalShots() {
+    dom.originalShotList.innerHTML = state.originalShots.map((shot, idx) => `
+      <div class="shot-card ${idx === state.activeShotIdx ? 'is-active' : ''}" data-shot-idx="${idx}">
+        <div class="shot-card-head">
+          <div class="shot-badge-group">
+            <span class="shot-time">${shot.start}s - ${shot.end}s</span>
+            <span class="shot-role">镜 0${idx + 1} · ${escapeHtml(shot.role)}</span>
+          </div>
+          <span class="shot-camera">${escapeHtml(shot.camera)}</span>
+        </div>
+        <p class="shot-script">“${escapeHtml(shot.originalScript)}”</p>
+        <p class="shot-visual">画面结构：${escapeHtml(shot.visualCue)}</p>
+      </div>
+    `).join('');
+
+    dom.originalShotList.querySelectorAll('.shot-card').forEach((el) => {
+      el.addEventListener('click', () => {
+        const idx = Number(el.dataset.shotIdx);
+        jumpToShot(idx);
+      });
+    });
+  }
+
+  function renderRewrittenShots() {
+    dom.rewrittenShotList.innerHTML = state.rewrittenShots.map((shot, idx) => `
+      <div class="rewrite-card ${idx === state.activeShotIdx ? 'is-active' : ''}" data-shot-idx="${idx}">
+        <div class="shot-card-head">
+          <div class="shot-badge-group">
+            <span class="shot-time">${shot.start}s - ${shot.end}s</span>
+            <span class="shot-role">镜 0${idx + 1} · ${escapeHtml(shot.role)}</span>
+          </div>
+          <span class="shot-camera">${escapeHtml(shot.camera)}</span>
+        </div>
+        <div>
+          <label class="rewrite-field-label" for="rw-script-${idx}">复刻口播与字幕文案</label>
+          <textarea class="textarea-input rw-script-input" id="rw-script-${idx}" data-idx="${idx}">${escapeHtml(shot.script)}</textarea>
+        </div>
+        <div>
+          <label class="rewrite-field-label" for="rw-prompt-${idx}">AI 视频生成英文 Prompt</label>
+          <textarea class="textarea-input prompt-input rw-prompt-input" id="rw-prompt-${idx}" data-idx="${idx}">${escapeHtml(shot.prompt)}</textarea>
+        </div>
+      </div>
+    `).join('');
+
+    dom.rewrittenShotList.querySelectorAll('.rewrite-card').forEach((card) => {
+      card.addEventListener('click', () => {
+        const idx = Number(card.dataset.shotIdx);
+        if (idx !== state.activeShotIdx) jumpToShot(idx);
+      });
+    });
+
+    dom.rewrittenShotList.querySelectorAll('.rw-script-input').forEach((ta) => {
+      ta.addEventListener('input', (e) => {
+        const idx = Number(e.target.dataset.idx);
+        state.rewrittenShots[idx].script = e.target.value;
+        updateInspector();
+        renderApiPayload();
+      });
+    });
+
+    dom.rewrittenShotList.querySelectorAll('.rw-prompt-input').forEach((ta) => {
+      ta.addEventListener('input', (e) => {
+        const idx = Number(e.target.dataset.idx);
+        state.rewrittenShots[idx].prompt = e.target.value;
+        updateInspector();
+        renderApiPayload();
+      });
+    });
+  }
+
+  function renderTimelineSegments() {
+    const shots = getActiveShots();
+    dom.timelineSegments.innerHTML = shots.map((s, idx) => {
+      const pct = ((s.end - s.start) / state.duration) * 100;
+      return `<div class="timeline-seg ${idx === state.activeShotIdx ? 'is-active' : ''}" style="width:${pct.toFixed(2)}%" data-idx="${idx}"></div>`;
+    }).join('');
+  }
+
+  function renderApiPayload() {
+    const payload = {
+      route: state.route,
+      ref_video_url: state.sourceUrl,
+      voice_id: state.voiceId,
+      script_text: state.rewrittenShots.map((s, i) => `[${s.start}-${s.end}s] ${s.script}`).join('\n'),
+      storyboard: state.rewrittenShots.map((s, i) => ({
+        shot: i + 1,
+        time: `${s.start}s-${s.end}s`,
+        camera: s.camera,
+        prompt: s.prompt,
+      })),
+    };
+    dom.apiPayloadPreview.textContent = JSON.stringify(payload, null, 2);
+  }
+
+  function updateInspector() {
+    const shots = getActiveShots();
+    const shot = shots[state.activeShotIdx] || shots[0];
+    if (!shot) return;
+
+    dom.monitorShotBadge.textContent = `S0${state.activeShotIdx + 1}/0${shots.length}`;
+    dom.inspectorShotTitle.textContent = `镜 0${state.activeShotIdx + 1} · ${shot.role}`;
+    dom.inspectorCamera.textContent = `${shot.camera} · ${shot.start}-${shot.end}s`;
+    dom.inspectorScriptText.textContent = shot.script || shot.originalScript;
+    dom.inspectorPromptText.textContent = shot.prompt || shot.originalPrompt;
+
+    // Highlight active cards
+    dom.originalShotList.querySelectorAll('.shot-card').forEach((el, i) => {
+      el.classList.toggle('is-active', i === state.activeShotIdx);
+    });
+    dom.rewrittenShotList.querySelectorAll('.rewrite-card').forEach((el, i) => {
+      el.classList.toggle('is-active', i === state.activeShotIdx);
+    });
+    dom.timelineSegments.querySelectorAll('.timeline-seg').forEach((el, i) => {
+      el.classList.toggle('is-active', i === state.activeShotIdx);
+    });
+  }
+
+  function jumpToShot(idx) {
+    const shots = getActiveShots();
+    const shot = shots[idx];
+    if (!shot) return;
+    state.activeShotIdx = idx;
+    state.currentTime = shot.start + 0.05;
+    state.lastSpokenShotIdx = -1;
+    if (state.viewMode === 'original' && state.localVideoUrl && !dom.nativeVideo.hidden) {
+      dom.nativeVideo.currentTime = Math.min(shot.start, dom.nativeVideo.duration || shot.start);
+    }
+    updateInspector();
+  }
+
+  /* =========================================================
+     8. Render Pipeline (Step 4: Demo or Local FastAPI Backend)
+     ========================================================= */
+  async function startRenderPipeline() {
+    goToStep(4);
+    state.viewMode = 'clone';
+    syncViewToggleUI();
+
+    const stages = Array.from(dom.renderStages.querySelectorAll('li'));
+    stages.forEach((li) => li.classList.remove('is-active', 'is-done'));
+    dom.renderStateBadge.textContent = '正在合成';
+    dom.renderStateBadge.classList.add('is-running');
+    dom.renderProgressFill.style.width = '8%';
+    dom.renderPercent.textContent = '8%';
+
+    if (state.engineMode === 'backend') {
+      try {
+        stages[0].classList.add('is-active');
+        const base = state.backendUrl.replace(/\/$/, '');
+        const createRes = await fetch(`${base}/api/video/create`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            route: state.route,
+            script_text: state.rewrittenShots.map((s) => s.script).join('\n'),
+            ref_video_url: state.sourceUrl,
+            voice_id: state.voiceId,
+          }),
+        });
+        if (!createRes.ok) throw new Error(`HTTP ${createRes.status}`);
+        const { task_id } = await createRes.json();
+        state.lastTaskId = task_id;
+        dom.renderTaskId.textContent = `TASK: ${task_id.slice(0, 12)}`;
+        stages[0].classList.replace('is-active', 'is-done');
+        stages[1].classList.add('is-active');
+
+        for (let attempt = 0; attempt < 24; attempt++) {
+          await new Promise((r) => setTimeout(r, 1500));
+          const pct = Math.min(92, 25 + attempt * 14);
+          dom.renderProgressFill.style.width = `${pct}%`;
+          dom.renderPercent.textContent = `${pct}%`;
+
+          const pollRes = await fetch(`${base}/api/video/status/${task_id}`);
+          const statusData = await pollRes.json();
+          if (statusData.status === 'completed' && statusData.video_url) {
+            state.backendVideoUrl = statusData.video_url;
+            stages.forEach((li) => {
+              li.classList.remove('is-active');
+              li.classList.add('is-done');
+            });
+            dom.renderProgressFill.style.width = '100%';
+            dom.renderPercent.textContent = '100%';
+            dom.renderStateBadge.textContent = '后端成片完成';
+            dom.renderStateBadge.classList.remove('is-running');
+            showToast('本地后端已返回成片地址，可在监视器查看');
+            return;
+          }
+          if (statusData.status === 'failed') {
+            throw new Error(statusData.error || '后端返回生成失败');
+          }
+        }
+        throw new Error('轮询超时');
+      } catch (err) {
+        showToast(`后端合成异常（${err.message}），切换为本地实时预演`);
+      }
+    }
+
+    // Demo Mode smooth 4-stage render animation
+    state.lastTaskId = `VF-${Date.now().toString(36).toUpperCase().slice(-6)}`;
+    dom.renderTaskId.textContent = `TASK: ${state.lastTaskId}`;
+    const checkpoints = [28, 56, 84, 100];
+    for (let i = 0; i < stages.length; i++) {
+      stages[i].classList.add('is-active');
+      await new Promise((r) => setTimeout(r, 340));
+      dom.renderProgressFill.style.width = `${checkpoints[i]}%`;
+      dom.renderPercent.textContent = `${checkpoints[i]}%`;
+      stages[i].classList.remove('is-active');
+      stages[i].classList.add('is-done');
+    }
+
+    dom.renderStateBadge.textContent = '合成完成 · 可导出';
+    dom.renderStateBadge.classList.remove('is-running');
+    state.currentTime = 0;
+    state.isPlaying = true;
+    syncPlayPauseUI();
+    showToast('复刻成片已合成就绪，支持直接录制下载 .WebM');
+  }
+
+  /* =========================================================
+     9. Live 9:16 Editorial Canvas Cinematography Engine
+     ========================================================= */
+  function wrapText(context, text, maxWidth) {
+    const chars = Array.from(text || '');
+    const lines = [];
+    let current = '';
+    for (const ch of chars) {
+      const test = current + ch;
+      if (context.measureText(test).width > maxWidth && current) {
+        lines.push(current);
+        current = ch;
+      } else {
+        current = test;
+      }
+    }
+    if (current) lines.push(current);
+    return lines;
+  }
+
+  function drawMonitorFrame(timeSec) {
+    const W = dom.canvas.width;   // 540
+    const H = dom.canvas.height;  // 960
+    const shots = getActiveShots();
+    if (!shots.length) return;
+
+    let shotIdx = shots.findIndex((s) => timeSec >= s.start && timeSec < s.end);
+    if (shotIdx === -1) shotIdx = shots.length - 1;
+
+    if (shotIdx !== state.activeShotIdx) {
+      state.activeShotIdx = shotIdx;
+      updateInspector();
+      if (state.ttsEnabled && state.isPlaying && !state.isRecording) {
+        speakShot(shots[shotIdx], shotIdx);
+      }
+    }
+
+    const shot = shots[shotIdx];
+    const segLen = Math.max(0.5, shot.end - shot.start);
+    const localProgress = Math.min(1, Math.max(0, (timeSec - shot.start) / segLen));
+    const [bgHex, accentHex, inkHex] = shot.palette || ['#181412', '#d9532f', '#f4ede1'];
+
+    // 1. Background Studio Surface
+    const grad = ctx.createLinearGradient(0, 0, W, H);
+    grad.addColorStop(0, bgHex);
+    grad.addColorStop(1, '#0d0b0a');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, W, H);
+
+    // 2. Subtle Warm Sunlight Glow (editorial, no neon)
+    const glowX = W * (0.28 + 0.44 * Math.sin(timeSec * 0.45 + shotIdx));
+    const glowY = H * (0.26 + 0.08 * Math.cos(timeSec * 0.6));
+    const rad = ctx.createRadialGradient(glowX, glowY, 20, glowX, glowY, 360);
+    rad.addColorStop(0, accentHex + '40');
+    rad.addColorStop(0.55, accentHex + '14');
+    rad.addColorStop(1, 'transparent');
+    ctx.fillStyle = rad;
+    ctx.fillRect(0, 0, W, H);
+
+    // 3. Shot-Specific Kinetic Visual Metaphor
+    ctx.save();
+    const centerX = W / 2;
+    const centerY = H * 0.42;
+
+    if (shot.visualStyle === 'hook') {
+      // Dramatic dolly-in viewfinder rings
+      const scale = 1 + localProgress * 0.16;
+      ctx.translate(centerX, centerY);
+      ctx.scale(scale, scale);
+      ctx.strokeStyle = inkHex + '22';
+      ctx.lineWidth = 1.5;
+      for (let r = 80; r <= 200; r += 40) {
+        ctx.beginPath();
+        ctx.arc(0, 0, r, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+      // Diagonal architectural light beam
+      ctx.fillStyle = accentHex + '26';
+      ctx.beginPath();
+      ctx.moveTo(-220, -140);
+      ctx.lineTo(140, -240);
+      ctx.lineTo(240, 120);
+      ctx.lineTo(-120, 220);
+      ctx.closePath();
+      ctx.fill();
+    } else if (shot.visualStyle === 'split') {
+      // Split-screen before / after comparison bar
+      const splitX = W * (0.5 + 0.12 * Math.sin(localProgress * Math.PI * 2));
+      ctx.fillStyle = 'rgba(255,255,255,0.035)';
+      ctx.fillRect(0, 150, splitX, 460);
+      ctx.fillStyle = accentHex + '1e';
+      ctx.fillRect(splitX, 150, W - splitX, 460);
+      ctx.strokeStyle = accentHex;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(splitX, 150);
+      ctx.lineTo(splitX, 610);
+      ctx.stroke();
+
+      ctx.font = '600 14px "JetBrains Mono", monospace';
+      ctx.fillStyle = inkHex + 'aa';
+      ctx.fillText('BEFORE', 38, 186);
+      ctx.fillStyle = accentHex;
+      ctx.fillText('CLONED · AI', splitX + 16, 186);
+    } else if (shot.visualStyle === 'proof') {
+      // Rising proof metric cards + rhythm bars
+      const points = (state.sellingPoints || '高效复刻, 节奏对齐, 质感输出')
+        .split(/[,，、;；]/)
+        .map((s) => s.trim())
+        .filter(Boolean)
+        .slice(0, 3);
+      points.forEach((pt, idx) => {
+        const appear = Math.min(1, Math.max(0, localProgress * 2.4 - idx * 0.35));
+        const y = 260 + idx * 82 + (1 - appear) * 24;
+        ctx.globalAlpha = appear;
+        ctx.fillStyle = 'rgba(255,255,255,0.06)';
+        roundRect(ctx, 48, y, W - 96, 62, 12);
+        ctx.fill();
+        ctx.strokeStyle = idx === 0 ? accentHex : 'rgba(255,255,255,0.12)';
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+
+        ctx.fillStyle = accentHex;
+        ctx.font = '600 13px "JetBrains Mono", monospace';
+        ctx.fillText(`0${idx + 1}`, 70, y + 36);
+        ctx.fillStyle = inkHex;
+        ctx.font = '600 20px "Noto Sans SC", sans-serif';
+        ctx.fillText(pt.slice(0, 16), 108, y + 38);
+      });
+      ctx.globalAlpha = 1;
+    } else {
+      // CTA Editorial Poster Frame
+      const pad = 46;
+      ctx.strokeStyle = inkHex + '35';
+      ctx.lineWidth = 1.5;
+      roundRect(ctx, pad, 210, W - pad * 2, 340, 18);
+      ctx.stroke();
+
+      ctx.fillStyle = accentHex;
+      ctx.font = '600 13px "JetBrains Mono", monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText(ROUTE_META[state.route]?.name || 'VIRALFLOW STUDIO', W / 2, 310);
+
+      ctx.fillStyle = inkHex;
+      ctx.font = '700 32px "Noto Serif SC", serif';
+      const titleLines = wrapText(ctx, state.productName || 'ViralFlow 复刻成片', W - 140);
+      titleLines.slice(0, 2).forEach((line, i) => {
+        ctx.fillText(line, W / 2, 376 + i * 44);
+      });
+
+      ctx.fillStyle = inkHex + '99';
+      ctx.font = '500 15px "Noto Sans SC", sans-serif';
+      ctx.fillText(`目标受众 · ${(state.audience || '').slice(0, 18)}`, W / 2, 466);
+      ctx.textAlign = 'left';
+    }
+    ctx.restore();
+
+    // 4. Camera Viewfinder HUD Corners
+    ctx.strokeStyle = 'rgba(244, 237, 225, 0.28)';
+    ctx.lineWidth = 1.5;
+    const corner = 18;
+    const m = 24;
+    // Top-left
+    ctx.beginPath(); ctx.moveTo(m, m + corner); ctx.lineTo(m, m); ctx.lineTo(m + corner, m); ctx.stroke();
+    // Top-right
+    ctx.beginPath(); ctx.moveTo(W - m - corner, m); ctx.lineTo(W - m, m); ctx.lineTo(W - m, m + corner); ctx.stroke();
+    // Bottom-left
+    ctx.beginPath(); ctx.moveTo(m, H - m - corner); ctx.lineTo(m, H - m); ctx.lineTo(m + corner, H - m); ctx.stroke();
+    // Bottom-right
+    ctx.beginPath(); ctx.moveTo(W - m - corner, H - m); ctx.lineTo(W - m, H - m); ctx.lineTo(W - m, H - m - corner); ctx.stroke();
+
+    // 5. Top HUD Metadata
+    ctx.fillStyle = accentHex;
+    ctx.beginPath();
+    ctx.arc(46, 56, 5, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = inkHex;
+    ctx.font = '600 14px "JetBrains Mono", monospace';
+    ctx.fillText(state.viewMode === 'original' ? 'REF SOURCE' : `VF · ${state.route.toUpperCase()}`, 60, 61);
+
+    ctx.textAlign = 'right';
+    ctx.fillStyle = inkHex + 'bb';
+    ctx.fillText(`SHOT 0${shotIdx + 1}/0${shots.length}  ${formatTime(timeSec)}`, W - 40, 61);
+    ctx.textAlign = 'left';
+
+    // Shot Role Pill
+    ctx.fillStyle = 'rgba(255,255,255,0.08)';
+    roundRect(ctx, 40, 82, 230, 32, 999);
+    ctx.fill();
+    ctx.fillStyle = inkHex;
+    ctx.font = '500 13px "Noto Sans SC", sans-serif';
+    ctx.fillText(`${shot.role} · ${shot.camera}`, 56, 103);
+
+    // 6. Audio Waveform Visualizer (Bottom-middle)
+    const waveY = H - 270;
+    const barCount = 28;
+    const barW = 4;
+    const gap = 8;
+    const startX = (W - (barCount * (barW + gap))) / 2;
+    for (let i = 0; i < barCount; i++) {
+      const amp = 8 + Math.abs(Math.sin(timeSec * 6.5 + i * 0.55 + shotIdx)) * 28;
+      ctx.fillStyle = i / barCount < localProgress ? accentHex : 'rgba(244,237,225,0.22)';
+      roundRect(ctx, startX + i * (barW + gap), waveY - amp / 2, barW, amp, 2);
+      ctx.fill();
+    }
+
+    // 7. Kinetic Subtitle Card (Bottom Safe Area)
+    const subText = shot.script || shot.originalScript || '';
+    ctx.font = '700 24px "Noto Sans SC", sans-serif';
+    const lines = wrapText(ctx, subText, W - 96).slice(0, 3);
+    const boxH = 38 + lines.length * 36;
+    const boxY = H - 72 - boxH;
+
+    ctx.fillStyle = 'rgba(16, 13, 11, 0.78)';
+    roundRect(ctx, 32, boxY, W - 64, boxH, 14);
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(244, 237, 225, 0.14)';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+
+    ctx.fillStyle = '#faf5ec';
+    ctx.textAlign = 'center';
+    lines.forEach((line, i) => {
+      ctx.fillText(line, W / 2, boxY + 42 + i * 36);
+    });
+    ctx.textAlign = 'left';
+
+    // Bottom Progress Hairline
+    ctx.fillStyle = 'rgba(255,255,255,0.12)';
+    ctx.fillRect(32, H - 46, W - 64, 4);
+    ctx.fillStyle = accentHex;
+    ctx.fillRect(32, H - 46, (W - 64) * Math.min(1, timeSec / state.duration), 4);
+  }
+
+  function roundRect(context, x, y, w, h, r) {
+    const radius = Math.min(r, w / 2, h / 2);
+    context.beginPath();
+    context.moveTo(x + radius, y);
+    context.arcTo(x + w, y, x + w, y + h, radius);
+    context.arcTo(x + w, y + h, x, y + h, radius);
+    context.arcTo(x, y + h, x, y, radius);
+    context.arcTo(x, y, x + w, y, radius);
+    context.closePath();
+  }
+
+  /* =========================================================
+     10. Playback Loop & Web Speech TTS
+     ========================================================= */
+  let lastFrameTs = performance.now();
+
+  function tick(now) {
+    const dt = Math.min(0.1, (now - lastFrameTs) / 1000);
+    lastFrameTs = now;
+
+    if (state.isPlaying && !state.isRecording) {
+      if (state.viewMode === 'original' && state.localVideoUrl && !dom.nativeVideo.hidden) {
+        state.currentTime = dom.nativeVideo.currentTime || 0;
+      } else {
+        state.currentTime += dt;
+        if (state.currentTime >= state.duration) {
+          state.currentTime = 0;
+          state.lastSpokenShotIdx = -1;
+        }
+      }
+    }
+
+    drawMonitorFrame(state.currentTime);
+    dom.monitorTimecode.textContent = `${formatTime(state.currentTime)} / ${formatTime(state.duration)}`;
+    dom.timelinePlayhead.style.left = `${Math.min(100, (state.currentTime / state.duration) * 100)}%`;
+
+    requestAnimationFrame(tick);
+  }
+
+  function speakShot(shot, idx) {
+    if (!('speechSynthesis' in window) || idx === state.lastSpokenShotIdx) return;
+    state.lastSpokenShotIdx = idx;
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(shot.script || shot.originalScript);
+    utter.lang = 'zh-CN';
+    utter.rate = state.voiceId === 'zh-energetic' ? 1.15 : state.voiceId === 'zh-calm' ? 0.96 : 1.05;
+    window.speechSynthesis.speak(utter);
+  }
+
+  function syncPlayPauseUI() {
+    dom.iconPlay.style.display = state.isPlaying ? 'none' : 'block';
+    dom.iconPause.style.display = state.isPlaying ? 'block' : 'none';
+    if (state.viewMode === 'original' && state.localVideoUrl) {
+      if (state.isPlaying) dom.nativeVideo.play().catch(() => {});
+      else dom.nativeVideo.pause();
+    }
+    if (!state.isPlaying && 'speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+    }
+  }
+
+  function syncViewToggleUI() {
+    const isOrig = state.viewMode === 'original';
+    dom.btnToggleSourceView.textContent = isOrig ? '原片视图' : '复刻视图';
+    dom.btnToggleSourceView.classList.toggle('is-on', isOrig);
+    dom.monitorModeChip.textContent = isOrig ? 'REFERENCE SOURCE' : 'CLONED PREVIEW';
+
+    if (isOrig && state.localVideoUrl) {
+      dom.nativeVideo.hidden = false;
+      dom.canvas.hidden = true;
+      if (state.isPlaying) dom.nativeVideo.play().catch(() => {});
+    } else {
+      dom.nativeVideo.hidden = true;
+      dom.canvas.hidden = false;
+      dom.nativeVideo.pause();
+    }
+    renderTimelineSegments();
+    updateInspector();
+  }
+
+  /* =========================================================
+     11. Real Browser WebM Recording & Exports
+     ========================================================= */
+  async function recordPreviewWebm() {
+    if (state.isRecording) return;
+    if (typeof MediaRecorder === 'undefined' || !dom.canvas.captureStream) {
+      showToast('当前浏览器不支持 Canvas 视频录制，请尝试最新版 Chrome / Edge');
+      return;
+    }
+
+    state.viewMode = 'clone';
+    syncViewToggleUI();
+    state.isRecording = true;
+    dom.recordingIndicator.hidden = false;
+    dom.btnRecordWebm.disabled = true;
+    showToast('开始录制 8 秒 9:16 复刻成片精华预览...');
+
+    const stream = dom.canvas.captureStream(30);
+    const mimeType = MediaRecorder.isTypeSupported('video/webm;codecs=vp9')
+      ? 'video/webm;codecs=vp9'
+      : 'video/webm';
+    const recorder = new MediaRecorder(stream, { mimeType });
+    const chunks = [];
+
+    recorder.ondataavailable = (e) => {
+      if (e.data && e.data.size > 0) chunks.push(e.data);
+    };
+
+    recorder.onstop = () => {
+      const blob = new Blob(chunks, { type: 'video/webm' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `viralflow-${state.activePresetId}-${Date.now().toString(36)}.webm`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 3000);
+      state.isRecording = false;
+      dom.recordingIndicator.hidden = true;
+      dom.btnRecordWebm.disabled = false;
+      showToast('已生成并下载 9:16 复刻预览成片 (.webm)');
+    };
+
+    recorder.start();
+
+    // Record a clean 8-second reel spanning all shots (2s per shot)
+    const totalReelMs = 8000;
+    const startTs = performance.now();
+    await new Promise((resolve) => {
+      function step(now) {
+        const elapsed = now - startTs;
+        const progress = Math.min(1, elapsed / totalReelMs);
+        state.currentTime = progress * state.duration;
+        drawMonitorFrame(state.currentTime);
+        if (elapsed < totalReelMs) {
+          requestAnimationFrame(step);
+        } else {
+          resolve();
+        }
+      }
+      requestAnimationFrame(step);
+    });
+
+    recorder.stop();
+  }
+
+  function downloadFile(filename, content, mime) {
+    const blob = new Blob([content], { type: mime });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+  }
+
+  /* =========================================================
+     12. Event Bindings
+     ========================================================= */
+  function bindEvents() {
+    // Stepper navigation
+    dom.stepBtns.forEach((btn) => {
+      btn.addEventListener('click', () => goToStep(Number(btn.dataset.step)));
+    });
+    dom.btnGotoStep3.addEventListener('click', () => goToStep(3));
+    dom.btnBackStep2.addEventListener('click', () => goToStep(2));
+    dom.btnBackStep3.addEventListener('click', () => goToStep(3));
+
+    // Step 1: Parse & Local video dropzone
+    dom.btnParseVideo.addEventListener('click', handleParseVideo);
+    dom.sourceUrlInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') handleParseVideo();
+    });
+
+    dom.videoDropzone.addEventListener('click', () => dom.localVideoInput.click());
+    dom.videoDropzone.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        dom.localVideoInput.click();
+      }
+    });
+    dom.videoDropzone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      dom.videoDropzone.classList.add('is-dragover');
+    });
+    dom.videoDropzone.addEventListener('dragleave', () => {
+      dom.videoDropzone.classList.remove('is-dragover');
+    });
+    dom.videoDropzone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dom.videoDropzone.classList.remove('is-dragover');
+      const file = e.dataTransfer?.files?.[0];
+      if (file) handleLocalVideoFile(file);
+    });
+    dom.localVideoInput.addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (file) handleLocalVideoFile(file);
+    });
+
+    // Step 3: Form & Routes
+    dom.inputProductName.addEventListener('input', (e) => { state.productName = e.target.value; });
+    dom.inputAudience.addEventListener('input', (e) => { state.audience = e.target.value; });
+    dom.inputSellingPoints.addEventListener('input', (e) => { state.sellingPoints = e.target.value; });
+    dom.selectTone.addEventListener('change', (e) => { state.tone = e.target.value; });
+    dom.selectVoice.addEventListener('change', (e) => { state.voiceId = e.target.value; renderApiPayload(); });
+
+    dom.routeGrid.querySelectorAll('.route-card').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.route = btn.dataset.route;
+        dom.routeGrid.querySelectorAll('.route-card').forEach((b) => b.classList.toggle('is-selected', b === btn));
+        generateRewrittenShots(true);
+        showToast(`已切换路线：${ROUTE_META[state.route].name}`);
+      });
+    });
+
+    dom.btnRewriteScript.addEventListener('click', () => generateRewrittenShots(false));
+    dom.btnStartRender.addEventListener('click', startRenderPipeline);
+
+    // Step 4: Exports
+    dom.btnRecordWebm.addEventListener('click', recordPreviewWebm);
+    dom.btnExportJson.addEventListener('click', () => {
+      const data = {
+        project: 'ViralFlow',
+        productName: state.productName,
+        audience: state.audience,
+        route: state.route,
+        duration: state.duration,
+        shots: state.rewrittenShots,
+      };
+      downloadFile(`viralflow-storyboard-${Date.now().toString(36)}.json`, JSON.stringify(data, null, 2), 'application/json');
+      showToast('已导出完整分镜脚本 JSON');
+    });
+    dom.btnExportTxt.addEventListener('click', () => {
+      const lines = [
+        `【ViralFlow 复刻脚本】${state.productName}`,
+        `路线：${ROUTE_META[state.route].name} | 总时长：${state.duration}s`,
+        '========================================',
+        ...state.rewrittenShots.map((s, i) => `\n[镜 0${i + 1} | ${s.start}s-${s.end}s | ${s.role} | ${s.camera}]\n口播：${s.script}\n画面 Prompt：${s.prompt}`),
+      ];
+      downloadFile(`viralflow-script-${Date.now().toString(36)}.txt`, lines.join('\n'), 'text/plain;charset=utf-8');
+      showToast('已导出剪映 / 提词器文案 TXT');
+    });
+    dom.btnCopyPrompts.addEventListener('click', async () => {
+      const text = state.rewrittenShots.map((s, i) => `Shot 0${i + 1} (${s.start}-${s.end}s): ${s.prompt}`).join('\n\n');
+      await navigator.clipboard.writeText(text);
+      showToast('已复制全套英文 AI 视频 Prompt');
+    });
+    dom.btnCopyPayload.addEventListener('click', async () => {
+      await navigator.clipboard.writeText(dom.apiPayloadPreview.textContent);
+      showToast('已复制 video_service.py API 请求载荷');
+    });
+
+    // Monitor controls
+    dom.btnPlayPause.addEventListener('click', () => {
+      state.isPlaying = !state.isPlaying;
+      syncPlayPauseUI();
+    });
+    dom.btnToggleSourceView.addEventListener('click', () => {
+      state.viewMode = state.viewMode === 'clone' ? 'original' : 'clone';
+      syncViewToggleUI();
+    });
+    dom.btnToggleTts.addEventListener('click', () => {
+      state.ttsEnabled = !state.ttsEnabled;
+      dom.btnToggleTts.textContent = state.ttsEnabled ? '配音: 开' : '配音: 关';
+      dom.btnToggleTts.classList.toggle('is-on', state.ttsEnabled);
+      if (state.ttsEnabled) {
+        state.lastSpokenShotIdx = -1;
+        const shots = getActiveShots();
+        if (shots[state.activeShotIdx]) speakShot(shots[state.activeShotIdx], state.activeShotIdx);
+        showToast('已开启浏览器中文配音试听');
+      } else if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+    });
+
+    dom.timelineScrubber.addEventListener('click', (e) => {
+      const rect = dom.timelineScrubber.getBoundingClientRect();
+      const ratio = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
+      state.currentTime = ratio * state.duration;
+      state.lastSpokenShotIdx = -1;
+      if (state.viewMode === 'original' && state.localVideoUrl && dom.nativeVideo.duration) {
+        dom.nativeVideo.currentTime = ratio * dom.nativeVideo.duration;
+      }
+    });
+
+    // Theme toggle
+    dom.btnThemeToggle.addEventListener('click', () => {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
+      dom.themeIconMoon.style.display = isDark ? 'block' : 'none';
+      dom.themeIconSun.style.display = isDark ? 'none' : 'block';
+    });
+
+    // Engine Settings Modal
+    dom.btnEngineSettings.addEventListener('click', () => { dom.engineModal.hidden = false; });
+    dom.btnCloseModal.addEventListener('click', () => { dom.engineModal.hidden = true; });
+    dom.engineModal.addEventListener('click', (e) => {
+      if (e.target === dom.engineModal) dom.engineModal.hidden = true;
+    });
+
+    [dom.modeBtnDemo, dom.modeBtnBackend].forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const mode = btn.dataset.mode;
+        dom.modeBtnDemo.classList.toggle('is-active', mode === 'demo');
+        dom.modeBtnBackend.classList.toggle('is-active', mode === 'backend');
+      });
+    });
+
+    dom.btnTestBackend.addEventListener('click', async () => {
+      const base = dom.inputBackendUrl.value.trim().replace(/\/$/, '');
+      dom.backendTestResult.textContent = '正在检测本地后端连通性...';
+      try {
+        const res = await fetch(`${base}/openapi.json`, { method: 'GET' });
+        if (res.ok) {
+          dom.backendTestResult.textContent = '连接成功！已检测到 FastAPI video_service.py 服务。';
+        } else {
+          dom.backendTestResult.textContent = `服务返回状态码 ${res.status}，请确认端口是否正确。`;
+        }
+      } catch {
+        dom.backendTestResult.textContent = '未检测到本地服务（请先运行 一键启动_修复版.bat 启动 8000 端口）。';
+      }
+    });
+
+    dom.btnSaveEngine.addEventListener('click', () => {
+      const isBackend = dom.modeBtnBackend.classList.contains('is-active');
+      state.engineMode = isBackend ? 'backend' : 'demo';
+      state.backendUrl = dom.inputBackendUrl.value.trim() || 'http://localhost:8000';
+      dom.engineModeLabel.textContent = isBackend ? '本地后端' : '演示引擎';
+      dom.engineLed.classList.toggle('is-backend', isBackend);
+      dom.engineModal.hidden = true;
+      showToast(isBackend ? `已切换为本地后端模式 (${state.backendUrl})` : '已切换为纯前端演示模式');
+    });
+  }
+
+  function handleLocalVideoFile(file) {
+    if (state.localVideoUrl) URL.revokeObjectURL(state.localVideoUrl);
+    state.localVideoUrl = URL.createObjectURL(file);
+    state.localVideoName = file.name;
+    dom.nativeVideo.src = state.localVideoUrl;
+    dom.nativeVideo.onloadedmetadata = () => {
+      const dur = Math.max(6, Math.round(dom.nativeVideo.duration || 24));
+      state.localVideoDuration = dur;
+      dom.dropzoneTitle.textContent = `已载入：${file.name}`;
+      dom.dropzoneHint.textContent = `真实时长 ${dur}s · 点击「一键拉片拆解」或切换右侧「原片视图」预览`;
+      dom.dropzoneFileBadge.hidden = false;
+      loadPreset(state.activePresetId, false);
+      showToast(`已读取本地参考视频（${dur}s）`);
+    };
+  }
+
+  /* =========================================================
+     13. Init
+     ========================================================= */
+  bindEvents();
+  loadPreset('oil-control', false);
+  syncPlayPauseUI();
+  requestAnimationFrame(tick);
+})();
