@@ -888,6 +888,10 @@
     return data.files || [];
   }
 
+  async function publishToPages() {
+    return request('./api/publish-pages', { method: 'POST' });
+  }
+
   window.ShowcaseAPI = {
     init,
     getMode,
@@ -905,6 +909,7 @@
     deleteWorkflow,
     getWorkflowRaw,
     downloadWorkflow,
-    getStaticFilesList
+    getStaticFilesList,
+    publishToPages
   };
 })();

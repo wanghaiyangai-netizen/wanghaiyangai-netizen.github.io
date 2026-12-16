@@ -29,6 +29,11 @@
       previewBar.classList.toggle('hidden', !(state.previewVisitorMode && (mode === 'local' || mode === 'github')));
     }
 
+    const syncBtn = document.getElementById('sync-public-btn');
+    if (syncBtn) {
+      syncBtn.classList.toggle('hidden', !api.hasLocalServer());
+    }
+
     const footerBtn = document.getElementById('footer-admin-btn');
     if (footerBtn) {
       if (mode === 'github') {
@@ -366,7 +371,11 @@
       if (!confirm('确定要删除这个作品网页吗？已上传的网页文件将被一并清理。')) return;
       try {
         await api.deleteWork(id, (msg) => showToast(msg));
-        showToast(api.getMode() === 'github' ? '已同步删除至 GitHub 仓库' : '已删除作品网页');
+        showToast(
+          api.getMode() === 'github'
+            ? '已同步删除至 GitHub 仓库'
+            : '已实时删除，正在自动同步至公网简历链接...'
+        );
         await reloadState();
       } catch (err) {
         showToast(err.message, true);
@@ -375,7 +384,11 @@
       if (!confirm('确定要删除这条工作流吗？')) return;
       try {
         await api.deleteWorkflow(id, (msg) => showToast(msg));
-        showToast(api.getMode() === 'github' ? '已同步删除至 GitHub 仓库' : '已删除工作流');
+        showToast(
+          api.getMode() === 'github'
+            ? '已同步删除至 GitHub 仓库'
+            : '已实时删除，正在自动同步至公网简历链接...'
+        );
         await reloadState();
       } catch (err) {
         showToast(err.message, true);
@@ -1029,10 +1042,18 @@
 
         if (state.editingId) {
           await api.updateWork(state.editingId, fd, onProgress);
-          showToast(api.getMode() === 'github' ? '已同步更新至 GitHub（Pages 约 30 秒后生效）' : '作品网页已更新');
+          showToast(
+            api.getMode() === 'github'
+              ? '已同步更新至 GitHub（Pages 约 30 秒后生效）'
+              : '已实时更新，正在自动同步至公网简历链接...'
+          );
         } else {
           await api.createWork(fd, onProgress);
-          showToast(api.getMode() === 'github' ? '已上传至 GitHub 仓库（Pages 约 30 秒后生效）' : '作品网页已上传并发布到画廊');
+          showToast(
+            api.getMode() === 'github'
+              ? '已上传至 GitHub 仓库（Pages 约 30 秒后生效）'
+              : '已实时发布，正在自动同步至公网简历链接...'
+          );
         }
         closeModal('upload-modal');
         await reloadState();
@@ -1085,10 +1106,18 @@
 
         if (state.editingId) {
           await api.updateWorkflow(state.editingId, fd, onProgress);
-          showToast(api.getMode() === 'github' ? '已同步更新至 GitHub（Pages 约 30 秒后生效）' : '工作流已更新');
+          showToast(
+            api.getMode() === 'github'
+              ? '已同步更新至 GitHub（Pages 约 30 秒后生效）'
+              : '已实时更新，正在自动同步至公网简历链接...'
+          );
         } else {
           await api.createWorkflow(fd, onProgress);
-          showToast(api.getMode() === 'github' ? '已上传至 GitHub 仓库（Pages 约 30 秒后生效）' : '工作流已上传并发布到画廊');
+          showToast(
+            api.getMode() === 'github'
+              ? '已上传至 GitHub 仓库（Pages 约 30 秒后生效）'
+              : '已实时发布，正在自动同步至公网简历链接...'
+          );
         }
         closeModal('upload-modal');
         await reloadState();
@@ -1145,7 +1174,11 @@
         await api.updateProfile(fd, (msg) => {
           saveBtn.textContent = msg;
         });
-        showToast(api.getMode() === 'github' ? '个人名片已同步至 GitHub 仓库' : '个人名片已保存');
+        showToast(
+          api.getMode() === 'github'
+            ? '个人名片已同步至 GitHub 仓库'
+            : '个人名片已实时保存，正在自动同步至公网链接...'
+        );
         closeModal('profile-modal');
         await reloadState();
       } catch (err) {
@@ -1175,8 +1208,8 @@
       const saved = sync.getConfig();
       const inferred = sync.inferRepoFromLocation();
 
-      document.getElementById('gh-owner-input').value = saved?.owner || inferred.owner || '';
-      document.getElementById('gh-repo-input').value = saved?.repo || inferred.repo || '';
+      document.getElementById('gh-owner-input').value = saved?.owner || inferred.owner || 'wanghaiyangai-netizen';
+      document.getElementById('gh-repo-input').value = saved?.repo || inferred.repo || 'wanghaiyangai-netizen.github.io';
       document.getElementById('gh-branch-input').value = saved?.branch || inferred.branch || 'main';
       document.getElementById('gh-token-input').value = saved?.token || '';
 
@@ -1186,7 +1219,7 @@
       if (mode === 'github') {
         badge.textContent = `● GitHub 云端直传已激活 (${saved.owner}/${saved.repo})`;
       } else if (mode === 'local') {
-        badge.textContent = '● 本地 Node.js 开发环境（支持打包或一键推送至 GitHub）';
+        badge.textContent = '● 本地 Node.js 开发环境（修改自动同步至 GitHub Pages）';
       } else {
         badge.textContent = '● 静态访客模式（输入 Token 后即可直接在线上传）';
       }
@@ -1201,6 +1234,26 @@
 
     document.getElementById('open-github-modal-btn').addEventListener('click', openGithubModal);
     document.getElementById('footer-admin-btn').addEventListener('click', openGithubModal);
+
+    document.getElementById('sync-public-btn').addEventListener('click', async () => {
+      const btn = document.getElementById('sync-public-btn');
+      const orig = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = '正在同步...';
+      try {
+        const res = await api.publishToPages();
+        showToast(
+          res && res.changed
+            ? '已同步最新修改至公网简历链接（约 30 秒生效）✓'
+            : '公网简历链接已是最新版本 ✓'
+        );
+      } catch (err) {
+        showToast(`同步失败: ${err.message}`, true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = orig;
+      }
+    });
 
     function readGithubFormInputs() {
       return {
@@ -1304,16 +1357,21 @@
       showToast('已清除本地 GitHub Token 并切回默认视角');
       await reloadState();
     });
+
+    return { openGithubModal };
   }
 
   document.addEventListener('DOMContentLoaded', async () => {
     await api.init();
     updateAdminState();
-    bindEvents();
+    const { openGithubModal } = bindEvents();
     try {
       await reloadState();
     } catch (err) {
       showToast(`加载数据失败: ${err.message}`, true);
+    }
+    if (new URLSearchParams(window.location.search).get('admin') === '1') {
+      openGithubModal();
     }
   });
 })();
