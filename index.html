@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>个人作品网页与工作流画廊 · Creator Showcase</title>
+  <meta name="description" content="个人展示网页与工作流档案库，支持直接上传运行 HTML/ZIP 作品网页，以及可视化解析 ComfyUI、n8n、Dify 工作流与图文 SOP。" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="stylesheet" href="./css/index.css" />
+</head>
+<body data-admin="false">
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand-mark">
+        <span class="brand-signature" id="brand-signature-text">林叙</span>
+        <span class="brand-sub">Studio Archive</span>
+      </a>
+
+      <nav class="topbar-nav" aria-label="主导航">
+        <a href="#top" class="nav-link">个人名片</a>
+        <a href="#gallery" class="nav-link">作品与工作流</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <button type="button" class="btn btn-sm" id="theme-toggle-btn" aria-label="切换夜墨主题">☾ 夜墨主题</button>
+        <button type="button" class="btn btn-sm admin-only" id="toggle-visitor-view-btn">👁 预览简历视角</button>
+        <button type="button" class="btn btn-sm admin-only" id="open-github-modal-btn">☁ GitHub 云端直传</button>
+        <button type="button" class="btn btn-sm admin-only" id="edit-profile-btn">编辑名片</button>
+        <button type="button" class="btn btn-accent btn-sm admin-only" id="open-upload-modal-btn">+ 上传作品 / 工作流</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-kicker">CREATOR MONOGRAPH · INTERACTIVE WEB &amp; WORKFLOWS</div>
+          <h1 class="hero-title" id="hero-name">林叙 · Lin Xu</h1>
+          <p class="hero-role" id="hero-role"></p>
+          <p class="hero-bio" id="hero-bio"></p>
+
+          <div class="hero-meta-row">
+            <span class="hero-meta-item">
+              <span class="hero-meta-dot" aria-hidden="true"></span>
+              <span id="hero-location"></span>
+            </span>
+            <span class="hero-meta-item" id="hero-availability"></span>
+          </div>
+
+          <div class="skills-row" id="hero-skills"></div>
+          <div class="hero-links-row" id="hero-links"></div>
+        </div>
+
+        <div class="hero-portrait-column">
+          <div class="portrait-frame">
+            <img id="hero-avatar" src="./uploads/covers/creator_avatar.jpg" alt="创作者头像" />
+          </div>
+          <div class="index-ledger">
+            <div><strong id="stat-works-count">03</strong>作品网页</div>
+            <div><strong id="stat-workflows-count">03</strong>工作流</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="gallery-section" id="gallery">
+      <div class="container">
+        <div class="toolbar-wrap">
+          <div class="toolbar-top">
+            <div class="segmented-tabs" role="tablist" aria-label="展示类型筛选">
+              <button type="button" role="tab" class="seg-tab active" id="filter-tab-all">全部展示</button>
+              <button type="button" role="tab" class="seg-tab" id="filter-tab-works">作品网页</button>
+              <button type="button" role="tab" class="seg-tab" id="filter-tab-workflows">工作流</button>
+            </div>
+
+            <div class="search-box">
+              <span class="search-icon" aria-hidden="true">⌕</span>
+              <input type="search" id="gallery-search-input" class="search-input" placeholder="搜索作品名称、平台或标签..." aria-label="搜索作品或工作流" />
+            </div>
+          </div>
+
+          <div class="tag-filter-strip" id="tag-filter-strip"></div>
+        </div>
+
+        <div class="gallery-grid" id="gallery-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>个人作品网页与工作流画廊 · 支持在线运行 HTML/ZIP 作品包与可视化工作流拓扑</span>
+      <button type="button" class="footer-admin-btn" id="footer-admin-btn">管理员解锁 · GitHub 云端直传</button>
+    </div>
+  </footer>
+
+  <!-- Webpage Interactive Preview Modal -->
+  <div class="modal-backdrop" id="work-preview-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="preview-modal-title">
+    <div class="modal-panel modal-panel-xl">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <h2 class="modal-title" id="preview-modal-title">作品预览</h2>
+          <span class="modal-subtitle" id="preview-modal-subtitle"></span>
+        </div>
+        <div class="modal-toolbar">
+          <div class="segmented-tabs" role="group" aria-label="预览视口尺寸">
+            <button type="button" class="seg-tab active" id="preview-viewport-desktop">桌面 100%</button>
+            <button type="button" class="seg-tab" id="preview-viewport-tablet">平板 768px</button>
+            <button type="button" class="seg-tab" id="preview-viewport-mobile">手机 390px</button>
+          </div>
+          <button type="button" class="btn btn-sm" id="preview-reload-btn">重新加载</button>
+          <button type="button" class="btn btn-sm" id="preview-toggle-notes-btn">项目说明</button>
+          <a class="btn btn-primary btn-sm" id="preview-open-external" href="#" target="_blank" rel="noopener noreferrer">新窗口独立运行 ↗</a>
+          <button type="button" class="btn btn-icon" data-close-modal="work-preview-modal" aria-label="关闭预览">✕</button>
+        </div>
+      </div>
+      <div class="preview-studio-body">
+        <div class="preview-stage-wrap">
+          <div class="preview-iframe-frame" id="preview-iframe-frame">
+            <iframe id="preview-iframe" title="作品网页交互预览" sandbox="allow-scripts allow-same-origin allow-forms allow-modals allow-popups"></iframe>
+          </div>
+        </div>
+        <aside class="preview-notes-drawer" id="preview-notes-drawer"></aside>
+      </div>
+    </div>
+  </div>
+
+  <!-- Workflow Studio Modal -->
+  <div class="modal-backdrop" id="workflow-detail-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="wf-modal-title">
+    <div class="modal-panel modal-panel-xl">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <h2 class="modal-title" id="wf-modal-title">工作流详情</h2>
+          <span class="modal-subtitle" id="wf-modal-subtitle"></span>
+        </div>
+        <div class="modal-toolbar">
+          <div class="segmented-tabs" role="tablist" aria-label="工作流视图切换">
+            <button type="button" role="tab" class="seg-tab active" id="wf-tab-graph">节点拓扑图</button>
+            <button type="button" role="tab" class="seg-tab" id="wf-tab-sop">图文流程 SOP</button>
+            <button type="button" role="tab" class="seg-tab" id="wf-tab-raw">源码与导出</button>
+          </div>
+          <a class="btn btn-accent btn-sm" id="wf-download-btn" href="#">下载源文件</a>
+          <button type="button" class="btn btn-icon" data-close-modal="workflow-detail-modal" aria-label="关闭工作流详情">✕</button>
+        </div>
+      </div>
+
+      <div class="wf-studio-body">
+        <!-- Pane 1: Interactive Node Graph -->
+        <div class="wf-view-pane active" id="wf-pane-graph">
+          <div class="wf-graph-layout">
+            <div class="wf-canvas-container" id="wf-canvas-container">
+              <div class="wf-canvas-legend" aria-hidden="true">
+                <span><i class="legend-dot" style="background:var(--cat-input)"></i>输入/触发</span>
+                <span><i class="legend-dot" style="background:var(--cat-model)"></i>模型/Agent</span>
+                <span><i class="legend-dot" style="background:var(--cat-process)"></i>逻辑处理</span>
+                <span><i class="legend-dot" style="background:var(--cat-output)"></i>输出/归档</span>
+              </div>
+              <div class="wf-canvas-controls">
+                <button type="button" class="btn btn-ghost btn-sm" id="canvas-zoom-out-btn" aria-label="缩小画布">－</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="canvas-fit-btn">适应画布</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="canvas-zoom-in-btn" aria-label="放大画布">＋</button>
+              </div>
+            </div>
+            <aside class="wf-inspector" id="wf-inspector"></aside>
+          </div>
+        </div>
+
+        <!-- Pane 2: SOP Steps -->
+        <div class="wf-view-pane" id="wf-pane-sop">
+          <div class="wf-sop-scroll">
+            <div class="sop-timeline" id="wf-sop-timeline"></div>
+          </div>
+        </div>
+
+        <!-- Pane 3: Raw Source -->
+        <div class="wf-view-pane" id="wf-pane-raw">
+          <div class="wf-raw-scroll">
+            <div class="raw-code-header">
+              <span style="font-family:var(--font-mono);font-size:0.84rem;" id="wf-raw-filename">workflow.json</span>
+              <button type="button" class="btn btn-primary btn-sm" id="wf-copy-raw-btn">复制全部源码</button>
+            </div>
+            <pre class="raw-code-pre" id="wf-raw-code"></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Upload / Edit Studio Modal -->
+  <div class="modal-backdrop" id="upload-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="upload-modal-title">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <h2 class="modal-title" id="upload-modal-title">上传新展示内容</h2>
+          <span class="modal-subtitle">上传作品网页包（.html / .zip）或工作流文件（JSON / YAML）与图文步骤</span>
+        </div>
+        <div class="modal-toolbar">
+          <div class="segmented-tabs" id="upload-kind-tabs">
+            <button type="button" class="seg-tab active" id="upload-kind-work">作品网页</button>
+            <button type="button" class="seg-tab" id="upload-kind-workflow">工作流</button>
+          </div>
+          <button type="button" class="btn btn-icon" data-close-modal="upload-modal" aria-label="关闭上传弹窗">✕</button>
+        </div>
+      </div>
+
+      <div class="modal-body">
+        <!-- Form A: Webpage Work -->
+        <form id="work-form" class="form-stack">
+          <div class="form-row-2">
+            <div class="field-group">
+              <label class="field-label" for="work-title">作品名称 *</label>
+              <input type="text" id="work-title" class="input" placeholder="例如：声景涟漪 · Generative Synth" required />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="work-source-type">作品来源方式</label>
+              <select id="work-source-type" class="select">
+                <option value="upload">上传 HTML / ZIP 网页包（站内托管运行）</option>
+                <option value="url">关联已部署外部网页 URL</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="work-bundle-section" class="field-group">
+            <label class="field-label">上传网页文件（.html / .htm / .zip）</label>
+            <div class="dropzone" id="work-bundle-dropzone">
+              <input type="file" id="work-bundle-input" accept=".html,.htm,.zip" />
+              <div class="dropzone-title">点击或拖拽上传作品网页文件</div>
+              <div class="dropzone-sub" id="work-bundle-status">支持 .html 单文件或包含 HTML/CSS/JS/素材的 .zip 压缩包</div>
+            </div>
+          </div>
+
+          <div id="work-url-section" class="field-group hidden">
+            <label class="field-label" for="work-external-url">外部网页链接</label>
+            <input type="url" id="work-external-url" class="input" placeholder="https://example.com" />
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="work-subtitle">一句话副标题</label>
+            <input type="text" id="work-subtitle" class="input" placeholder="例如：交互式 WebAudio 波形实验" />
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="work-desc">作品简介与设计说明</label>
+            <textarea id="work-desc" class="textarea" placeholder="介绍作品的交互亮点、创作背景或使用方式..."></textarea>
+          </div>
+
+          <div class="form-row-2">
+            <div class="field-group">
+              <label class="field-label" for="work-tags">分类标签（逗号分隔）</label>
+              <input type="text" id="work-tags" class="input" placeholder="交互实验, 生成艺术, 前端作品" />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="work-tech">技术栈（逗号分隔）</label>
+              <input type="text" id="work-tech" class="input" placeholder="HTML5 Canvas, Vanilla JS, CSS" />
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="field-group">
+              <label class="field-label" for="work-linked-wf">关联配套工作流（可选）</label>
+              <select id="work-linked-wf" class="select"></select>
+            </div>
+            <div class="field-group">
+              <label class="field-label">作品封面图（可选）</label>
+              <div class="dropzone" style="padding:12px;">
+                <input type="file" id="work-cover-input" accept="image/*" />
+                <div class="dropzone-sub">点击上传封面图片（PNG/JPG/WebP）</div>
+                <img id="work-cover-preview" class="cover-preview-thumb hidden" alt="封面预览" />
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex;justify-content:flex-end;gap:10px;padding-top:8px;">
+            <button type="button" class="btn" data-close-modal="upload-modal">取消</button>
+            <button type="submit" class="btn btn-primary" id="submit-work-btn">保存并发布作品</button>
+          </div>
+        </form>
+
+        <!-- Form B: Workflow -->
+        <form id="workflow-form" class="form-stack hidden">
+          <div class="form-row-2">
+            <div class="field-group">
+              <label class="field-label" for="wf-title">工作流名称 *</label>
+              <input type="text" id="wf-title" class="input" placeholder="例如：Flux 建筑光影重绘工作流" required />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="wf-platform">所属平台 / 类型</label>
+              <input type="text" id="wf-platform" class="input" placeholder="ComfyUI / Dify / n8n / 图文 SOP" />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label">上传工作流配置文件（可选，支持自动节点拓扑解析）</label>
+            <div class="dropzone" id="wf-file-dropzone">
+              <input type="file" id="wf-file-input" accept=".json,.yaml,.yml,.md" />
+              <div class="dropzone-title">点击或拖拽上传工作流文件</div>
+              <div class="dropzone-sub" id="wf-file-status">支持 ComfyUI (.json)、n8n (.json)、Dify DSL (.yml/.yaml) 或结构化流程文件</div>
+              <div class="parse-status-banner hidden" id="wf-parse-feedback"></div>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="wf-summary">工作流简介与适用场景</label>
+            <textarea id="wf-summary" class="textarea" placeholder="说明该工作流解决什么问题、输入要求及输出结果..."></textarea>
+          </div>
+
+          <div class="form-row-2">
+            <div class="field-group">
+              <label class="field-label" for="wf-tags">标签（逗号分隔）</label>
+              <input type="text" id="wf-tags" class="input" placeholder="ComfyUI, AI 工作流, 自动化" />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="wf-linked-work">关联作品网页（可选）</label>
+              <select id="wf-linked-work" class="select"></select>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label">工作流封面背景（可选）</label>
+            <div class="dropzone" style="padding:12px;">
+              <input type="file" id="wf-cover-input" accept="image/*" />
+              <div class="dropzone-sub">点击上传工作流卡片氛围底图</div>
+              <img id="wf-cover-preview" class="cover-preview-thumb hidden" alt="封面预览" />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <label class="field-label">图文步骤流程 SOP（可与文件共存或单独发布）</label>
+              <button type="button" class="btn btn-sm" id="add-sop-step-btn">+ 添加步骤</button>
+            </div>
+            <div class="sop-builder-list" id="sop-builder-list"></div>
+          </div>
+
+          <div style="display:flex;justify-content:flex-end;gap:10px;padding-top:8px;">
+            <button type="button" class="btn" data-close-modal="upload-modal">取消</button>
+            <button type="submit" class="btn btn-accent" id="submit-wf-btn">保存并发布工作流</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Profile Editor Modal -->
+  <div class="modal-backdrop" id="profile-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="profile-modal-title">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <h2 class="modal-title" id="profile-modal-title">编辑个人名片</h2>
+          <span class="modal-subtitle">更新展示站首页的个人姓名、头衔、简介与擅长领域</span>
+        </div>
+        <button type="button" class="btn btn-icon" data-close-modal="profile-modal" aria-label="关闭名片编辑">✕</button>
+      </div>
+      <div class="modal-body">
+        <form id="profile-form" class="form-stack">
+          <div class="form-row-2">
+            <div class="field-group">
+              <label class="field-label" for="profile-name">创作者名称 *</label>
+              <input type="text" id="profile-name" class="input" required />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="profile-role">身份头衔</label>
+              <input type="text" id="profile-role" class="input" />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="profile-bio">个人简介</label>
+            <textarea id="profile-bio" class="textarea"></textarea>
+          </div>
+
+          <div class="form-row-2">
+            <div class="field-group">
+              <label class="field-label" for="profile-location">所在城市 / 工作室</label>
+              <input type="text" id="profile-location" class="input" />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="profile-availability">当前状态</label>
+              <input type="text" id="profile-availability" class="input" />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="profile-skills">技能关键词（逗号分隔）</label>
+            <input type="text" id="profile-skills" class="input" />
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="profile-links">个人链接（每行一条，格式：标签 | 链接地址）</label>
+            <textarea id="profile-links" class="textarea" placeholder="GitHub | https://github.com/yourname"></textarea>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label">更换个人头像（可选）</label>
+            <div class="dropzone" style="padding:12px;">
+              <input type="file" id="profile-avatar-input" accept="image/*" />
+              <div class="dropzone-sub">点击上传头像图片</div>
+              <img id="profile-avatar-preview" class="cover-preview-thumb hidden" alt="头像预览" />
+            </div>
+          </div>
+
+          <div style="display:flex;justify-content:flex-end;gap:10px;padding-top:8px;">
+            <button type="button" class="btn" data-close-modal="profile-modal">取消</button>
+            <button type="submit" class="btn btn-primary" id="save-profile-btn">保存名片</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Visitor Preview Floating Bar -->
+  <div class="visitor-preview-bar hidden" id="visitor-preview-bar">
+    <span>当前正以「简历访客只读视角」预览</span>
+    <button type="button" class="btn btn-primary btn-sm" id="exit-visitor-preview-btn">退出预览并返回管理</button>
+  </div>
+
+  <!-- GitHub Cloud Sync / Admin Modal -->
+  <div class="modal-backdrop" id="github-config-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="github-modal-title">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <h2 class="modal-title" id="github-modal-title">GitHub 云端直传与免费发布</h2>
+          <span class="modal-subtitle">永久 0 元部署到 GitHub Pages，并在公网简历链接上随时解锁上传新作品</span>
+        </div>
+        <button type="button" class="btn btn-icon" data-close-modal="github-config-modal" aria-label="关闭 GitHub 配置弹窗">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-stack">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+            <span class="status-badge" id="gh-mode-badge">模式检测中...</span>
+            <a class="btn btn-sm hidden" id="export-static-zip-link" href="./api/export-static-zip" download="personal-showcase-pages.zip">下载静态发布包 (.zip)</a>
+          </div>
+
+          <div class="gh-guide-box">
+            <strong>3 步拥有永久免费、可直接放简历的公网展示站：</strong>
+            <ol>
+              <li>在 GitHub 新建一个公开仓库（如 <code>portfolio</code> 或 <code>&lt;你的用户名&gt;.github.io</code>）。</li>
+              <li>在 GitHub 生成 <strong>Fine-grained Token</strong>（仅勾选该仓库的 <code>Contents: Read and write</code> 权限）；Token 仅保存在你当前浏览器的 <code>localStorage</code>，绝不会上传给访客。</li>
+              <li>点击下方「一键将当前全站推送到该 GitHub 仓库」，然后到仓库 <strong>Settings → Pages</strong> 选择 <code>Deploy from a branch</code>（<code>main</code> / <code>/ (root)</code>），30 秒后即可把生成的 <code>https://</code> 链接放进简历！</li>
+            </ol>
+          </div>
+
+          <form id="gh-config-form" class="form-stack">
+            <div class="form-row-2">
+              <div class="field-group">
+                <label class="field-label" for="gh-owner-input">GitHub 用户名 / 组织 *</label>
+                <input type="text" id="gh-owner-input" class="input" placeholder="例如：linxu-studio" required />
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="gh-repo-input">仓库名称 *</label>
+                <input type="text" id="gh-repo-input" class="input" placeholder="例如：portfolio" required />
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="field-group">
+                <label class="field-label" for="gh-branch-input">发布分支</label>
+                <input type="text" id="gh-branch-input" class="input" value="main" placeholder="main" />
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="gh-token-input">GitHub Token（仅存本地浏览器）*</label>
+                <input type="password" id="gh-token-input" class="input" placeholder="github_pat_... 或 ghp_..." required />
+              </div>
+            </div>
+
+            <div class="parse-status-banner hidden" id="gh-sync-status"></div>
+
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding-top:6px;">
+              <button type="button" class="btn btn-danger btn-sm hidden" id="gh-disconnect-btn">断开并清除本地 Token</button>
+              <div style="display:flex;flex-wrap:wrap;gap:10px;margin-left:auto;">
+                <button type="button" class="btn hidden" id="gh-init-push-btn">一键将当前全站推送到该 GitHub 仓库</button>
+                <button type="submit" class="btn btn-primary" id="gh-save-btn">验证并启用云端直传</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <script src="./js/vendor/jszip.min.js"></script>
+  <script src="./js/vendor/js-yaml.min.js"></script>
+  <script src="./js/browserParser.js"></script>
+  <script src="./js/githubSync.js"></script>
+  <script src="./js/api.js"></script>
+  <script src="./js/workflowCanvas.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>

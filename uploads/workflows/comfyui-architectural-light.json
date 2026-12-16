@@ -1,0 +1,83 @@
+{
+  "last_node_id": 8,
+  "last_link_id": 8,
+  "version": 0.4,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "LoadImage",
+      "title": "导入版式线稿",
+      "pos": [60, 140],
+      "properties": { "Node name for S&R": "LoadImage", "source": "editorial_wireframe.png" },
+      "widgets_values": ["editorial_wireframe.png", "image"]
+    },
+    {
+      "id": 2,
+      "type": "CannyEdgePreprocessor",
+      "title": "Canny 边缘提取",
+      "pos": [340, 140],
+      "properties": { "low_threshold": 80, "high_threshold": 180 },
+      "widgets_values": [80, 180, 1024]
+    },
+    {
+      "id": 3,
+      "type": "UNETLoader",
+      "title": "加载 Flux Dev 模型",
+      "pos": [60, 320],
+      "properties": { "unet_name": "flux1-dev.safetensors", "weight_dtype": "fp8_e4m3fn" },
+      "widgets_values": ["flux1-dev.safetensors"]
+    },
+    {
+      "id": 4,
+      "type": "CLIPTextEncodeFlux",
+      "title": "纸感与光影提示词",
+      "pos": [340, 320],
+      "properties": { "guidance": 3.2 },
+      "widgets_values": [
+        "minimalist architectural paper shadow, warm ivory light, tactile cotton paper, subtle terracotta accent",
+        "warm editorial photography"
+      ]
+    },
+    {
+      "id": 5,
+      "type": "ControlNetApplyAdvanced",
+      "title": "应用结构控制网",
+      "pos": [630, 190],
+      "properties": { "strength": 0.78, "start_percent": 0.0, "end_percent": 0.85 },
+      "widgets_values": [0.78, 0, 0.85]
+    },
+    {
+      "id": 6,
+      "type": "KSampler",
+      "title": "Flux 潜空间采样",
+      "pos": [920, 240],
+      "properties": { "steps": 24, "cfg": 1.0, "sampler_name": "euler", "scheduler": "simple" },
+      "widgets_values": [428190, "fixed", 24, 1.0, "euler", "simple", 1.0]
+    },
+    {
+      "id": 7,
+      "type": "VAEDecode",
+      "title": "VAE 高清解码",
+      "pos": [1210, 240],
+      "properties": { "Node name for S&R": "VAEDecode" }
+    },
+    {
+      "id": 8,
+      "type": "SaveImage",
+      "title": "输出画廊封面图",
+      "pos": [1490, 240],
+      "properties": { "filename_prefix": "gallery_cover" },
+      "widgets_values": ["gallery_cover"]
+    }
+  ],
+  "links": [
+    [1, 1, 0, 2, 0, "IMAGE"],
+    [2, 2, 0, 5, 1, "IMAGE"],
+    [3, 4, 0, 5, 0, "CONDITIONING"],
+    [4, 3, 0, 6, 0, "MODEL"],
+    [5, 5, 0, 6, 1, "CONDITIONING"],
+    [6, 6, 0, 7, 0, "LATENT"],
+    [7, 7, 0, 8, 0, "IMAGE"],
+    [8, 4, 0, 6, 2, "CONDITIONING"]
+  ]
+}

@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>字间呼吸 · Kinetic Editorial Type Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Noto+Serif+SC:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #f6f2ea;
+      --ink: #191714;
+      --muted: #6c645a;
+      --accent: #c54b27;
+      --line: rgba(25, 23, 20, 0.12);
+    }
+    [data-paper="charcoal"] {
+      --bg: #171513;
+      --ink: #f4efe6;
+      --muted: #a89f93;
+      --accent: #e06b44;
+      --line: rgba(244, 239, 230, 0.14);
+    }
+    [data-paper="vermilion"] {
+      --bg: #efe4d7;
+      --ink: #27150e;
+      --muted: #765242;
+      --accent: #b83718;
+      --line: rgba(39, 21, 14, 0.14);
+    }
+    body {
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Plus Jakarta Sans", -apple-system, sans-serif;
+      display: flex;
+      flex-direction: column;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 18px 28px;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand {
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+    .ctrl {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .ctrl input[type="text"] {
+      padding: 6px 10px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: transparent;
+      color: var(--ink);
+      font-size: 13px;
+      width: 210px;
+    }
+    .ctrl input[type="range"] {
+      width: 82px;
+      accent-color: var(--accent);
+    }
+    .paper-dots {
+      display: flex;
+      gap: 6px;
+    }
+    .dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      cursor: pointer;
+    }
+    .stage {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 24px;
+      overflow: hidden;
+      text-align: center;
+    }
+    .kicker {
+      font-size: 12px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 24px;
+    }
+    .kinetic-line {
+      font-family: "Instrument Serif", "Noto Serif SC", serif;
+      font-size: clamp(2.6rem, 7vw, 6.2rem);
+      line-height: 1.08;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.04em;
+    }
+    .glyph {
+      display: inline-block;
+      transition: color 0.2s ease;
+      will-change: transform, letter-spacing;
+    }
+    .glyph:hover {
+      color: var(--accent);
+    }
+    .footnote {
+      margin-top: 34px;
+      font-size: 13px;
+      color: var(--muted);
+      max-width: 52ch;
+      line-height: 1.7;
+    }
+  </style>
+</head>
+<body data-paper="ivory">
+  <header class="toolbar">
+    <div class="brand">02 · Kinetic Editorial Type Lab</div>
+    <div class="controls">
+      <label class="ctrl">
+        文案
+        <input id="text-input" type="text" value="Form Follows Rhythm 字间呼吸" maxlength="36" />
+      </label>
+      <label class="ctrl">
+        振幅
+        <input id="amp-range" type="range" min="0" max="28" value="12" />
+      </label>
+      <label class="ctrl">
+        节奏
+        <input id="speed-range" type="range" min="0.5" max="4" step="0.1" value="1.6" />
+      </label>
+      <div class="paper-dots" aria-label="纸张主题">
+        <button class="dot" data-set-paper="ivory" style="background:#f6f2ea" title="暖白宣纸"></button>
+        <button class="dot" data-set-paper="vermilion" style="background:#efe4d7" title="陶土暖纸"></button>
+        <button class="dot" data-set-paper="charcoal" style="background:#171513" title="夜墨画纸"></button>
+      </div>
+    </div>
+  </header>
+  <main class="stage">
+    <div class="kicker">Typography Study · Interactive Specimen</div>
+    <div class="kinetic-line" id="kinetic-stage"></div>
+    <p class="footnote">拖动上方振幅与节奏滑块，或直接修改文案内容，观察字符在时间正弦波中的位移与字距韵律。</p>
+  </main>
+  <script>
+    const stage = document.getElementById('kinetic-stage');
+    const textInput = document.getElementById('text-input');
+    const ampRange = document.getElementById('amp-range');
+    const speedRange = document.getElementById('speed-range');
+    let glyphs = [];
+
+    function rebuild() {
+      stage.innerHTML = '';
+      glyphs = [];
+      const chars = Array.from(textInput.value || 'Rhythm');
+      chars.forEach((ch) => {
+        const span = document.createElement('span');
+        span.className = 'glyph';
+        span.textContent = ch === ' ' ? '\u00A0' : ch;
+        stage.appendChild(span);
+        glyphs.push(span);
+      });
+    }
+
+    document.querySelectorAll('[data-set-paper]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.body.setAttribute('data-paper', btn.dataset.setPaper);
+      });
+    });
+
+    textInput.addEventListener('input', rebuild);
+    rebuild();
+
+    let t = 0;
+    function tick() {
+      const amp = Number(ampRange.value);
+      const speed = Number(speedRange.value);
+      t += 0.025 * speed;
+      glyphs.forEach((el, i) => {
+        const wave = Math.sin(t + i * 0.42);
+        const y = wave * amp;
+        const tilt = wave * (amp * 0.16);
+        el.style.transform = `translateY(${y.toFixed(2)}px) rotate(${tilt.toFixed(2)}deg)`;
+      });
+      requestAnimationFrame(tick);
+    }
+    tick();
+  </script>
+</body>
+</html>

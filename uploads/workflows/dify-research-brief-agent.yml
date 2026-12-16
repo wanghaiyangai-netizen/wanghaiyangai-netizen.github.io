@@ -1,0 +1,66 @@
+app:
+  name: 深度设计调研与知识卡 Agent
+  mode: workflow
+  icon: "📐"
+  description: 自动拆解设计参考资料、检索内部规范并输出双语产品简报
+workflow:
+  graph:
+    nodes:
+      - id: "start_1"
+        position: { x: 60, y: 180 }
+        data:
+          type: start
+          title: 接收调研主题与受众
+          variables: "topic, audience, depth"
+      - id: "kb_2"
+        position: { x: 340, y: 100 }
+        data:
+          type: knowledge-retrieval
+          title: 检索历史设计规范库
+          top_k: 5
+          score_threshold: 0.65
+      - id: "llm_3"
+        position: { x: 630, y: 100 }
+        data:
+          type: llm
+          title: 提炼设计原则与交互模式
+          model: gemini-2.5-pro
+          temperature: 0.35
+      - id: "llm_4"
+        position: { x: 630, y: 270 }
+        data:
+          type: llm
+          title: 推演色彩与排版 Tokens
+          model: gemini-2.5-flash
+          temperature: 0.2
+      - id: "merge_5"
+        position: { x: 920, y: 180 }
+        data:
+          type: template-transform
+          title: 汇总双语 Markdown 简报
+          template: "## 设计原则\n{{principles}}\n\n## 令牌建议\n{{tokens}}"
+      - id: "end_6"
+        position: { x: 1210, y: 180 }
+        data:
+          type: end
+          title: 输出可复用研究知识卡
+          output_var: brief_markdown
+    edges:
+      - id: "e1"
+        source: "start_1"
+        target: "kb_2"
+      - id: "e2"
+        source: "start_1"
+        target: "llm_4"
+      - id: "e3"
+        source: "kb_2"
+        target: "llm_3"
+      - id: "e4"
+        source: "llm_3"
+        target: "merge_5"
+      - id: "e5"
+        source: "llm_4"
+        target: "merge_5"
+      - id: "e6"
+        source: "merge_5"
+        target: "end_6"

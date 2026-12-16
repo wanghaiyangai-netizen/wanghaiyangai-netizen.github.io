@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>声景涟漪 · Generative Ambient Synth</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <canvas id="ripple-canvas"></canvas>
+  <header class="hud-bar">
+    <div class="hud-title">
+      <span class="index">01</span>
+      <div>
+        <h1>声景涟漪 · Ambient Ripple Synth</h1>
+        <p>点击或拖拽画布激发五声音阶谐波涟漪</p>
+      </div>
+    </div>
+    <div class="hud-controls">
+      <label class="ctrl">
+        <span>调式</span>
+        <select id="scale-select">
+          <option value="pentatonic">东方五声 · C Pentatonic</option>
+          <option value="lydian">清亮利底亚 · F Lydian</option>
+          <option value="minor9">静谧小九 · D Minor 9</option>
+        </select>
+      </label>
+      <label class="ctrl">
+        <span>余韵</span>
+        <input id="decay-range" type="range" min="1.2" max="4.5" step="0.1" value="2.8" />
+      </label>
+      <button id="auto-pulse-btn" class="btn" type="button">自动滴落：开</button>
+      <button id="clear-btn" class="btn btn-ghost" type="button">清空画布</button>
+    </div>
+  </header>
+  <div class="hint-pill" id="audio-status">点击画布任意处激活 WebAudio 声音引擎</div>
+  <script src="./synth.js"></script>
+</body>
+</html>

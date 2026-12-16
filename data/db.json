@@ -1,0 +1,646 @@
+{
+  "profile": {
+    "name": "林叙 · Lin Xu",
+    "role": "独立数字产品设计师 / 创意前端与 AI 工作流架构师",
+    "bio": "专注于交互式网页实验、生成式视觉排版与可复用 AI 自动化工作流。这里收录了可直接在线体验的作品网页与完整节点拓扑工作流，欢迎点击预览或下载源码复用。",
+    "location": "上海 · 数字工作室",
+    "availability": "开放创意网页定制与 AI 工作流咨询",
+    "avatarUrl": "/uploads/covers/creator_avatar.jpg",
+    "skills": [
+      "Interactive Web",
+      "WebAudio / Canvas",
+      "ComfyUI / Flux",
+      "Dify Agent DSL",
+      "n8n Automation",
+      "Editorial Typography"
+    ],
+    "links": [
+      {
+        "label": "GitHub",
+        "url": "https://github.com"
+      },
+      {
+        "label": "作品索引",
+        "url": "#gallery"
+      },
+      {
+        "label": "邮件联系",
+        "url": "mailto:studio@example.com"
+      }
+    ]
+  },
+  "works": [
+    {
+      "id": "work-ambient-synth",
+      "title": "声景涟漪 · Generative Ambient Synth",
+      "subtitle": "多文件交互式声景合成网页（Canvas + WebAudio API）",
+      "description": "点击画布任意位置即可激发五声音阶泛音涟漪，结合实时波形阻尼动画与音阶调性切换。本作品以多文件 ZIP 架构托管，包含独立样式表与 WebAudio 引擎脚本。",
+      "sourceType": "upload",
+      "entryUrl": "/hosted/work-ambient-synth/index.html",
+      "externalUrl": "",
+      "coverUrl": "/uploads/covers/cover_ambient_synth.jpg",
+      "tags": [
+        "WebAudio",
+        "生成艺术",
+        "交互实验"
+      ],
+      "techStack": [
+        "HTML5 Canvas",
+        "WebAudio API",
+        "Vanilla JS"
+      ],
+      "fileCount": 3,
+      "totalBytes": 12800,
+      "linkedWorkflowId": "wf-n8n-inspiration-archiver",
+      "featured": true,
+      "createdAt": "2026-12-16T03:01:50.428Z"
+    },
+    {
+      "id": "work-kinetic-type",
+      "title": "字间呼吸 · Kinetic Editorial Type Lab",
+      "subtitle": "动态衬线字体排版与海报韵律实验室",
+      "description": "可实时编辑中英文标题文案，自由调节字距呼吸振幅、波浪相位与纸张主题配色，为平面海报与网页首屏寻找极具张力的动态排版比例。",
+      "sourceType": "upload",
+      "entryUrl": "/hosted/work-kinetic-type/index.html",
+      "externalUrl": "",
+      "coverUrl": "/uploads/covers/cover_kinetic_type.jpg",
+      "tags": [
+        "动态排版",
+        "视觉实验",
+        "设计工具"
+      ],
+      "techStack": [
+        "CSS Variables",
+        "Editorial Typography",
+        "Vanilla JS"
+      ],
+      "fileCount": 1,
+      "totalBytes": 8400,
+      "linkedWorkflowId": "wf-comfyui-arch-light",
+      "featured": true,
+      "createdAt": "2026-12-16T03:01:50.428Z"
+    },
+    {
+      "id": "work-palette-studio",
+      "title": "光谱调色台 · Perceptual Palette Architect",
+      "subtitle": "感知均匀色彩搭配与 WCAG 对比度检验器",
+      "description": "灵感来自 Braun / Dieter Rams 工业色标体系，支持 HSL 色彩和谐推演、WCAG 无障碍对比度实时检验以及一键导出 CSS 设计令牌。",
+      "sourceType": "upload",
+      "entryUrl": "/hosted/work-palette-studio/index.html",
+      "externalUrl": "",
+      "coverUrl": "/uploads/covers/cover_palette_studio.jpg",
+      "tags": [
+        "色彩系统",
+        "设计工程",
+        "实用工具"
+      ],
+      "techStack": [
+        "HSL Color Math",
+        "WCAG Contrast",
+        "CSS Tokens"
+      ],
+      "fileCount": 1,
+      "totalBytes": 9100,
+      "linkedWorkflowId": "wf-dify-research-brief",
+      "featured": false,
+      "createdAt": "2026-12-16T03:01:50.428Z"
+    }
+  ],
+  "workflows": [
+    {
+      "id": "wf-comfyui-arch-light",
+      "title": "Flux 建筑光影重绘工作流",
+      "summary": "结合 Canny 线稿控制与双阶段采样的极简建筑静物光影生成管线，支持一键导入 ComfyUI 并复现细腻纸感材质。",
+      "platform": "ComfyUI",
+      "format": "comfyui",
+      "fileName": "comfyui-architectural-light.json",
+      "storedFile": "comfyui-architectural-light.json",
+      "coverUrl": "/uploads/covers/cover_kinetic_type.jpg",
+      "nodeCount": 8,
+      "edgeCount": 8,
+      "graph": {
+        "format": "comfyui",
+        "nodeCount": 8,
+        "edgeCount": 8,
+        "nodes": [
+          {
+            "id": "1",
+            "label": "导入版式线稿",
+            "type": "LoadImage",
+            "category": "input",
+            "x": 60,
+            "y": 60,
+            "params": {
+              "Node name for S&R": "LoadImage",
+              "source": "editorial_wireframe.png",
+              "param_1": "editorial_wireframe.png",
+              "param_2": "image"
+            }
+          },
+          {
+            "id": "2",
+            "label": "Canny 边缘提取",
+            "type": "CannyEdgePreprocessor",
+            "category": "process",
+            "x": 340,
+            "y": 60,
+            "params": {
+              "low_threshold": "80",
+              "high_threshold": "180",
+              "param_1": "80",
+              "param_2": "180",
+              "param_3": "1024"
+            }
+          },
+          {
+            "id": "3",
+            "label": "加载 Flux Dev 模型",
+            "type": "UNETLoader",
+            "category": "input",
+            "x": 60,
+            "y": 240,
+            "params": {
+              "unet_name": "flux1-dev.safetensors",
+              "weight_dtype": "fp8_e4m3fn",
+              "param_1": "flux1-dev.safetensors"
+            }
+          },
+          {
+            "id": "4",
+            "label": "纸感与光影提示词",
+            "type": "CLIPTextEncodeFlux",
+            "category": "model",
+            "x": 340,
+            "y": 240,
+            "params": {
+              "guidance": "3.2",
+              "param_1": "minimalist architectural paper shadow, warm ivory light, tactile cotton paper, subtle terracotta accent",
+              "param_2": "warm editorial photography"
+            }
+          },
+          {
+            "id": "5",
+            "label": "应用结构控制网",
+            "type": "ControlNetApplyAdvanced",
+            "category": "model",
+            "x": 630,
+            "y": 110,
+            "params": {
+              "strength": "0.78",
+              "start_percent": "0",
+              "end_percent": "0.85",
+              "param_1": "0.78",
+              "param_2": "0",
+              "param_3": "0.85"
+            }
+          },
+          {
+            "id": "6",
+            "label": "Flux 潜空间采样",
+            "type": "KSampler",
+            "category": "model",
+            "x": 920,
+            "y": 160,
+            "params": {
+              "steps": "24",
+              "cfg": "1",
+              "sampler_name": "euler",
+              "scheduler": "simple",
+              "param_1": "428190",
+              "param_2": "fixed",
+              "param_3": "24",
+              "param_4": "1",
+              "param_5": "euler",
+              "param_6": "simple",
+              "param_7": "1"
+            }
+          },
+          {
+            "id": "7",
+            "label": "VAE 高清解码",
+            "type": "VAEDecode",
+            "category": "model",
+            "x": 1210,
+            "y": 160,
+            "params": {
+              "Node name for S&R": "VAEDecode"
+            }
+          },
+          {
+            "id": "8",
+            "label": "输出画廊封面图",
+            "type": "SaveImage",
+            "category": "output",
+            "x": 1490,
+            "y": 160,
+            "params": {
+              "filename_prefix": "gallery_cover",
+              "param_1": "gallery_cover"
+            }
+          }
+        ],
+        "edges": [
+          {
+            "id": "e_1",
+            "from": "1",
+            "to": "2",
+            "label": "IMAGE"
+          },
+          {
+            "id": "e_2",
+            "from": "2",
+            "to": "5",
+            "label": "IMAGE"
+          },
+          {
+            "id": "e_3",
+            "from": "4",
+            "to": "5",
+            "label": "CONDITIONING"
+          },
+          {
+            "id": "e_4",
+            "from": "3",
+            "to": "6",
+            "label": "MODEL"
+          },
+          {
+            "id": "e_5",
+            "from": "5",
+            "to": "6",
+            "label": "CONDITIONING"
+          },
+          {
+            "id": "e_6",
+            "from": "6",
+            "to": "7",
+            "label": "LATENT"
+          },
+          {
+            "id": "e_7",
+            "from": "7",
+            "to": "8",
+            "label": "IMAGE"
+          },
+          {
+            "id": "e_8",
+            "from": "4",
+            "to": "6",
+            "label": "CONDITIONING"
+          }
+        ],
+        "metadata": {
+          "engine": "ComfyUI UI Workflow",
+          "version": 0.4
+        }
+      },
+      "tags": [
+        "ComfyUI",
+        "Flux",
+        "视觉工作流"
+      ],
+      "linkedWorkId": "work-kinetic-type",
+      "steps": [
+        {
+          "id": "step-1",
+          "phase": "阶段 01 · 结构约束",
+          "title": "导入版式线稿并提取 Canny 边缘特征",
+          "description": "将网页首屏构图或海报黑白线稿输入 ControlNet Canny 预处理器，将高低阈值控制在 80 / 180 以保留主视觉结构与留白呼吸感。",
+          "prompt": "minimalist architectural paper shadow, warm ivory light, brutalist editorial geometry, tactile matte texture, 35mm film grain",
+          "imageUrl": ""
+        },
+        {
+          "id": "step-2",
+          "phase": "阶段 02 · 潜空间采样",
+          "title": "Flux 双编码提示词与低 CFG 精细采样",
+          "description": "使用 Flux Dev 模型配合 Euler 采样器（24 步，Guidance 3.2），避免过度饱和，保持暖灰纸张与陶土红点缀的自然光影过渡。",
+          "prompt": "soft morning sunlight casting crisp diagonal shadow on warm cotton paper, subtle vermilion accent",
+          "imageUrl": ""
+        },
+        {
+          "id": "step-3",
+          "phase": "阶段 03 · 质感输出",
+          "title": "VAE 解码并叠加微弱胶片颗粒定稿",
+          "description": "输出 16:9 高清图后直接用于个人作品集封面或网页背景底纹，保证整体色调与画廊页面高度一致。",
+          "prompt": "",
+          "imageUrl": ""
+        }
+      ],
+      "createdAt": "2026-12-16T03:01:50.428Z"
+    },
+    {
+      "id": "wf-dify-research-brief",
+      "title": "深度设计调研与知识卡 Agent",
+      "summary": "Dify DSL 多节点智能体编排：自动抓取参考资料、提炼结构化设计规范，并输出双语产品简报卡片。",
+      "platform": "Dify",
+      "format": "dify",
+      "fileName": "dify-research-brief-agent.yml",
+      "storedFile": "dify-research-brief-agent.yml",
+      "coverUrl": "/uploads/covers/cover_palette_studio.jpg",
+      "nodeCount": 6,
+      "edgeCount": 6,
+      "graph": {
+        "format": "dify",
+        "nodeCount": 6,
+        "edgeCount": 6,
+        "nodes": [
+          {
+            "id": "start_1",
+            "label": "接收调研主题与受众",
+            "type": "start",
+            "category": "input",
+            "x": 60,
+            "y": 140,
+            "params": {
+              "variables": "topic, audience, depth"
+            }
+          },
+          {
+            "id": "kb_2",
+            "label": "检索历史设计规范库",
+            "type": "knowledge-retrieval",
+            "category": "model",
+            "x": 340,
+            "y": 60,
+            "params": {
+              "top_k": "5",
+              "score_threshold": "0.65"
+            }
+          },
+          {
+            "id": "llm_3",
+            "label": "提炼设计原则与交互模式",
+            "type": "llm",
+            "category": "model",
+            "x": 630,
+            "y": 60,
+            "params": {
+              "model": "gemini-2.5-pro",
+              "temperature": "0.35"
+            }
+          },
+          {
+            "id": "llm_4",
+            "label": "推演色彩与排版 Tokens",
+            "type": "llm",
+            "category": "model",
+            "x": 630,
+            "y": 230,
+            "params": {
+              "model": "gemini-2.5-flash",
+              "temperature": "0.2"
+            }
+          },
+          {
+            "id": "merge_5",
+            "label": "汇总双语 Markdown 简报",
+            "type": "template-transform",
+            "category": "process",
+            "x": 920,
+            "y": 140,
+            "params": {
+              "template": "## 设计原则\n{{principles}}\n\n## 令牌建议\n{{tokens}}"
+            }
+          },
+          {
+            "id": "end_6",
+            "label": "输出可复用研究知识卡",
+            "type": "end",
+            "category": "output",
+            "x": 1210,
+            "y": 140,
+            "params": {
+              "output_var": "brief_markdown"
+            }
+          }
+        ],
+        "edges": [
+          {
+            "id": "e1",
+            "from": "start_1",
+            "to": "kb_2",
+            "label": ""
+          },
+          {
+            "id": "e2",
+            "from": "start_1",
+            "to": "llm_4",
+            "label": ""
+          },
+          {
+            "id": "e3",
+            "from": "kb_2",
+            "to": "llm_3",
+            "label": ""
+          },
+          {
+            "id": "e4",
+            "from": "llm_3",
+            "to": "merge_5",
+            "label": ""
+          },
+          {
+            "id": "e5",
+            "from": "llm_4",
+            "to": "merge_5",
+            "label": ""
+          },
+          {
+            "id": "e6",
+            "from": "merge_5",
+            "to": "end_6",
+            "label": ""
+          }
+        ],
+        "metadata": {
+          "engine": "Dify / DSL Workflow",
+          "appName": "深度设计调研与知识卡 Agent"
+        }
+      },
+      "tags": [
+        "Dify",
+        "Agent",
+        "知识沉淀"
+      ],
+      "linkedWorkId": "work-palette-studio",
+      "steps": [
+        {
+          "id": "step-1",
+          "phase": "阶段 01 · 输入归一化",
+          "title": "接收主题关键词与参考资料文本",
+          "description": "开始节点定义 topic、audience 与 depth 三个变量，并通过条件分支判断是否需要触发知识库检索增强。",
+          "prompt": "topic: \"Editorial Design System\" | audience: \"Design Engineers\" | depth: \"comprehensive\"",
+          "imageUrl": ""
+        },
+        {
+          "id": "step-2",
+          "phase": "阶段 02 · 双重推演",
+          "title": "并行提取视觉规范与交互模式",
+          "description": "由主 LLM 节点结合检索片段提炼核心原则，再由结构化整理节点转为可直接用于文档归档的 Markdown 卡片。",
+          "prompt": "请将调研结论整理为：1) 核心设计原则 2) 色彩与排版令牌建议 3) 可验证的交互清单。",
+          "imageUrl": ""
+        },
+        {
+          "id": "step-3",
+          "phase": "阶段 03 · 卡片输出",
+          "title": "生成标准复盘简报并关联作品页",
+          "description": "直接复制到作品集说明栏，形成“网页成品 + 方法论工作流”的闭环展示。",
+          "prompt": "",
+          "imageUrl": ""
+        }
+      ],
+      "createdAt": "2026-12-16T03:01:50.428Z"
+    },
+    {
+      "id": "wf-n8n-inspiration-archiver",
+      "title": "创意网页灵感自动归档流",
+      "summary": "基于 n8n 的 Webhook 自动采集工作流：抓取网页元信息、AI 自动打标分类并同步归档到个人展示库。",
+      "platform": "n8n",
+      "format": "n8n",
+      "fileName": "n8n-inspiration-archiver.json",
+      "storedFile": "n8n-inspiration-archiver.json",
+      "coverUrl": "/uploads/covers/cover_ambient_synth.jpg",
+      "nodeCount": 5,
+      "edgeCount": 4,
+      "graph": {
+        "format": "n8n",
+        "nodeCount": 5,
+        "edgeCount": 4,
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "Webhook 接收收藏",
+            "type": "webhook",
+            "category": "input",
+            "x": 60,
+            "y": 60,
+            "params": {
+              "httpMethod": "POST",
+              "path": "archive-inspiration"
+            }
+          },
+          {
+            "id": "n2",
+            "label": "HTTP 抓取网页 Meta",
+            "type": "httpRequest",
+            "category": "input",
+            "x": 340,
+            "y": 60,
+            "params": {
+              "url": "={{ $json.body.url }}",
+              "responseFormat": "string"
+            }
+          },
+          {
+            "id": "n3",
+            "label": "提取标题与配色特征",
+            "type": "html",
+            "category": "process",
+            "x": 620,
+            "y": 60,
+            "params": {
+              "operation": "extractHtmlContent",
+              "extractionValues": "title, og:description, theme-color"
+            }
+          },
+          {
+            "id": "n4",
+            "label": "AI 自动归类打标",
+            "type": "@n8n/n8n-nodes-langchain.agent",
+            "category": "model",
+            "x": 900,
+            "y": 60,
+            "params": {
+              "model": "gemini-2.5-flash",
+              "systemMessage": "从规范标签集中挑选 3 个标签并总结一句话亮点"
+            }
+          },
+          {
+            "id": "n5",
+            "label": "写入作品展示库",
+            "type": "httpRequest",
+            "category": "input",
+            "x": 1180,
+            "y": 60,
+            "params": {
+              "method": "POST",
+              "url": "http://localhost:3000/api/works",
+              "sendBody": "true"
+            }
+          }
+        ],
+        "edges": [
+          {
+            "id": "e_1",
+            "from": "n1",
+            "to": "n2",
+            "label": ""
+          },
+          {
+            "id": "e_2",
+            "from": "n2",
+            "to": "n3",
+            "label": ""
+          },
+          {
+            "id": "e_3",
+            "from": "n3",
+            "to": "n4",
+            "label": ""
+          },
+          {
+            "id": "e_4",
+            "from": "n4",
+            "to": "n5",
+            "label": ""
+          }
+        ],
+        "metadata": {
+          "engine": "n8n Automation",
+          "name": "创意网页灵感自动归档流"
+        }
+      },
+      "tags": [
+        "n8n",
+        "自动化",
+        "灵感库"
+      ],
+      "linkedWorkId": "work-ambient-synth",
+      "steps": [
+        {
+          "id": "step-1",
+          "phase": "阶段 01 · 触发接收",
+          "title": "浏览器插件一键发送收藏 Webhook",
+          "description": "浏览到优秀的 WebAudio 或交互网页时，通过快捷键向 n8n Webhook 发送目标 URL 与个人批注。",
+          "prompt": "POST /webhook/archive-inspiration { \"url\": \"...\", \"note\": \"声景波形交互极佳\" }",
+          "imageUrl": ""
+        },
+        {
+          "id": "step-2",
+          "phase": "阶段 02 · 抓取与解析",
+          "title": "HTTP 请求提取页面标题、描述与配色特征",
+          "description": "自动解析 HTML Meta 标签与 OpenGraph 封面地址，清洗多余字符后传入分类节点。",
+          "prompt": "",
+          "imageUrl": ""
+        },
+        {
+          "id": "step-3",
+          "phase": "阶段 03 · 智能打标",
+          "title": "根据关键词自动分配画廊分类标签",
+          "description": "结合技术栈规则与模型摘要生成 2-3 个统一标签（如 WebAudio、生成艺术），避免标签体系碎片化。",
+          "prompt": "从 [交互实验, 生成艺术, 动态排版, 色彩系统, 自动化] 中选择最贴合的 3 个标签并输出 JSON。",
+          "imageUrl": ""
+        },
+        {
+          "id": "step-4",
+          "phase": "阶段 04 · 归档响应",
+          "title": "写入展示库并返回归档成功回执",
+          "description": "同时推送到展示站点接口，立即可在作品画廊中查阅或二次创作。",
+          "prompt": "",
+          "imageUrl": ""
+        }
+      ],
+      "createdAt": "2026-12-16T03:01:50.428Z"
+    }
+  ]
+}
