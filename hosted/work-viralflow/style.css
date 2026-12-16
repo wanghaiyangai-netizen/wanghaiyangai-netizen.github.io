@@ -1329,6 +1329,138 @@ button {
   justify-content: flex-end;
 }
 
+.modal-foot-split {
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.modal-dialog-wide {
+  max-width: 600px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+/* Multi-Model Switcher */
+.model-section {
+  margin-bottom: 20px;
+}
+
+.model-filter-tabs {
+  display: flex;
+  gap: 5px;
+}
+
+.filter-chip {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-canvas);
+  color: var(--ink-secondary);
+  cursor: pointer;
+  transition: all 140ms var(--ease);
+}
+
+.filter-chip.is-active {
+  background: var(--ink-primary);
+  color: var(--bg-canvas);
+  border-color: var(--ink-primary);
+}
+
+.model-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+  margin-top: 8px;
+}
+
+.model-card {
+  text-align: left;
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  padding: 11px 13px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: all 160ms var(--ease);
+}
+
+.model-card:hover {
+  border-color: var(--border-strong);
+}
+
+.model-card.is-selected {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.model-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.model-provider {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--ink-muted);
+}
+
+.model-tier {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: var(--radius-pill);
+}
+
+.model-tier.is-free {
+  color: var(--teal);
+  background: var(--teal-soft);
+}
+
+.model-tier.is-pro {
+  color: var(--ink-secondary);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+}
+
+.model-card strong {
+  font-size: 13px;
+  color: var(--ink-primary);
+}
+
+.model-desc {
+  font-size: 11.5px;
+  color: var(--ink-secondary);
+  line-height: 1.4;
+}
+
+.model-active-bar {
+  margin-top: 10px;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-hairline);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.config-card {
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  padding: 13px 14px;
+}
+
 /* Toast */
 .toast-host {
   position: fixed;
@@ -1388,6 +1520,7 @@ button {
   .preset-grid,
   .metrics-strip,
   .form-grid,
+  .model-grid,
   .route-grid,
   .export-grid,
   .render-stages {

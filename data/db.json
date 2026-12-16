@@ -33,22 +33,22 @@
     {
       "id": "work-viralflow",
       "title": "ViralFlow · 一键爆款视频复刻工坊",
-      "subtitle": "爆款短视频拉片拆解、卖点洗稿与 9:16 动态成片预演平台",
-      "description": "输入爆款视频链接或拖入本地 MP4，自动拆解黄金 3 秒钩子、情绪张力曲线与逐镜时间轴；支持产品卖点替换、四路线 AI 复刻（V2V 重绘 / 文生分镜 / 配音混剪 / 数字人）、浏览器实时 9:16 动态成片预演与 WebM 录制导出，并原生兼容本地 video_service.py 后端联调。",
+      "subtitle": "接入豆包 Seedance / Muse 免费模型与多模型切换的短视频复刻平台",
+      "description": "输入爆款视频链接或拖入本地 MP4，自动拆解黄金 3 秒钩子、情绪张力曲线与逐镜时间轴；支持豆包 Seedance（免费额度）、Muse（免费开源 MuseV/MuseTalk）、智谱 CogVideoX-Flash、万相 Wan2.1 及可灵 / Runway / Veo 等多模型自由切换，内建 9:16 实时预演、WebM 成片录制及多模型版 video_service.py 一键导出。",
       "sourceType": "upload",
       "entryUrl": "/hosted/work-viralflow/index.html",
       "externalUrl": "",
       "coverUrl": "/uploads/covers/cover_viralflow.jpg",
       "tags": [
         "AI视频复刻",
-        "拉片拆解",
-        "创意工坊"
+        "Seedance / Muse",
+        "多模型切换"
       ],
       "techStack": [
+        "Doubao Seedance",
+        "MuseV / MuseTalk",
         "HTML5 Canvas",
-        "MediaRecorder",
-        "Web Speech API",
-        "FastAPI Ready"
+        "FastAPI Multi-Model"
       ],
       "fileCount": 3,
       "totalBytes": 42800,

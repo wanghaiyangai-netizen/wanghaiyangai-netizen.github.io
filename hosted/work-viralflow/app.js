@@ -233,6 +233,123 @@
     },
   };
 
+  const MODELS = [
+    {
+      id: 'doubao-seedance-free',
+      name: '豆包 Seedance 1.0 Lite',
+      shortCode: 'SEEDANCE-FREE',
+      provider: '火山方舟 · Doubao',
+      tier: 'free',
+      tierLabel: '免费额度',
+      modelId: 'doubao-seedance-1-0-lite-t2v-250428',
+      defaultBase: 'https://ark.cn-beijing.volces.com/api/v3',
+      protocol: 'ark_seedance',
+      desc: '字节豆包 Seedance 免费体验模型，中文语境与运镜控制极佳，支持 9:16 竖屏复刻',
+      promptTag: '--ratio 9:16 --dur 5 --camerafixed false',
+    },
+    {
+      id: 'muse-free',
+      name: 'Muse（MuseV / MuseTalk）',
+      shortCode: 'MUSE-FREE',
+      provider: 'Muse 开源生态',
+      tier: 'free',
+      tierLabel: '免费开源',
+      modelId: 'muse-v1-free',
+      defaultBase: 'http://localhost:7860/api/muse',
+      protocol: 'muse_open',
+      desc: '免费开源视频生成与数字人口播复刻，原生适配参考动作迁移与精准唇形同步',
+      promptTag: 'musev temporal-consistent motion, musetalk lip-sync ready, 9:16 vertical',
+    },
+    {
+      id: 'cogvideox-flash',
+      name: '智谱 CogVideoX-Flash',
+      shortCode: 'COGVIDEO-FREE',
+      provider: '智谱开放平台',
+      tier: 'free',
+      tierLabel: '永久免费',
+      modelId: 'cogvideox-flash',
+      defaultBase: 'https://open.bigmodel.cn/api/paas/v4',
+      protocol: 'zhipu_video',
+      desc: '智谱官方永久免费视频生成模型，适合零成本快速验证短视频分镜成片',
+      promptTag: 'smooth cinematic motion, vertical 9:16 framing, high detail',
+    },
+    {
+      id: 'wan21-free',
+      name: '通义万相 Wan2.1',
+      shortCode: 'WAN2.1-FREE',
+      provider: '阿里云百炼 / 开源',
+      tier: 'free',
+      tierLabel: '免费额度',
+      modelId: 'wanx2.1-t2v-turbo',
+      defaultBase: 'https://dashscope.aliyuncs.com/api/v1',
+      protocol: 'dashscope',
+      desc: '支持中文物理动态与文字渲染，百炼提供免费试用额度且支持本地开源部署',
+      promptTag: 'realistic physics motion, natural Chinese aesthetic, 9:16 vertical',
+    },
+    {
+      id: 'doubao-seedance-pro',
+      name: '豆包 Seedance 1.0 Pro',
+      shortCode: 'SEEDANCE-PRO',
+      provider: '火山方舟 · 即梦同源',
+      tier: 'pro',
+      tierLabel: '旗舰',
+      modelId: 'doubao-seedance-1-0-pro-250528',
+      defaultBase: 'https://ark.cn-beijing.volces.com/api/v3',
+      protocol: 'ark_seedance',
+      desc: '电影级多镜头叙事与大幅度运镜一致性，适合高质感商业带货成片',
+      promptTag: '--ratio 9:16 --dur 5 --resolution 1080p',
+    },
+    {
+      id: 'kling-2',
+      name: '可灵 Kling 2.0',
+      shortCode: 'KLING-2.0',
+      provider: '快手可灵 AI',
+      tier: 'pro',
+      tierLabel: '旗舰',
+      modelId: 'kling-v2-master',
+      defaultBase: 'https://api.klingai.com/v1',
+      protocol: 'generic',
+      desc: '强物理仿真与复杂人物动作表现，适合剧情反转与好物实测类短视频',
+      promptTag: 'kling master physics, crisp product texture, 9:16 vertical',
+    },
+    {
+      id: 'runway-gen4',
+      name: 'Runway Gen-4 Turbo',
+      shortCode: 'RUNWAY-G4',
+      provider: 'Runway',
+      tier: 'pro',
+      tierLabel: '旗舰',
+      modelId: 'gen4_turbo',
+      defaultBase: 'https://api.dev.runwayml.com/v1',
+      protocol: 'generic',
+      desc: '专业级参考帧风格迁移与镜头轨迹控制，适合广告级视觉重绘',
+      promptTag: 'runway gen4 editorial lighting, controlled dolly motion, 9:16',
+    },
+    {
+      id: 'veo-3',
+      name: 'Google Veo 3 / Sora',
+      shortCode: 'VEO-3',
+      provider: 'Google / OpenAI',
+      tier: 'pro',
+      tierLabel: '旗舰',
+      modelId: 'veo-3.0-generate-preview',
+      defaultBase: 'https://generativelanguage.googleapis.com/v1beta',
+      protocol: 'generic',
+      desc: '原生声画同步与电影级光影质感，适合高级氛围感与 ASMR 种草片',
+      promptTag: 'native ambient audio cues, cinema 35mm lens, 9:16 vertical',
+    },
+  ];
+
+  const STORAGE_KEY = 'viralflow_model_configs_v1';
+
+  function loadSavedConfigs() {
+    try {
+      return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+    } catch {
+      return {};
+    }
+  }
+
   /* =========================================================
      2. Application State
      ========================================================= */
@@ -253,6 +370,10 @@
     tone: PRESETS[0].defaultProduct.tone,
     voiceId: 'zh-energetic',
     route: 'v2v_ref',
+    // Multi-model state
+    modelId: 'doubao-seedance-free',
+    modelFilter: 'all',
+    modelConfigs: loadSavedConfigs(),
     // Playback & monitor
     isPlaying: true,
     viewMode: 'clone', // 'clone' | 'original'
@@ -262,11 +383,24 @@
     lastSpokenShotIdx: -1,
     isRecording: false,
     // Engine mode
-    engineMode: 'demo', // 'demo' | 'backend'
+    engineMode: 'demo', // 'demo' | 'direct' | 'backend'
     backendUrl: 'http://localhost:8000',
     lastTaskId: 'LOCAL-PREVIEW',
     backendVideoUrl: null,
   };
+
+  function getActiveModel() {
+    return MODELS.find((m) => m.id === state.modelId) || MODELS[0];
+  }
+
+  function getModelConfig(id) {
+    const model = MODELS.find((m) => m.id === id) || MODELS[0];
+    const saved = state.modelConfigs[id] || {};
+    return {
+      apiBase: saved.apiBase || model.defaultBase,
+      apiKey: saved.apiKey || '',
+    };
+  }
 
   /* =========================================================
      3. DOM References
@@ -296,6 +430,10 @@
     inputSellingPoints: $('input-selling-points'),
     selectTone: $('select-tone'),
     selectVoice: $('select-voice'),
+    modelFilterTabs: $('model-filter-tabs'),
+    modelGrid: $('model-grid'),
+    modelEndpointHint: $('model-endpoint-hint'),
+    btnOpenModelConfig: $('btn-open-model-config'),
     routeGrid: $('route-grid'),
     btnRewriteScript: $('btn-rewrite-script'),
     btnStartRender: $('btn-start-render'),
@@ -341,10 +479,16 @@
     engineModal: $('engine-modal'),
     btnCloseModal: $('btn-close-modal'),
     modeBtnDemo: $('mode-btn-demo'),
+    modeBtnDirect: $('mode-btn-direct'),
     modeBtnBackend: $('mode-btn-backend'),
+    modalActiveModelName: $('modal-active-model-name'),
+    modalActiveModelId: $('modal-active-model-id'),
+    inputModelApiBase: $('input-model-api-base'),
+    inputModelApiKey: $('input-model-api-key'),
     inputBackendUrl: $('input-backend-url'),
     btnTestBackend: $('btn-test-backend'),
     backendTestResult: $('backend-test-result'),
+    btnDownloadBackend: $('btn-download-backend'),
     btnSaveEngine: $('btn-save-engine'),
     toastHost: $('toast-host'),
   };
@@ -430,10 +574,11 @@
 
     const scripts = toneTemplates[state.tone] || toneTemplates.sharp;
     const routeSuffix = ROUTE_META[state.route]?.promptSuffix || '';
+    const activeModel = getActiveModel();
 
     state.rewrittenShots = state.originalShots.map((shot, idx) => {
       const script = scripts[idx] || shot.originalScript;
-      const prompt = `${shot.originalPrompt}, featuring "${product}" for ${audience}, highlighting ${points[idx % points.length] || p1}, ${routeSuffix}`;
+      const prompt = `${shot.originalPrompt}, featuring "${product}" for ${audience}, highlighting ${points[idx % points.length] || p1}, ${routeSuffix}, ${activeModel.promptTag}`;
       return {
         ...shot,
         script,
@@ -445,8 +590,8 @@
     renderApiPayload();
     updateInspector();
     if (!silent) {
-      dom.rewriteStatusHint.textContent = `已按「${ROUTE_META[state.route].name}」重构 ${state.rewrittenShots.length} 个分镜`;
-      showToast('已一键完成卖点植入与分镜洗稿');
+      dom.rewriteStatusHint.textContent = `已按「${activeModel.name} · ${ROUTE_META[state.route].name}」重构 ${state.rewrittenShots.length} 个分镜`;
+      showToast(`已按 ${activeModel.name} 完成卖点植入与分镜洗稿`);
     }
   }
 
@@ -770,20 +915,109 @@
     }).join('');
   }
 
-  function renderApiPayload() {
-    const payload = {
-      route: state.route,
-      ref_video_url: state.sourceUrl,
-      voice_id: state.voiceId,
-      script_text: state.rewrittenShots.map((s, i) => `[${s.start}-${s.end}s] ${s.script}`).join('\n'),
-      storyboard: state.rewrittenShots.map((s, i) => ({
-        shot: i + 1,
-        time: `${s.start}s-${s.end}s`,
-        camera: s.camera,
-        prompt: s.prompt,
-      })),
+  function renderModels() {
+    const filtered = MODELS.filter((m) => state.modelFilter === 'all' || m.tier === state.modelFilter);
+    dom.modelGrid.innerHTML = filtered.map((m) => `
+      <button type="button" class="model-card ${m.id === state.modelId ? 'is-selected' : ''}" data-model="${m.id}">
+        <div class="model-card-top">
+          <span class="model-provider">${escapeHtml(m.provider)}</span>
+          <span class="model-tier ${m.tier === 'free' ? 'is-free' : 'is-pro'}">${escapeHtml(m.tierLabel)}</span>
+        </div>
+        <strong>${escapeHtml(m.name)}</strong>
+        <span class="model-desc">${escapeHtml(m.desc)}</span>
+      </button>
+    `).join('');
+
+    dom.modelGrid.querySelectorAll('.model-card').forEach((card) => {
+      card.addEventListener('click', () => {
+        state.modelId = card.dataset.model;
+        renderModels();
+        generateRewrittenShots(true);
+        const m = getActiveModel();
+        showToast(`已切换视频模型：${m.name}（${m.tierLabel}）`);
+      });
+    });
+
+    const active = getActiveModel();
+    const cfg = getModelConfig(active.id);
+    const keyState = cfg.apiKey ? '已配 Key' : (active.protocol === 'muse_open' ? '开源免费免 Key' : '未配 Key · 演示可用');
+    dom.modelEndpointHint.textContent = `当前模型：${active.name}（${active.tierLabel}）· ${keyState}`;
+  }
+
+  function buildProviderPayload() {
+    const model = getActiveModel();
+    const cfg = getModelConfig(model.id);
+    const mergedPrompt = state.rewrittenShots.map((s, i) => `Shot ${i + 1}: ${s.prompt}`).join(' | ');
+    const fullScript = state.rewrittenShots.map((s) => `[${s.start}-${s.end}s] ${s.script}`).join('\n');
+
+    if (model.protocol === 'ark_seedance') {
+      return {
+        endpoint: `${cfg.apiBase.replace(/\/$/, '')}/contents/generations/tasks`,
+        provider: model.provider,
+        body: {
+          model: model.modelId,
+          content: [
+            {
+              type: 'text',
+              text: `${mergedPrompt} ${model.promptTag}`,
+            },
+          ],
+          metadata: {
+            route: state.route,
+            ref_video_url: state.sourceUrl,
+            voice_id: state.voiceId,
+          },
+        },
+      };
+    }
+
+    if (model.protocol === 'muse_open') {
+      return {
+        endpoint: `${cfg.apiBase.replace(/\/$/, '')}/generate`,
+        provider: model.provider,
+        body: {
+          model: model.modelId,
+          mode: state.route === 'digital_human' ? 'musetalk_lipsync' : 'musev_video_clone',
+          ref_video_url: state.sourceUrl,
+          prompt: mergedPrompt,
+          script_text: fullScript,
+          voice_id: state.voiceId,
+          aspect_ratio: '9:16',
+        },
+      };
+    }
+
+    if (model.protocol === 'zhipu_video') {
+      return {
+        endpoint: `${cfg.apiBase.replace(/\/$/, '')}/videos/generations`,
+        provider: model.provider,
+        body: {
+          model: model.modelId,
+          prompt: mergedPrompt,
+          quality: 'speed',
+          with_audio: true,
+          size: '1080x1920',
+        },
+      };
+    }
+
+    return {
+      endpoint: `${cfg.apiBase.replace(/\/$/, '')}/videos/generations`,
+      provider: model.provider,
+      body: {
+        model: model.modelId,
+        route: state.route,
+        ref_video_url: state.sourceUrl,
+        voice_id: state.voiceId,
+        prompt: mergedPrompt,
+        script_text: fullScript,
+      },
     };
-    dom.apiPayloadPreview.textContent = JSON.stringify(payload, null, 2);
+  }
+
+  function renderApiPayload() {
+    const reqSpec = buildProviderPayload();
+    dom.apiPayloadPreview.textContent = JSON.stringify(reqSpec, null, 2);
   }
 
   function updateInspector() {
@@ -823,19 +1057,53 @@
   }
 
   /* =========================================================
-     8. Render Pipeline (Step 4: Demo or Local FastAPI Backend)
+     8. Render Pipeline (Step 4: Demo / Direct Model API / FastAPI Backend)
      ========================================================= */
   async function startRenderPipeline() {
     goToStep(4);
     state.viewMode = 'clone';
     syncViewToggleUI();
 
+    const activeModel = getActiveModel();
+    const modelCfg = getModelConfig(activeModel.id);
     const stages = Array.from(dom.renderStages.querySelectorAll('li'));
     stages.forEach((li) => li.classList.remove('is-active', 'is-done'));
-    dom.renderStateBadge.textContent = '正在合成';
+    dom.renderStateBadge.textContent = `正在调用 ${activeModel.shortCode}`;
     dom.renderStateBadge.classList.add('is-running');
     dom.renderProgressFill.style.width = '8%';
     dom.renderPercent.textContent = '8%';
+
+    if (state.engineMode === 'direct') {
+      try {
+        stages[0].classList.add('is-active');
+        const reqSpec = buildProviderPayload();
+        const headers = { 'Content-Type': 'application/json' };
+        if (modelCfg.apiKey) headers.Authorization = `Bearer ${modelCfg.apiKey}`;
+
+        const res = await fetch(reqSpec.endpoint, {
+          method: 'POST',
+          headers,
+          body: JSON.stringify(reqSpec.body),
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        const taskId = data.id || data.task_id || data.output?.task_id || 'DIRECT-OK';
+        state.lastTaskId = String(taskId);
+        dom.renderTaskId.textContent = `TASK: ${state.lastTaskId.slice(0, 14)}`;
+        stages.forEach((li) => {
+          li.classList.remove('is-active');
+          li.classList.add('is-done');
+        });
+        dom.renderProgressFill.style.width = '100%';
+        dom.renderPercent.textContent = '100%';
+        dom.renderStateBadge.textContent = `${activeModel.shortCode} 已提交`;
+        dom.renderStateBadge.classList.remove('is-running');
+        showToast(`已成功提交至 ${activeModel.name}（任务 ID: ${state.lastTaskId.slice(0, 12)}）`);
+        return;
+      } catch (err) {
+        showToast(`直连 ${activeModel.name} 失败（${err.message}，可能是 CORS 或未填 Key），已切换本地预演`);
+      }
+    }
 
     if (state.engineMode === 'backend') {
       try {
@@ -845,8 +1113,13 @@
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
+            provider: activeModel.protocol,
+            model_id: activeModel.modelId,
+            api_base: modelCfg.apiBase,
+            api_key: modelCfg.apiKey || undefined,
             route: state.route,
             script_text: state.rewrittenShots.map((s) => s.script).join('\n'),
+            prompt: state.rewrittenShots.map((s) => s.prompt).join(' | '),
             ref_video_url: state.sourceUrl,
             voice_id: state.voiceId,
           }),
@@ -874,9 +1147,9 @@
             });
             dom.renderProgressFill.style.width = '100%';
             dom.renderPercent.textContent = '100%';
-            dom.renderStateBadge.textContent = '后端成片完成';
+            dom.renderStateBadge.textContent = `${activeModel.shortCode} 成片完成`;
             dom.renderStateBadge.classList.remove('is-running');
-            showToast('本地后端已返回成片地址，可在监视器查看');
+            showToast(`本地后端已通过 ${activeModel.name} 返回成片地址`);
             return;
           }
           if (statusData.status === 'failed') {
@@ -890,7 +1163,7 @@
     }
 
     // Demo Mode smooth 4-stage render animation
-    state.lastTaskId = `VF-${Date.now().toString(36).toUpperCase().slice(-6)}`;
+    state.lastTaskId = `${activeModel.shortCode}-${Date.now().toString(36).toUpperCase().slice(-4)}`;
     dom.renderTaskId.textContent = `TASK: ${state.lastTaskId}`;
     const checkpoints = [28, 56, 84, 100];
     for (let i = 0; i < stages.length; i++) {
@@ -902,12 +1175,12 @@
       stages[i].classList.add('is-done');
     }
 
-    dom.renderStateBadge.textContent = '合成完成 · 可导出';
+    dom.renderStateBadge.textContent = `${activeModel.shortCode} · 合成完成`;
     dom.renderStateBadge.classList.remove('is-running');
     state.currentTime = 0;
     state.isPlaying = true;
     syncPlayPauseUI();
-    showToast('复刻成片已合成就绪，支持直接录制下载 .WebM');
+    showToast(`已按 ${activeModel.name} 完成复刻预演，支持录制下载 .WebM`);
   }
 
   /* =========================================================
@@ -1089,7 +1362,7 @@
 
     ctx.fillStyle = inkHex;
     ctx.font = '600 14px "JetBrains Mono", monospace';
-    ctx.fillText(state.viewMode === 'original' ? 'REF SOURCE' : `VF · ${state.route.toUpperCase()}`, 60, 61);
+    ctx.fillText(state.viewMode === 'original' ? 'REF SOURCE' : `VF · ${getActiveModel().shortCode}`, 60, 61);
 
     ctx.textAlign = 'right';
     ctx.fillStyle = inkHex + 'bb';
@@ -1437,18 +1710,44 @@
       dom.themeIconSun.style.display = isDark ? 'none' : 'block';
     });
 
+    // Step 3: Model Filter Tabs & Config trigger
+    dom.modelFilterTabs.querySelectorAll('.filter-chip').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        state.modelFilter = chip.dataset.filter;
+        dom.modelFilterTabs.querySelectorAll('.filter-chip').forEach((c) => c.classList.toggle('is-active', c === chip));
+        renderModels();
+      });
+    });
+
+    dom.btnOpenModelConfig.addEventListener('click', openEngineModal);
+
     // Engine Settings Modal
-    dom.btnEngineSettings.addEventListener('click', () => { dom.engineModal.hidden = false; });
+    function openEngineModal() {
+      const m = getActiveModel();
+      const cfg = getModelConfig(m.id);
+      dom.modalActiveModelName.textContent = `当前配置模型：${m.name}（${m.tierLabel}）`;
+      dom.modalActiveModelId.textContent = m.modelId;
+      dom.inputModelApiBase.value = cfg.apiBase;
+      dom.inputModelApiKey.value = cfg.apiKey;
+      dom.inputBackendUrl.value = state.backendUrl;
+      [dom.modeBtnDemo, dom.modeBtnDirect, dom.modeBtnBackend].forEach((b) => {
+        b.classList.toggle('is-active', b.dataset.mode === state.engineMode);
+      });
+      dom.engineModal.hidden = false;
+    }
+
+    dom.btnEngineSettings.addEventListener('click', openEngineModal);
     dom.btnCloseModal.addEventListener('click', () => { dom.engineModal.hidden = true; });
     dom.engineModal.addEventListener('click', (e) => {
       if (e.target === dom.engineModal) dom.engineModal.hidden = true;
     });
 
-    [dom.modeBtnDemo, dom.modeBtnBackend].forEach((btn) => {
+    [dom.modeBtnDemo, dom.modeBtnDirect, dom.modeBtnBackend].forEach((btn) => {
       btn.addEventListener('click', () => {
         const mode = btn.dataset.mode;
-        dom.modeBtnDemo.classList.toggle('is-active', mode === 'demo');
-        dom.modeBtnBackend.classList.toggle('is-active', mode === 'backend');
+        [dom.modeBtnDemo, dom.modeBtnDirect, dom.modeBtnBackend].forEach((b) => {
+          b.classList.toggle('is-active', b.dataset.mode === mode);
+        });
       });
     });
 
@@ -1463,19 +1762,169 @@
           dom.backendTestResult.textContent = `服务返回状态码 ${res.status}，请确认端口是否正确。`;
         }
       } catch {
-        dom.backendTestResult.textContent = '未检测到本地服务（请先运行 一键启动_修复版.bat 启动 8000 端口）。';
+        dom.backendTestResult.textContent = '未检测到本地服务（可下载多模型版 video_service.py 并启动 8000 端口）。';
       }
     });
 
-    dom.btnSaveEngine.addEventListener('click', () => {
-      const isBackend = dom.modeBtnBackend.classList.contains('is-active');
-      state.engineMode = isBackend ? 'backend' : 'demo';
-      state.backendUrl = dom.inputBackendUrl.value.trim() || 'http://localhost:8000';
-      dom.engineModeLabel.textContent = isBackend ? '本地后端' : '演示引擎';
-      dom.engineLed.classList.toggle('is-backend', isBackend);
-      dom.engineModal.hidden = true;
-      showToast(isBackend ? `已切换为本地后端模式 (${state.backendUrl})` : '已切换为纯前端演示模式');
+    dom.btnDownloadBackend.addEventListener('click', () => {
+      downloadUpgradedBackend();
+      showToast('已下载多模型版 video_service.py（支持豆包 Seedance / Muse / 智谱 / 可灵等）');
     });
+
+    dom.btnSaveEngine.addEventListener('click', () => {
+      const activeModeBtn = [dom.modeBtnDemo, dom.modeBtnDirect, dom.modeBtnBackend].find((b) => b.classList.contains('is-active'));
+      const mode = activeModeBtn ? activeModeBtn.dataset.mode : 'demo';
+      state.engineMode = mode;
+      state.backendUrl = dom.inputBackendUrl.value.trim() || 'http://localhost:8000';
+
+      const m = getActiveModel();
+      state.modelConfigs[m.id] = {
+        apiBase: dom.inputModelApiBase.value.trim() || m.defaultBase,
+        apiKey: dom.inputModelApiKey.value.trim(),
+      };
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.modelConfigs));
+      } catch {}
+
+      const modeLabels = { demo: '演示引擎', direct: `直连 · ${m.shortCode}`, backend: '本地后端' };
+      dom.engineModeLabel.textContent = modeLabels[mode];
+      dom.engineLed.classList.toggle('is-backend', mode !== 'demo');
+      dom.engineModal.hidden = true;
+      renderModels();
+      renderApiPayload();
+      showToast(`已保存配置：${modeLabels[mode]}`);
+    });
+  }
+
+  function downloadUpgradedBackend() {
+    const pyCode = [
+      'import os',
+      'import uuid',
+      'import asyncio',
+      'from typing import Literal, Optional, Dict, Any',
+      'from fastapi import FastAPI, BackgroundTasks, HTTPException',
+      'from fastapi.middleware.cors import CORSMiddleware',
+      'from pydantic import BaseModel',
+      'import httpx',
+      '',
+      'app = FastAPI(title="ViralFlow Multi-Model Video Backend")',
+      'app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])',
+      '',
+      'TASKS: Dict[str, Dict[str, Any]] = {}',
+      '',
+      'class VideoParseRequest(BaseModel):',
+      '    video_url: str',
+      '',
+      'class VideoCreateRequest(BaseModel):',
+      '    provider: Literal["ark_seedance", "muse_open", "zhipu_video", "dashscope", "generic"] = "ark_seedance"',
+      '    model_id: str = "doubao-seedance-1-0-lite-t2v-250428"',
+      '    api_base: Optional[str] = None',
+      '    api_key: Optional[str] = None',
+      '    route: Literal["v2v_ref", "t2v", "tts_ffmpeg", "digital_human"] = "v2v_ref"',
+      '    script_text: str',
+      '    prompt: Optional[str] = None',
+      '    ref_video_url: Optional[str] = None',
+      '    voice_id: Optional[str] = None',
+      '',
+      '@app.post("/api/video/parse")',
+      'async def parse_reference_video(req: VideoParseRequest):',
+      '    return {',
+      '        "source_url": req.video_url,',
+      '        "duration_sec": 28,',
+      '        "transcript": "早上刚洗的头，下午两点就油成条形码？先别急着换洗发水！",',
+      '        "shot_breakdown": [',
+      '            "0-4秒：微距特写急推 + 痛点反问钩子",',
+      '            "4-12秒：左右分屏快切对比核心差异",',
+      '            "12-21秒：手持实测证明 + 三大卖点浮层",',
+      '            "21-28秒：情绪收口 + 评论区互动引导",',
+      '        ],',
+      '    }',
+      '',
+      'async def run_provider_generation(req: VideoCreateRequest) -> str:',
+      '    key = req.api_key or os.getenv("VIDEO_API_KEY", "")',
+      '    prompt = req.prompt or req.script_text',
+      '    async with httpx.AsyncClient(timeout=90) as client:',
+      '        # 1. 火山方舟 豆包 Seedance (支持免费额度 Lite 与 Pro)',
+      '        if req.provider == "ark_seedance":',
+      '            base = (req.api_base or os.getenv("ARK_API_BASE", "https://ark.cn-beijing.volces.com/api/v3")).rstrip("/")',
+      '            ark_key = key or os.getenv("ARK_API_KEY", "")',
+      '            if not ark_key:',
+      '                await asyncio.sleep(3)',
+      '                return "https://www.w3schools.com/html/mov_bbb.mp4"',
+      '            headers = {"Authorization": f"Bearer {ark_key}"}',
+      '            resp = await client.post(f"{base}/contents/generations/tasks", headers=headers, json={',
+      '                "model": req.model_id,',
+      '                "content": [{"type": "text", "text": prompt}],',
+      '            })',
+      '            resp.raise_for_status()',
+      '            tid = resp.json()["id"]',
+      '            for _ in range(60):',
+      '                await asyncio.sleep(5)',
+      '                st = (await client.get(f"{base}/contents/generations/tasks/{tid}", headers=headers)).json()',
+      '                if st.get("status") == "succeeded":',
+      '                    return st["content"]["video_url"]',
+      '                if st.get("status") == "failed":',
+      '                    raise RuntimeError(st.get("error", "Seedance 生成失败"))',
+      '            raise TimeoutError("Seedance 生成超时")',
+      '',
+      '        # 2. Muse 免费开源视频 / 数字人 (MuseV / MuseTalk)',
+      '        if req.provider == "muse_open":',
+      '            base = (req.api_base or os.getenv("MUSE_API_BASE", "http://localhost:7860/api/muse")).rstrip("/")',
+      '            resp = await client.post(f"{base}/generate", json={',
+      '                "model": req.model_id,',
+      '                "mode": "musetalk_lipsync" if req.route == "digital_human" else "musev_video_clone",',
+      '                "ref_video_url": req.ref_video_url,',
+      '                "prompt": prompt,',
+      '                "script_text": req.script_text,',
+      '            })',
+      '            resp.raise_for_status()',
+      '            data = resp.json()',
+      '            return data.get("video_url", "https://www.w3schools.com/html/mov_bbb.mp4")',
+      '',
+      '        # 3. 智谱 CogVideoX-Flash (免费) / 通用兼容接口 (可灵 / Runway / 万相)',
+      '        base = (req.api_base or os.getenv("VIDEO_API_BASE", "https://open.bigmodel.cn/api/paas/v4")).rstrip("/")',
+      '        if not key:',
+      '            await asyncio.sleep(3)',
+      '            return "https://www.w3schools.com/html/mov_bbb.mp4"',
+      '        headers = {"Authorization": f"Bearer {key}"}',
+      '        resp = await client.post(f"{base}/videos/generations", headers=headers, json={',
+      '            "model": req.model_id, "prompt": prompt, "ref_video_url": req.ref_video_url',
+      '        })',
+      '        resp.raise_for_status()',
+      '        tid = resp.json().get("id") or resp.json().get("task_id")',
+      '        for _ in range(60):',
+      '            await asyncio.sleep(5)',
+      '            st = (await client.get(f"{base}/async-result/{tid}" if req.provider == "zhipu_video" else f"{base}/videos/generations/{tid}", headers=headers)).json()',
+      '            if st.get("task_status") == "SUCCESS" or st.get("status") == "completed":',
+      '                return (st.get("video_result") or [{}])[0].get("url") or st.get("video_url")',
+      '            if st.get("task_status") == "FAIL" or st.get("status") == "failed":',
+      '                raise RuntimeError(str(st))',
+      '        raise TimeoutError("视频生成超时")',
+      '',
+      'async def process_video_task(task_id: str, req: VideoCreateRequest):',
+      '    TASKS[task_id]["status"] = "processing"',
+      '    try:',
+      '        TASKS[task_id]["video_url"] = await run_provider_generation(req)',
+      '        TASKS[task_id]["status"] = "completed"',
+      '    except Exception as e:',
+      '        TASKS[task_id]["status"] = "failed"',
+      '        TASKS[task_id]["error"] = str(e)',
+      '',
+      '@app.post("/api/video/create")',
+      'async def create_video(req: VideoCreateRequest, background_tasks: BackgroundTasks):',
+      '    task_id = str(uuid.uuid4())',
+      '    TASKS[task_id] = {"task_id": task_id, "status": "pending", "video_url": None, "error": None}',
+      '    background_tasks.add_task(process_video_task, task_id, req)',
+      '    return {"task_id": task_id, "status": "pending"}',
+      '',
+      '@app.get("/api/video/status/{task_id}")',
+      'async def get_video_status(task_id: str):',
+      '    if task_id not in TASKS:',
+      '        raise HTTPException(status_code=404, detail="任务不存在")',
+      '    return TASKS[task_id]',
+      '',
+    ].join('\n');
+    downloadFile('video_service.py', pyCode, 'text/x-python;charset=utf-8');
   }
 
   function handleLocalVideoFile(file) {
@@ -1498,6 +1947,7 @@
      13. Init
      ========================================================= */
   bindEvents();
+  renderModels();
   loadPreset('oil-control', false);
   syncPlayPauseUI();
   requestAnimationFrame(tick);
