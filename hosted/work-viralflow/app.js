@@ -1366,7 +1366,14 @@
             dom.renderPercent.textContent = '100%';
             dom.renderStateBadge.textContent = `${activeModel.shortCode} 成片完成`;
             dom.renderStateBadge.classList.remove('is-running');
-            showToast(`本地后端已通过 ${activeModel.name} 返回成片地址`);
+            // Directly preview returned MP4 inside the 9:16 monitor
+            dom.nativeVideo.src = statusData.video_url;
+            dom.nativeVideo.muted = false;
+            dom.nativeVideo.controls = true;
+            dom.nativeVideo.hidden = false;
+            dom.canvas.hidden = true;
+            dom.nativeVideo.play().catch(() => {});
+            showToast(`本地后端已通过 ${activeModel.name} 生成成片，已在右侧播放`);
             return;
           }
           if (statusData.status === 'failed') {
@@ -2160,6 +2167,30 @@
     };
   }
 
+  async function autoDetectLocalBackend() {
+    if (!['localhost', '127.0.0.1'].includes(window.location.hostname)) return;
+    const candidate = window.location.origin;
+    try {
+      const res = await fetch(`${candidate}/api/health`);
+      if (!res.ok) return;
+      const info = await res.json();
+      if (info && info.ok) {
+        state.engineMode = 'backend';
+        state.backendUrl = candidate;
+        dom.engineModeLabel.textContent = '本地后端已连';
+        dom.engineLed.classList.add('is-backend');
+        if (info.default_model_id && MODELS.some((m) => m.id === info.default_model_id)) {
+          state.modelId = info.default_model_id;
+          renderModels();
+          generateRewrittenShots(true);
+        }
+        showToast(`已自动连接本地 FastAPI 后端（${info.ready_label || '就绪'}）`);
+      }
+    } catch {
+      // Static server without FastAPI backend; keep demo mode silently
+    }
+  }
+
   /* =========================================================
      13. Init
      ========================================================= */
@@ -2167,5 +2198,6 @@
   renderModels();
   loadPreset('oil-control', false);
   syncPlayPauseUI();
+  autoDetectLocalBackend();
   requestAnimationFrame(tick);
 })();
