@@ -1466,6 +1466,100 @@ button {
   flex-wrap: wrap;
 }
 
+.model-search-row {
+  margin-top: 8px;
+}
+
+.input-compact {
+  padding: 8px 11px;
+  font-size: 12.5px;
+}
+
+.segmented-mode {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.seg-btn {
+  text-align: left;
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  padding: 10px 12px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  transition: all 150ms var(--ease);
+}
+
+.seg-btn:hover {
+  border-color: var(--border-strong);
+}
+
+.seg-btn.is-active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.seg-btn strong {
+  font-size: 12.5px;
+  color: var(--ink-primary);
+}
+
+.seg-btn span {
+  font-size: 11px;
+  color: var(--ink-secondary);
+}
+
+.fastapi-bar {
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fastapi-bar.is-online {
+  border-color: var(--teal);
+  background: var(--teal-soft);
+}
+
+.fastapi-bar-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.fastapi-status {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12.5px;
+}
+
+.fastapi-quick-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.model-meta-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border-hairline);
+  flex-wrap: wrap;
+}
+
 .config-card {
   background: var(--bg-canvas);
   border: 1px solid var(--border-hairline);

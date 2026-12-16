@@ -478,8 +478,92 @@
       promptTag: 'pika 2.2 eye-catching hook effect, crisp studio framing, 9:16',
     },
     {
+      id: 'skyreels-v2',
+      name: 'SkyReels V2（开源短剧）',
+      shortCode: 'SKYREELS-V2',
+      provider: '昆仑万维 · 开源',
+      tier: 'free',
+      region: 'cn',
+      tierLabel: '免费开源',
+      modelId: 'skyreels-v2-df-14b',
+      defaultBase: 'http://localhost:8188/api/skyreels',
+      protocol: 'generic',
+      desc: '昆仑万维开源无限时长影视/短剧生成模型，支持镜头语言与人物动作精准复刻',
+      promptTag: 'skyreels v2 cinematic shot continuity, realistic human motion, 9:16',
+    },
+    {
+      id: 'step-video',
+      name: '阶跃 Step-Video-T2V',
+      shortCode: 'STEP-VIDEO',
+      provider: '阶跃星辰 · 开源',
+      tier: 'free',
+      region: 'cn',
+      tierLabel: '免费开源',
+      modelId: 'step-video-t2v-30b',
+      defaultBase: 'https://api.stepfun.com/v1',
+      protocol: 'generic',
+      desc: '30B 开源视频生成大模型，原生支持中文提示词直出与流畅高帧率运动',
+      promptTag: 'step-video 30b smooth high-fps motion, natural Chinese scene, 9:16',
+    },
+    {
+      id: 'comfyui-local',
+      name: 'ComfyUI 本地显卡工作流',
+      shortCode: 'COMFYUI-LOCAL',
+      provider: '本地 ComfyUI (8188)',
+      tier: 'free',
+      region: 'cn',
+      tierLabel: '本地免费',
+      modelId: 'comfyui-viralflow-workflow',
+      defaultBase: 'http://127.0.0.1:8188',
+      protocol: 'comfyui',
+      desc: '直连本机 ComfyUI 8188 端口，0 API 费用无限运行 Wan / Hunyuan / Flux 视频流',
+      promptTag: 'comfyui custom workflow, high temporal consistency, 9:16 vertical',
+    },
+    {
+      id: 'sensetime-vimi',
+      name: '商汤 Vimi / 日日新视频',
+      shortCode: 'VIMI-PRO',
+      provider: '商汤科技 SenseTime',
+      tier: 'pro',
+      region: 'cn',
+      tierLabel: '国内旗舰',
+      modelId: 'sense-vimi-v2',
+      defaultBase: 'https://api.sensenova.cn/v1',
+      protocol: 'generic',
+      desc: '专注可控人物表情、口播手势与带货主播动作驱动，适合数字人复刻路线',
+      promptTag: 'vimi expressive portrait talking-head, natural hand gesture, 9:16',
+    },
+    {
+      id: 'baidu-musesteamer',
+      name: '百度蒸汽机 MuseSteamer',
+      shortCode: 'MUSESTEAMER',
+      provider: '百度智能云 · 蒸汽机',
+      tier: 'pro',
+      region: 'cn',
+      tierLabel: '国内旗舰',
+      modelId: 'musesteamer-2.0-audio',
+      defaultBase: 'https://qianfan.baidubce.com/v2',
+      protocol: 'generic',
+      desc: '中文音视频一体化生成模型，支持原生中文对白、环境音效与画面同步直出',
+      promptTag: 'musesteamer native Chinese audio-video sync, editorial lighting, 9:16',
+    },
+    {
+      id: 'krea-mj-video',
+      name: 'Krea / Midjourney Video',
+      shortCode: 'KREA-VIDEO',
+      provider: 'Krea / Midjourney',
+      tier: 'pro',
+      region: 'global',
+      tierLabel: '海外旗舰',
+      modelId: 'krea-video-v1',
+      defaultBase: 'https://api.krea.ai/v1',
+      protocol: 'generic',
+      desc: '极具艺术审美与高级广告质感，适合把高颜值海报图动态化为高级种草片',
+      promptTag: 'high-fashion art direction, painterly light bloom, 9:16 vertical',
+    },
+    {
       id: 'custom-endpoint',
-      name: '自定义模型 / 聚合中转',
+      name: '聚合中转 / 自定义 API',
       shortCode: 'CUSTOM-API',
       provider: 'SiliconFlow / Fal / OneAPI',
       tier: 'free',
@@ -488,10 +572,27 @@
       modelId: 'custom-video-model',
       defaultBase: 'https://api.siliconflow.cn/v1',
       protocol: 'generic',
-      desc: '支持接入硅基流动、Fal.ai、Replicate、ComfyUI 或任意 OpenAI 兼容视频接口',
+      desc: '支持接入硅基流动、Fal.ai、Replicate、OneAPI 或任意 OpenAI 兼容视频接口',
       promptTag: 'high fidelity vertical 9:16 video generation',
     },
   ];
+
+  const MODEL_KEY_URLS = {
+    'doubao-seedance-free': { label: '免费领火山方舟 Key ↗', url: 'https://console.volcengine.com/ark' },
+    'doubao-seedance-pro': { label: '获取火山方舟 Key ↗', url: 'https://console.volcengine.com/ark' },
+    'cogvideox-flash': { label: '免费领智谱永久免费 Key ↗', url: 'https://open.bigmodel.cn/' },
+    'wan21-free': { label: '领阿里云百炼免费 Key ↗', url: 'https://bailian.console.aliyun.com/' },
+    'muse-free': { label: 'Muse 开源免 Key · 查看项目 ↗', url: 'https://github.com/TMElyralab/MuseV' },
+    'comfyui-local': { label: 'ComfyUI 本地免 Key ↗', url: 'https://github.com/comfyanonymous/ComfyUI' },
+    'kling-2': { label: '获取可灵 API Key ↗', url: 'https://klingai.com/' },
+    'hailuo-minimax': { label: '获取 MiniMax API Key ↗', url: 'https://platform.minimaxi.com/' },
+    'vidu-q1': { label: '获取 Vidu API Key ↗', url: 'https://platform.vidu.cn/' },
+    'openai-sora': { label: '获取 OpenAI API Key ↗', url: 'https://platform.openai.com/' },
+    'google-veo3': { label: '获取 Google AI Studio Key ↗', url: 'https://aistudio.google.com/' },
+    'runway-gen4': { label: '获取 Runway API Key ↗', url: 'https://dev.runwayml.com/' },
+    'luma-ray2': { label: '获取 Luma API Key ↗', url: 'https://lumalabs.ai/dream-machine/api' },
+    'custom-endpoint': { label: '硅基流动免费额度 Key ↗', url: 'https://cloud.siliconflow.cn/' },
+  };
 
   const STORAGE_KEY = 'viralflow_model_configs_v1';
 
@@ -526,7 +627,9 @@
     // Multi-model state
     modelId: 'doubao-seedance-free',
     modelFilter: 'all',
+    modelSearch: '',
     modelConfigs: loadSavedConfigs(),
+    backendOnline: false,
     // Playback & monitor
     isPlaying: true,
     viewMode: 'clone', // 'clone' | 'original'
@@ -584,6 +687,7 @@
     selectTone: $('select-tone'),
     selectVoice: $('select-voice'),
     modelFilterTabs: $('model-filter-tabs'),
+    inputModelSearch: $('input-model-search'),
     modelGrid: $('model-grid'),
     modelEndpointHint: $('model-endpoint-hint'),
     btnOpenModelConfig: $('btn-open-model-config'),
@@ -634,6 +738,11 @@
     modeBtnDemo: $('mode-btn-demo'),
     modeBtnDirect: $('mode-btn-direct'),
     modeBtnBackend: $('mode-btn-backend'),
+    backendUrlField: $('backend-url-field'),
+    modalFastapiLed: $('modal-fastapi-led'),
+    modalFastapiStatusText: $('modal-fastapi-status-text'),
+    selectModalModel: $('select-modal-model'),
+    modalKeyLink: $('modal-key-link'),
     modalActiveModelName: $('modal-active-model-name'),
     modalActiveModelId: $('modal-active-model-id'),
     inputModelApiBase: $('input-model-api-base'),
@@ -642,6 +751,7 @@
     btnTestBackend: $('btn-test-backend'),
     backendTestResult: $('backend-test-result'),
     btnDownloadBackend: $('btn-download-backend'),
+    modalSyncHint: $('modal-sync-hint'),
     btnSaveEngine: $('btn-save-engine'),
     toastHost: $('toast-host'),
   };
@@ -1069,24 +1179,30 @@
   }
 
   function renderModels() {
+    const q = (state.modelSearch || '').trim().toLowerCase();
     const filtered = MODELS.filter((m) => {
-      if (state.modelFilter === 'all') return true;
-      if (state.modelFilter === 'free') return m.tier === 'free';
-      if (state.modelFilter === 'cn') return m.region === 'cn';
-      if (state.modelFilter === 'global') return m.region === 'global';
-      return true;
+      const matchTab =
+        state.modelFilter === 'all' ||
+        (state.modelFilter === 'free' && m.tier === 'free') ||
+        (state.modelFilter === 'cn' && m.region === 'cn') ||
+        (state.modelFilter === 'global' && m.region === 'global');
+      if (!matchTab) return false;
+      if (!q) return true;
+      return `${m.name} ${m.provider} ${m.tierLabel} ${m.desc} ${m.modelId}`.toLowerCase().includes(q);
     });
 
-    dom.modelGrid.innerHTML = filtered.map((m) => `
-      <button type="button" class="model-card ${m.id === state.modelId ? 'is-selected' : ''}" data-model="${m.id}">
-        <div class="model-card-top">
-          <span class="model-provider">${escapeHtml(m.provider)}</span>
-          <span class="model-tier ${m.tier === 'free' ? 'is-free' : 'is-pro'}">${escapeHtml(m.tierLabel)}</span>
-        </div>
-        <strong>${escapeHtml(m.name)}</strong>
-        <span class="model-desc">${escapeHtml(m.desc)}</span>
-      </button>
-    `).join('');
+    dom.modelGrid.innerHTML = filtered.length
+      ? filtered.map((m) => `
+          <button type="button" class="model-card ${m.id === state.modelId ? 'is-selected' : ''}" data-model="${m.id}">
+            <div class="model-card-top">
+              <span class="model-provider">${escapeHtml(m.provider)}</span>
+              <span class="model-tier ${m.tier === 'free' ? 'is-free' : 'is-pro'}">${escapeHtml(m.tierLabel)}</span>
+            </div>
+            <strong>${escapeHtml(m.name)}</strong>
+            <span class="model-desc">${escapeHtml(m.desc)}</span>
+          </button>
+        `).join('')
+      : '<div class="mono-meta" style="padding:14px 4px;">未找到匹配的模型，试试清除关键词或切换「全部」。</div>';
 
     dom.modelGrid.querySelectorAll('.model-card').forEach((card) => {
       card.addEventListener('click', () => {
@@ -1100,7 +1216,8 @@
 
     const active = getActiveModel();
     const cfg = getModelConfig(active.id);
-    const keyState = cfg.apiKey ? '已配 Key' : (active.protocol === 'muse_open' ? '开源免费免 Key' : '未配 Key · 演示可用');
+    const noKeyNeeded = active.protocol === 'muse_open' || active.protocol === 'comfyui';
+    const keyState = cfg.apiKey ? '已配 Key' : (noKeyNeeded ? '本地免 Key' : '未配 Key · 演示可用');
     dom.modelEndpointHint.textContent = `当前模型：${active.name}（${active.tierLabel}）· ${keyState}`;
   }
 
@@ -1934,7 +2051,7 @@
       dom.themeIconSun.style.display = isDark ? 'none' : 'block';
     });
 
-    // Step 3: Model Filter Tabs & Config trigger
+    // Step 3: Model Filter Tabs, Search & Config trigger
     dom.modelFilterTabs.querySelectorAll('.filter-chip').forEach((chip) => {
       chip.addEventListener('click', () => {
         state.modelFilter = chip.dataset.filter;
@@ -1943,22 +2060,99 @@
       });
     });
 
+    if (dom.inputModelSearch) {
+      dom.inputModelSearch.addEventListener('input', (e) => {
+        state.modelSearch = e.target.value;
+        renderModels();
+      });
+    }
+
     dom.btnOpenModelConfig.addEventListener('click', openEngineModal);
 
-    // Engine Settings Modal
-    function openEngineModal() {
-      const m = getActiveModel();
+    // Populate inline 24-model dropdown inside Hub Modal
+    function populateModalModelSelect() {
+      const groups = [
+        { label: '免费 / 开源生态', items: MODELS.filter((m) => m.tier === 'free') },
+        { label: '国内主流旗舰', items: MODELS.filter((m) => m.tier === 'pro' && m.region === 'cn') },
+        { label: '海外主流旗舰', items: MODELS.filter((m) => m.tier === 'pro' && m.region === 'global') },
+      ];
+      dom.selectModalModel.innerHTML = groups.map((g) => `
+        <optgroup label="${g.label}">
+          ${g.items.map((m) => `<option value="${m.id}">${escapeHtml(m.name)}（${escapeHtml(m.tierLabel)}）</option>`).join('')}
+        </optgroup>
+      `).join('');
+    }
+
+    function syncModalModelFields(modelId) {
+      const m = MODELS.find((x) => x.id === modelId) || MODELS[0];
       const cfg = getModelConfig(m.id);
-      dom.modalActiveModelName.textContent = `当前配置模型：${m.name}（${m.tierLabel}）`;
+      dom.selectModalModel.value = m.id;
+      dom.modalActiveModelName.textContent = `${m.provider} · ${m.tierLabel}`;
       dom.modalActiveModelId.textContent = m.modelId;
       dom.inputModelApiBase.value = cfg.apiBase;
       dom.inputModelApiKey.value = cfg.apiKey;
+      const keyInfo = MODEL_KEY_URLS[m.id] || { label: '前往模型开放平台 ↗', url: m.defaultBase };
+      dom.modalKeyLink.textContent = keyInfo.label;
+      dom.modalKeyLink.href = keyInfo.url;
+    }
+
+    function syncFastApiStatusUI(isOnline, detailText) {
+      state.backendOnline = isOnline;
+      dom.backendUrlField.classList.toggle('is-online', isOnline);
+      dom.modalFastapiLed.classList.toggle('is-backend', isOnline);
+      dom.modalFastapiStatusText.textContent = isOnline
+        ? '本地 FastAPI 已连接（免跨域 · 支持一键同步 Key）'
+        : '本地 FastAPI 未启动（可先用演示模式，或双击 .bat 启动）';
+      if (detailText) dom.backendTestResult.textContent = detailText;
+    }
+
+    async function probeFastApi(autoSwitchMode = false) {
+      const base = (dom.inputBackendUrl.value.trim() || state.backendUrl || 'http://localhost:8000').replace(/\/$/, '');
+      dom.backendTestResult.textContent = '正在检测本地 FastAPI 连通性...';
+      try {
+        const res = await fetch(`${base}/api/health`, { method: 'GET' });
+        if (res.ok) {
+          const info = await res.json();
+          syncFastApiStatusUI(true, `已连接 ${base}（${info.ready_label || '就绪'}）`);
+          if (autoSwitchMode) {
+            [dom.modeBtnDemo, dom.modeBtnDirect, dom.modeBtnBackend].forEach((b) => {
+              b.classList.toggle('is-active', b.dataset.mode === 'backend');
+            });
+          }
+          return true;
+        }
+        syncFastApiStatusUI(false, `服务返回状态码 ${res.status}，请确认端口是否正确。`);
+        return false;
+      } catch {
+        syncFastApiStatusUI(false, '未检测到本地 8000 端口服务（双击「一键启动_ViralFlow.bat」后点此重连即可）。');
+        return false;
+      }
+    }
+
+    // Engine Hub Modal
+    function openEngineModal() {
+      populateModalModelSelect();
+      syncModalModelFields(state.modelId);
       dom.inputBackendUrl.value = state.backendUrl;
       [dom.modeBtnDemo, dom.modeBtnDirect, dom.modeBtnBackend].forEach((b) => {
         b.classList.toggle('is-active', b.dataset.mode === state.engineMode);
       });
       dom.engineModal.hidden = false;
+      probeFastApi(false);
     }
+
+    dom.selectModalModel.addEventListener('change', (e) => {
+      // Save any typed input for previous model before switching
+      const prev = getActiveModel();
+      state.modelConfigs[prev.id] = {
+        apiBase: dom.inputModelApiBase.value.trim() || prev.defaultBase,
+        apiKey: dom.inputModelApiKey.value.trim(),
+      };
+      state.modelId = e.target.value;
+      syncModalModelFields(state.modelId);
+      renderModels();
+      generateRewrittenShots(true);
+    });
 
     dom.btnEngineSettings.addEventListener('click', openEngineModal);
     dom.btnCloseModal.addEventListener('click', () => { dom.engineModal.hidden = true; });
@@ -1975,48 +2169,56 @@
       });
     });
 
-    dom.btnTestBackend.addEventListener('click', async () => {
-      const base = dom.inputBackendUrl.value.trim().replace(/\/$/, '');
-      dom.backendTestResult.textContent = '正在检测本地后端连通性...';
-      try {
-        const res = await fetch(`${base}/openapi.json`, { method: 'GET' });
-        if (res.ok) {
-          dom.backendTestResult.textContent = '连接成功！已检测到 FastAPI video_service.py 服务。';
-        } else {
-          dom.backendTestResult.textContent = `服务返回状态码 ${res.status}，请确认端口是否正确。`;
-        }
-      } catch {
-        dom.backendTestResult.textContent = '未检测到本地服务（可下载多模型版 video_service.py 并启动 8000 端口）。';
-      }
-    });
+    dom.btnTestBackend.addEventListener('click', () => probeFastApi(true));
 
     dom.btnDownloadBackend.addEventListener('click', () => {
       downloadUpgradedBackend();
-      showToast('已下载多模型版 video_service.py（支持豆包 Seedance / Muse / 智谱 / 可灵等）');
+      showToast('已下载新版 video_service.py（支持 24 款模型与网页一键同步 Key）');
     });
 
-    dom.btnSaveEngine.addEventListener('click', () => {
+    dom.btnSaveEngine.addEventListener('click', async () => {
       const activeModeBtn = [dom.modeBtnDemo, dom.modeBtnDirect, dom.modeBtnBackend].find((b) => b.classList.contains('is-active'));
       const mode = activeModeBtn ? activeModeBtn.dataset.mode : 'demo';
       state.engineMode = mode;
-      state.backendUrl = dom.inputBackendUrl.value.trim() || 'http://localhost:8000';
+      state.backendUrl = (dom.inputBackendUrl.value.trim() || 'http://localhost:8000').replace(/\/$/, '');
 
       const m = getActiveModel();
-      state.modelConfigs[m.id] = {
-        apiBase: dom.inputModelApiBase.value.trim() || m.defaultBase,
-        apiKey: dom.inputModelApiKey.value.trim(),
-      };
+      const apiBase = dom.inputModelApiBase.value.trim() || m.defaultBase;
+      const apiKey = dom.inputModelApiKey.value.trim();
+      state.modelConfigs[m.id] = { apiBase, apiKey };
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state.modelConfigs));
       } catch {}
 
-      const modeLabels = { demo: '演示引擎', direct: `直连 · ${m.shortCode}`, backend: '本地后端' };
+      // If local FastAPI is online, live-sync Key & Model to local config.env without restart!
+      let syncedBackend = false;
+      if (state.backendOnline || mode === 'backend') {
+        try {
+          const res = await fetch(`${state.backendUrl}/api/config/save`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              default_model_id: m.id,
+              provider: m.protocol,
+              api_base: apiBase,
+              api_key: apiKey,
+            }),
+          });
+          if (res.ok) syncedBackend = true;
+        } catch {}
+      }
+
+      const modeLabels = {
+        demo: '演示引擎',
+        direct: `直连 · ${m.shortCode}`,
+        backend: state.backendOnline ? `FastAPI · ${m.shortCode}` : '本地后端',
+      };
       dom.engineModeLabel.textContent = modeLabels[mode];
       dom.engineLed.classList.toggle('is-backend', mode !== 'demo');
       dom.engineModal.hidden = true;
       renderModels();
       renderApiPayload();
-      showToast(`已保存配置：${modeLabels[mode]}`);
+      showToast(syncedBackend ? `已保存并实时同步到本机 FastAPI（${m.name}，无需重启）` : `已保存配置：${modeLabels[mode]}`);
     });
   }
 

@@ -193,7 +193,7 @@
         <!-- AI Video Model Provider Switcher -->
         <div class="model-section">
           <div class="section-label-row">
-            <span class="section-label">选择视频生成模型（已收录 18+ 主流免费与旗舰模型）</span>
+            <span class="section-label">选择视频生成模型（已收录 24 款主流免费、开源与旗舰模型）</span>
             <div class="model-filter-tabs" id="model-filter-tabs">
               <button type="button" class="filter-chip is-active" data-filter="all">全部</button>
               <button type="button" class="filter-chip" data-filter="free">免费 / 开源</button>
@@ -201,12 +201,15 @@
               <button type="button" class="filter-chip" data-filter="global">海外旗舰</button>
             </div>
           </div>
+          <div class="model-search-row">
+            <input type="search" id="input-model-search" class="text-input input-compact" placeholder="快速搜索模型或厂商（如 Seedance、Muse、智谱、可灵、Sora、Veo、ComfyUI...）" />
+          </div>
           <div class="model-grid" id="model-grid">
             <!-- Rendered by JS -->
           </div>
           <div class="model-active-bar" id="model-active-bar">
             <span class="mono-meta" id="model-endpoint-hint">当前引擎：豆包 Seedance 1.0 Lite（免费额度）· 火山方舟 Ark API</span>
-            <button type="button" class="btn-link" id="btn-open-model-config">配置 API Key / 端点 →</button>
+            <button type="button" class="btn-link" id="btn-open-model-config">一键接入 / 引擎设置 →</button>
           </div>
         </div>
 
@@ -383,61 +386,84 @@
     </aside>
   </main>
 
-  <!-- Engine & Model Settings Modal -->
+  <!-- Engine & Model Hub Modal (Redesigned) -->
   <div class="modal-backdrop" id="engine-modal" hidden>
     <div class="modal-dialog modal-dialog-wide" role="dialog" aria-modal="true" aria-labelledby="engine-modal-title">
       <div class="modal-head">
         <div>
-          <span class="eyebrow">MULTI-MODEL ENGINE CONFIGURATION</span>
-          <h3 id="engine-modal-title">模型接入与推理引擎设置</h3>
+          <span class="eyebrow">MODEL ACCESS & INFERENCE HUB</span>
+          <h3 id="engine-modal-title">模型接入与引擎推理中心</h3>
         </div>
         <button type="button" class="btn-icon" id="btn-close-modal" aria-label="关闭设置">✕</button>
       </div>
+
       <div class="modal-body">
-        <div class="mode-switch-group">
-          <button type="button" class="mode-option is-active" data-mode="demo" id="mode-btn-demo">
-            <strong>纯前端演示模式（零配置在线体验）</strong>
-            <span>无需 API Key，完整体验 Muse / 豆包 Seedance 等多模型切换、专属 Prompt 适配与 9:16 实时渲染。</span>
+        <!-- 1. Simplified 2-Mode Switch -->
+        <div class="segmented-mode" role="tablist" aria-label="推理模式">
+          <button type="button" class="seg-btn is-active" data-mode="demo" id="mode-btn-demo">
+            <strong>演示预览模式</strong>
+            <span>零配置 · 浏览器实时预演</span>
           </button>
-          <button type="button" class="mode-option" data-mode="direct" id="mode-btn-direct">
-            <strong>直连模型 API（填入免费 Key / 开源端点）</strong>
-            <span>直接调用火山方舟豆包 Seedance、Muse 开源推理服务、智谱 CogVideoX-Flash 等接口（Key 仅存本地浏览器）。</span>
+          <button type="button" class="seg-btn" data-mode="backend" id="mode-btn-backend">
+            <strong>本地 FastAPI 直连（推荐真机）</strong>
+            <span>免跨域 · 一键同步 Key 真实出片</span>
           </button>
-          <button type="button" class="mode-option" data-mode="backend" id="mode-btn-backend">
-            <strong>连接本地 FastAPI 后端（video_service.py 多模型版）</strong>
-            <span>通过本地代理转发豆包 Seedance / Muse / Kling / Runway 请求，彻底避免浏览器跨域（CORS）限制。</span>
+          <button type="button" class="seg-btn" data-mode="direct" id="mode-btn-direct">
+            <strong>浏览器直连 API</strong>
+            <span>仅限支持跨域的云端/本地接口</span>
           </button>
         </div>
 
+        <!-- 2. One-Click Local FastAPI Bar -->
+        <div class="fastapi-bar" id="backend-url-field">
+          <div class="fastapi-bar-top">
+            <div class="fastapi-status">
+              <span class="status-led" id="modal-fastapi-led"></span>
+              <strong id="modal-fastapi-status-text">本地 FastAPI 状态：待检测</strong>
+            </div>
+            <div class="fastapi-quick-actions">
+              <button type="button" class="btn-ghost btn-sm" id="btn-test-backend">一键检测 / 重连</button>
+              <button type="button" class="btn-link" id="btn-download-backend">下载后端脚本</button>
+            </div>
+          </div>
+          <div class="inline-field">
+            <input type="url" id="input-backend-url" class="text-input input-compact" value="http://localhost:8000" placeholder="http://localhost:8000" />
+          </div>
+          <span class="field-hint" id="backend-test-result">双击「一键启动_ViralFlow.bat」后自动连接，填入的 Key 可一键同步到本地，无需手改文件或重启。</span>
+        </div>
+
+        <!-- 3. Inline Model Picker & Credential Card -->
         <div class="config-card">
           <div class="section-label-row">
-            <span class="section-label" id="modal-active-model-name">当前配置模型：豆包 Seedance 1.0 Lite（免费额度）</span>
-            <span class="mono-meta" id="modal-active-model-id">doubao-seedance-1-0-lite-t2v</span>
+            <span class="section-label">快捷切换并配置模型（24 款全收录）</span>
+            <a id="modal-key-link" class="btn-link" href="https://console.volcengine.com/ark" target="_blank" rel="noopener">免费领取 Key ↗</a>
           </div>
           <div class="form-grid" style="margin-bottom: 0;">
             <label class="field field-full">
-              <span class="field-label">模型接口地址（API Base / 开源节点 URL）</span>
-              <input type="url" id="input-model-api-base" class="text-input" placeholder="https://ark.cn-beijing.volces.com/api/v3" />
+              <span class="field-label">当前推理模型</span>
+              <select id="select-modal-model" class="select-input">
+                <!-- Populated by JS -->
+              </select>
             </label>
-            <label class="field field-full">
-              <span class="field-label">API Key / Bearer Token（Muse 本地免费部署可留空）</span>
-              <input type="password" id="input-model-api-key" class="text-input" placeholder="填入对应平台 API Key（仅保存在当前浏览器 localStorage）" />
+            <label class="field">
+              <span class="field-label">API Key / Token（开源本地模型可留空）</span>
+              <input type="password" id="input-model-api-key" class="text-input input-compact" placeholder="粘贴 API Key，保存后自动生效" />
             </label>
+            <label class="field">
+              <span class="field-label">接口地址（已按模型自动预填）</span>
+              <input type="url" id="input-model-api-base" class="text-input input-compact" placeholder="https://ark.cn-beijing.volces.com/api/v3" />
+            </label>
+          </div>
+          <div class="model-meta-strip">
+            <span class="mono-meta" id="modal-active-model-id">doubao-seedance-1-0-lite-t2v-250428</span>
+            <span class="mono-meta" id="modal-active-model-name">火山方舟 · 免费额度</span>
           </div>
         </div>
-
-        <label class="field" id="backend-url-field">
-          <span class="field-label">本地 FastAPI 后端地址（后端模式使用）</span>
-          <div class="inline-field">
-            <input type="url" id="input-backend-url" class="text-input" value="http://localhost:8000" placeholder="http://localhost:8000" />
-            <button type="button" class="btn-secondary" id="btn-test-backend">检测连通性</button>
-          </div>
-          <span class="field-hint" id="backend-test-result">若直连云端接口遇到 CORS 跨域，可下载下方多模型版 video_service.py 本地启动。</span>
-        </label>
       </div>
+
       <div class="modal-foot modal-foot-split">
-        <button type="button" class="btn-ghost" id="btn-download-backend">下载多模型版 video_service.py</button>
-        <button type="button" class="btn-primary" id="btn-save-engine">保存并应用</button>
+        <span class="field-hint" id="modal-sync-hint">Key 仅保存在你的本地浏览器或本地 FastAPI，不上传云端。</span>
+        <button type="button" class="btn-primary" id="btn-save-engine">保存并应用配置</button>
       </div>
     </div>
   </div>
