@@ -1,0 +1,112 @@
+{
+  "name": "MuseCanvas 无限画布 Agent 全自动成片工作流",
+  "nodes": [
+    {
+      "id": "mc-1",
+      "name": "许愿池主题与参考素材输入",
+      "type": "n8n-nodes-base.webhook",
+      "position": [60, 190],
+      "parameters": {
+        "entry": "Canvas Wishing Pool / 文本+参考图+音频",
+        "skills": "雾青海洋电影分镜法 / 10秒爆款节奏"
+      }
+    },
+    {
+      "id": "mc-2",
+      "name": "AI Agent 分镜拆解与编排",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "position": [350, 190],
+      "parameters": {
+        "models": "OpenAI GPT-4o / Claude / DeepSeek",
+        "tools": "create_text, generate_image, generate_audio, generate_video, compose_video, tidy_layout"
+      }
+    },
+    {
+      "id": "mc-3",
+      "name": "螺旋多账号流量池调度",
+      "type": "n8n-nodes-base.switch",
+      "position": [640, 90],
+      "parameters": {
+        "platforms": "Muse 新接口(直连) / Muse 浏览器 / 豆包免费池",
+        "strategy": "least-busy + 自动故障转移与重试"
+      }
+    },
+    {
+      "id": "mc-4",
+      "name": "概念参考图与风格锁定",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [930, 60],
+      "parameters": {
+        "model": "Muse v2 / Flux Pro / Seedream",
+        "aspectRatio": "16:9 / 9:16"
+      }
+    },
+    {
+      "id": "mc-5",
+      "name": "千问声音复刻与旁白配音",
+      "type": "@n8n/n8n-nodes-langchain.lmChat",
+      "position": [640, 310],
+      "parameters": {
+        "voice": "我的声音参考录音 / 温柔叙事旁白",
+        "edgeKind": "青绿虚线「声音线」"
+      }
+    },
+    {
+      "id": "mc-6",
+      "name": "首尾帧续接图生视频",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "position": [1220, 60],
+      "parameters": {
+        "model": "Muse / 豆包 Seedance / 可灵 Kling",
+        "features": "尾帧提取续接 + 拆段复刻"
+      }
+    },
+    {
+      "id": "mc-7",
+      "name": "FFmpeg 音画对齐选段合成",
+      "type": "n8n-nodes-base.code",
+      "position": [1510, 180],
+      "parameters": {
+        "fit": "audio (按旁白时长+0.4s余韵自动裁切)",
+        "musicVolume": 0.2,
+        "features": "BGM混音 / 镜像 / 单段裁切"
+      }
+    },
+    {
+      "id": "mc-8",
+      "name": "7 平台字数校验与发布队列",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "position": [1800, 180],
+      "parameters": {
+        "platforms": "抖音 / 小红书 / 视频号 / B站 / 快手 / YouTube / TikTok",
+        "mode": "标题文案上限自动校验 + 待确认队列"
+      }
+    }
+  ],
+  "connections": {
+    "许愿池主题与参考素材输入": {
+      "main": [[{ "node": "AI Agent 分镜拆解与编排", "type": "main", "index": 0 }]]
+    },
+    "AI Agent 分镜拆解与编排": {
+      "main": [[
+        { "node": "螺旋多账号流量池调度", "type": "main", "index": 0 },
+        { "node": "千问声音复刻与旁白配音", "type": "main", "index": 0 }
+      ]]
+    },
+    "螺旋多账号流量池调度": {
+      "main": [[{ "node": "概念参考图与风格锁定", "type": "main", "index": 0 }]]
+    },
+    "概念参考图与风格锁定": {
+      "main": [[{ "node": "首尾帧续接图生视频", "type": "main", "index": 0 }]]
+    },
+    "首尾帧续接图生视频": {
+      "main": [[{ "node": "FFmpeg 音画对齐选段合成", "type": "main", "index": 0 }]]
+    },
+    "千问声音复刻与旁白配音": {
+      "main": [[{ "node": "FFmpeg 音画对齐选段合成", "type": "main", "index": 0 }]]
+    },
+    "FFmpeg 音画对齐选段合成": {
+      "main": [[{ "node": "7 平台字数校验与发布队列", "type": "main", "index": 0 }]]
+    }
+  }
+}

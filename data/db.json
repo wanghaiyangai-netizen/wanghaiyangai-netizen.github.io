@@ -31,6 +31,32 @@
   },
   "works": [
     {
+      "id": "work-musecanvas",
+      "title": "MuseCanvas · 雾青海无限画布 AI 创作工作室",
+      "subtitle": "全栈复刻版：无限节点画布 + AI Agent 自动编排 + 螺旋多账号流量池 + FFmpeg 音画合成",
+      "description": "独立全栈复刻的无限画布 AI 多模态创作系统（React 19 + React Flow + Node.js/Express + FFmpeg）。支持 8 类专业创作节点自由连线与青绿虚线「声音线」对齐、右侧许愿池 AI Agent 全自动建节点成片、Muse/豆包螺旋多账号并发分流池、声音复刻配音以及抖音/小红书/B站等 7 平台一键发布校验。可直接在画廊内在线交互体验全部工作台与无限画布，亦支持下载完整全栈包（./downloads/MuseCanvas_FullStack.zip）。",
+      "sourceType": "upload",
+      "entryUrl": "/hosted/work-musecanvas/index.html",
+      "externalUrl": "",
+      "coverUrl": "/uploads/covers/cover_musecanvas.jpg",
+      "tags": [
+        "无限画布",
+        "AI Agent 编排",
+        "全栈复刻"
+      ],
+      "techStack": [
+        "React 19 + React Flow",
+        "Tailwind v4 + Zustand",
+        "Node.js / Express",
+        "FFmpeg + 螺旋账号池"
+      ],
+      "fileCount": 5,
+      "totalBytes": 775675,
+      "linkedWorkflowId": "wf-musecanvas-pipeline",
+      "featured": true,
+      "createdAt": "2026-12-17T04:43:44.540Z"
+    },
+    {
       "id": "work-viralflow",
       "title": "ViralFlow · 一键爆款视频复刻工坊",
       "subtitle": "收录 18+ 主流免费与旗舰视频模型的一键爆款复刻工坊",
@@ -134,6 +160,218 @@
   ],
   "workflows": [
     {
+      "id": "wf-musecanvas-pipeline",
+      "title": "MuseCanvas 无限画布 Agent 全自动成片工作流",
+      "summary": "从许愿池一句创意出发：AI Agent 自动拆解分镜并调用螺旋多账号流量池并行生成参考图、旁白配音与首尾帧视频，通过青绿「声音线」送入 FFmpeg 选段合成，最终完成 7 平台字数校验与发布入队。",
+      "platform": "MuseCanvas Agent",
+      "format": "n8n",
+      "fileName": "musecanvas-infinite-agent-pipeline.json",
+      "storedFile": "musecanvas-infinite-agent-pipeline.json",
+      "coverUrl": "/uploads/covers/cover_musecanvas.jpg",
+      "nodeCount": 8,
+      "edgeCount": 8,
+      "graph": {
+        "format": "n8n",
+        "nodeCount": 8,
+        "edgeCount": 8,
+        "nodes": [
+          {
+            "id": "mc-1",
+            "label": "许愿池主题与参考素材输入",
+            "type": "webhook",
+            "category": "input",
+            "x": 60,
+            "y": 190,
+            "params": {
+              "entry": "Canvas Wishing Pool / 文本+参考图+音频",
+              "skills": "雾青海洋电影分镜法 / 10秒爆款节奏"
+            }
+          },
+          {
+            "id": "mc-2",
+            "label": "AI Agent 分镜拆解与编排",
+            "type": "@n8n/n8n-nodes-langchain.agent",
+            "category": "model",
+            "x": 350,
+            "y": 190,
+            "params": {
+              "models": "OpenAI GPT-4o / Claude / DeepSeek",
+              "tools": "create_text, generate_image, generate_audio, generate_video, compose_video, tidy_layout"
+            }
+          },
+          {
+            "id": "mc-3",
+            "label": "螺旋多账号流量池调度",
+            "type": "switch",
+            "category": "process",
+            "x": 640,
+            "y": 90,
+            "params": {
+              "platforms": "Muse 新接口(直连) / Muse 浏览器 / 豆包免费池",
+              "strategy": "least-busy + 自动故障转移与重试"
+            }
+          },
+          {
+            "id": "mc-4",
+            "label": "概念参考图与风格锁定",
+            "type": "httpRequest",
+            "category": "input",
+            "x": 930,
+            "y": 60,
+            "params": {
+              "model": "Muse v2 / Flux Pro / Seedream",
+              "aspectRatio": "16:9 / 9:16"
+            }
+          },
+          {
+            "id": "mc-5",
+            "label": "千问声音复刻与旁白配音",
+            "type": "@n8n/n8n-nodes-langchain.lmChat",
+            "category": "process",
+            "x": 640,
+            "y": 310,
+            "params": {
+              "voice": "我的声音参考录音 / 温柔叙事旁白",
+              "edgeKind": "青绿虚线「声音线」"
+            }
+          },
+          {
+            "id": "mc-6",
+            "label": "首尾帧续接图生视频",
+            "type": "@n8n/n8n-nodes-langchain.agent",
+            "category": "model",
+            "x": 1220,
+            "y": 60,
+            "params": {
+              "model": "Muse / 豆包 Seedance / 可灵 Kling",
+              "features": "尾帧提取续接 + 拆段复刻"
+            }
+          },
+          {
+            "id": "mc-7",
+            "label": "FFmpeg 音画对齐选段合成",
+            "type": "code",
+            "category": "process",
+            "x": 1510,
+            "y": 180,
+            "params": {
+              "fit": "audio (按旁白时长+0.4s余韵自动裁切)",
+              "musicVolume": "0.2",
+              "features": "BGM混音 / 镜像 / 单段裁切"
+            }
+          },
+          {
+            "id": "mc-8",
+            "label": "7 平台字数校验与发布队列",
+            "type": "respondToWebhook",
+            "category": "input",
+            "x": 1800,
+            "y": 180,
+            "params": {
+              "platforms": "抖音 / 小红书 / 视频号 / B站 / 快手 / YouTube / TikTok",
+              "mode": "标题文案上限自动校验 + 待确认队列"
+            }
+          }
+        ],
+        "edges": [
+          {
+            "id": "e_1",
+            "from": "mc-1",
+            "to": "mc-2",
+            "label": ""
+          },
+          {
+            "id": "e_2",
+            "from": "mc-2",
+            "to": "mc-3",
+            "label": ""
+          },
+          {
+            "id": "e_3",
+            "from": "mc-2",
+            "to": "mc-5",
+            "label": ""
+          },
+          {
+            "id": "e_4",
+            "from": "mc-3",
+            "to": "mc-4",
+            "label": ""
+          },
+          {
+            "id": "e_5",
+            "from": "mc-4",
+            "to": "mc-6",
+            "label": ""
+          },
+          {
+            "id": "e_6",
+            "from": "mc-6",
+            "to": "mc-7",
+            "label": ""
+          },
+          {
+            "id": "e_7",
+            "from": "mc-5",
+            "to": "mc-7",
+            "label": ""
+          },
+          {
+            "id": "e_8",
+            "from": "mc-7",
+            "to": "mc-8",
+            "label": ""
+          }
+        ],
+        "metadata": {
+          "engine": "n8n Automation",
+          "name": "MuseCanvas 无限画布 Agent 全自动成片工作流"
+        }
+      },
+      "tags": [
+        "MuseCanvas",
+        "AI Agent",
+        "无限画布",
+        "FFmpeg 合成"
+      ],
+      "linkedWorkId": "work-musecanvas",
+      "steps": [
+        {
+          "id": "mc-step-1",
+          "phase": "阶段 01 · 许愿池创意与技能挂载",
+          "title": "在无限画布右侧许愿池输入创意并挂载分镜技能",
+          "description": "支持勾选本地沉淀或 GitHub 检索的分镜技能（如「雾青海洋电影分镜法」「爆款 10 秒节奏」），并可引用画布已有参考图/音频节点作为上下文。",
+          "prompt": "做三段海洋灯塔短片，每段 6 秒，自动配音并按声音线对齐合成成片",
+          "imageUrl": ""
+        },
+        {
+          "id": "mc-step-2",
+          "phase": "阶段 02 · 螺旋多账号流量池并行生图与配音",
+          "title": "Agent 并行调度 Muse / 豆包账号池与千问声音复刻",
+          "description": "按 least-busy 并发策略自动分流多个 Muse 直连/浏览器账号与豆包账号，同时生成概念参考图与旁白音频，遇到限流自动故障转移重试。",
+          "prompt": "canvas_generate_image + canvas_generate_audio (parallel) -> tidy_layout",
+          "imageUrl": ""
+        },
+        {
+          "id": "mc-step-3",
+          "phase": "阶段 03 · 尾帧续接与青绿声音线对齐合成",
+          "title": "图生视频 + FFmpeg 按旁白时长精准裁切混音",
+          "description": "支持单段视频裁切、尾帧提取续接与拆段复刻；合成节点通过普通参考线接入视频、青绿虚线「声音线」接入配音，以 fit=audio 自动对齐画面并混入低音量 BGM。",
+          "prompt": "fit: \"audio\" (+0.4s tail) | musicVolume: 0.2 | mirror: false",
+          "imageUrl": ""
+        },
+        {
+          "id": "mc-step-4",
+          "phase": "阶段 04 · 7 平台字数校验与全栈本地运行",
+          "title": "一键校验抖音 / 小红书 / B站等 7 平台规范并发布",
+          "description": "在线简历版内置全流程浏览器交互引擎可直接体验所有页面与节点；需要调用本机 FFmpeg 与真实账号池时，可下载完整全栈包双击「启动 MuseCanvas.bat」运行。",
+          "prompt": "npm --prefix server run dev && npm --prefix client run dev (端口 3080 / 5173)",
+          "imageUrl": ""
+        }
+      ],
+      "createdAt": "2026-12-17T04:43:44.540Z"
+    },
+    {
       "id": "wf-viralflow-video-clone",
       "title": "ViralFlow 爆款视频一键复刻管线",
       "summary": "从爆款短视频链接解析、黄金 3 秒拉片拆解、卖点洗稿重构，到四路线 AI 视频调度与 9:16 竖屏成片封装的全链路自动化工作流。",
@@ -222,12 +460,42 @@
           }
         ],
         "edges": [
-          { "id": "e1", "from": "vf1", "to": "vf2", "label": "VIDEO_URL" },
-          { "id": "e2", "from": "vf2", "to": "vf3", "label": "TIMELINE" },
-          { "id": "e3", "from": "vf2", "to": "vf5", "label": "TIMECODE" },
-          { "id": "e4", "from": "vf3", "to": "vf4", "label": "PROMPTS" },
-          { "id": "e5", "from": "vf4", "to": "vf6", "label": "CLIPS" },
-          { "id": "e6", "from": "vf5", "to": "vf6", "label": "AUDIO+SUB" }
+          {
+            "id": "e1",
+            "from": "vf1",
+            "to": "vf2",
+            "label": "VIDEO_URL"
+          },
+          {
+            "id": "e2",
+            "from": "vf2",
+            "to": "vf3",
+            "label": "TIMELINE"
+          },
+          {
+            "id": "e3",
+            "from": "vf2",
+            "to": "vf5",
+            "label": "TIMECODE"
+          },
+          {
+            "id": "e4",
+            "from": "vf3",
+            "to": "vf4",
+            "label": "PROMPTS"
+          },
+          {
+            "id": "e5",
+            "from": "vf4",
+            "to": "vf6",
+            "label": "CLIPS"
+          },
+          {
+            "id": "e6",
+            "from": "vf5",
+            "to": "vf6",
+            "label": "AUDIO+SUB"
+          }
         ],
         "metadata": {
           "engine": "n8n Automation",

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="12" y1="8" x2="116" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#173a43"/>
+      <stop offset="55%" stop-color="#286874"/>
+      <stop offset="100%" stop-color="#5db4be"/>
+    </linearGradient>
+    <linearGradient id="wave1" x1="14" y1="74" x2="114" y2="108" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#d4f1f3" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#7bc9d1" stop-opacity="0.9"/>
+    </linearGradient>
+    <linearGradient id="wave2" x1="20" y1="90" x2="114" y2="118" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8cd3da" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#1f5864" stop-opacity="0.88"/>
+    </linearGradient>
+    <radialGradient id="moon" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#eefbfb"/>
+      <stop offset="100%" stop-color="#9ad8de" stop-opacity="0.65"/>
+    </radialGradient>
+  </defs>
+  <rect x="6" y="6" width="116" height="116" rx="30" fill="url(#bg)"/>
+  <rect x="9" y="9" width="110" height="110" rx="27" stroke="#bfe8ec" stroke-opacity="0.28" stroke-width="2"/>
+  <!-- Soft sea mist moon / pearl -->
+  <circle cx="86" cy="39" r="14" fill="url(#moon)"/>
+  <!-- Subtle sparkle star -->
+  <path d="M40 31L42.6 38.4L50 41L42.6 43.6L40 51L37.4 43.6L30 41L37.4 38.4L40 31Z" fill="#e2f7f8" fill-opacity="0.92"/>
+  <circle cx="57" cy="30" r="2.2" fill="#c7edf0" fill-opacity="0.8"/>
+  <!-- Cresting stylized ocean wave -->
+  <path d="M16 82C28 65 45 59 60 66C72 71 78 60 69 55C62 51 54 55 56 61C47 52 57 42 71 46C88 51 95 69 112 73V102C112 110 105 116 97 116H31C23 116 16 110 16 102V82Z" fill="url(#wave1)"/>
+  <path d="M16 93C34 83 54 84 72 92C88 99 101 95 112 87V104C112 111 106 116 98 116H30C22 116 16 111 16 104V93Z" fill="url(#wave2)"/>
+</svg>
